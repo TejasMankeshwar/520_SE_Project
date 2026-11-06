@@ -1,0 +1,35 @@
+base_dir: replication/results/local_mini
+dataset_path: replication/data/apr_mini_2
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 2
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: local_mini_test
+num_proc: 1
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: save_history
+  it: 1
+termination:
+  max_it: 1
+translate:
+  mode: reasoning
+unfixed_k: 0

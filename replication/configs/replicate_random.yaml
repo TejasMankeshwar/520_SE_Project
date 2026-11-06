@@ -1,0 +1,35 @@
+base_dir: replication/results/random
+dataset_path: replication/data/apr_subset_22
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 5
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: random_replication
+num_proc: 1
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: start
+  it: 0
+termination:
+  max_it: 3
+translate:
+  mode: random
+unfixed_k: 0

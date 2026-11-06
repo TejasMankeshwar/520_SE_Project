@@ -1,0 +1,35 @@
+base_dir: replication/results/dry_run
+dataset_path: replication/data/apr_subset_22
+dry_run: 1
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 3
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: dry_run_test
+num_proc: 1
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: save_history
+  it: 1
+termination:
+  max_it: 1
+translate:
+  mode: reasoning
+unfixed_k: 0

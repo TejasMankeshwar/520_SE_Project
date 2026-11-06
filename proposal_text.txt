@@ -1,0 +1,68 @@
+--- PAGE 1 ---
+CS 520 Final Project Proposal
+Adaptive Target-Language Selection for LANTERN
+Team Members
+Mitali Sarnaik Riya Palesha Tejas Mankeshwar Utsav Avaiya
+Project Overview
+This project will replicate and extendLANTERN, a cross-language automated program repair (APR) approach proposed by Luo et al.
+LANTERN translates buggy code into a target programming language where an LLM is expected to have stronger repair capabilities,
+performs iterative repair, and translates the repaired program back to the original language. Its target-language selection uses bug
+characteristics and historical repair feedback. The original work evaluates LANTERN on xCodeEval, which contains 5,068 bugs
+across 11 programming languages, and reports substantial improvements in repair performance, particularly for Rust.
+Our project will investigate whether target-language selection can be made moreadaptive and efficientby combining a lightweight
+bug-characteristic classifier with different prompting techniques.
+Dataset and Code
+Dataset:We will use thexCodeEvalbenchmark used by the original LANTERN paper, containing 5,068 bugs across C, C#, C++,
+Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, and Rust.
+Code:We will reproduce the experiments using the publicly available LANTERN implementation and artifacts: https://
+github.com/stringing/LANTERN.
+Due to computational constraints, initial experiments will use a representative subset of xCodeEval before scaling to a larger portion
+of the benchmark.
+Research Questions
+Replication RQs
+•RQ1-R:Can we reproduce LANTERN’s improvement in repair performance over direct LLM-based repair on xCodeEval?
+• RQ2-R:Can we reproduce LANTERN’s advantage in target-language selection efficiency over greedy and random selection
+strategies?
+• RQ3-R:To what extent do cross-language translation and historical repair feedback contribute to LANTERN’s repair performance?
+Extension RQs
+• RQ4:Can a lightweight classifier that predicts bug characteristics improve the effectiveness and efficiency of LANTERN’s
+target-language selection?
+•RQ5:How do different prompting techniques affect target-language selection and downstream repair performance?
+• RQ6:Does combining classifier-guided candidate selection with effective prompting techniques outperform either extension
+independently?
+Approach and Experiments
+We will first reproduce the original LANTERN pipeline using direct repair as the baseline. We will then introduce two extensions.
+1. Bug-aware candidate selection:A lightweight classifier will predict characteristics of the input bug. Rather than selecting a
+single language directly, the classifier will narrow the candidate language space to the most relevant languages. LANTERN’s
+LLM analyzer will then select the final target language from these candidates.
+2. Prompting techniques:We will investigate different prompting strategies for the target-language selection and repair process.
+These may include few-shot prompting, chain-of-thought (CoT) prompting, role prompting, decomposition prompting, and
+combinations of these techniques. Their effectiveness will be compared against the original prompting strategy used by
+LANTERN.
+The main comparison will include:
+• Direct Repair
+• Original LANTERN
+• LANTERN + Bug Classifier
+• LANTERN + Prompting Techniques
+• LANTERN + Bug Classifier + Prompting Techniques
+We will measurePass@10, MAP@k, NDCG@k, first successful repair iteration, number of translation attempts, and LLM usage/cost
+where available. These measurements will allow us to evaluate both repair effectiveness and the efficiency of target-language
+selection.
+1
+
+--- PAGE 2 ---
+Anticipated Challenges and Mitigation
+The primary challenge is the computational cost of evaluating thousands of bugs and multiple prompting strategies. We will therefore
+begin with a smaller representative subset and expand the evaluation as resources permit. A classifier may incorrectly eliminate a
+useful language; consequently, it will produce a top-k candidate set rather than making the final language decision. Some prompting
+techniques may increase context length and inference cost, so we will evaluate their performance together with their computational
+overhead. Finally, semantic inconsistencies introduced during translation will be controlled using the original benchmark’s test-based
+validation.
+Expected Contribution
+The project aims to determine whether LANTERN’s language-selection mechanism can be improved by making itbug-aware
+and prompt-adaptive. Beyond reproducing the original findings, the study will investigate whether classifier-guided routing and
+different prompting techniques provide measurable improvements in repair success, language-selection quality, and computational
+efficiency.
+Figure 1: Project Flowchart
+2
+

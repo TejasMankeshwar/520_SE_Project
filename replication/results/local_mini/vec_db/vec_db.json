@@ -1,0 +1,1 @@
+{"encodings": {"baeb8506ef22b1f43e9c446a228a12b9": [1.0, 1.0, 1.0, 1.0, 1.0, 1.0, 1.0]}, "feature_info": {"categorical_features": ["difficulty_1800", "time_limit_0.5 seconds", "memory_limit_64 megabytes", "exec_outcome_COMPILATION_ERROR", "lang_cluster_C++"], "tag_features": ["geometry", "math"]}}

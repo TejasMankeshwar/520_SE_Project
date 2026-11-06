@@ -1,0 +1,50 @@
+{
+  "baeb8506ef22b1f43e9c446a228a12b9": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the corrected C++ code:\n\n```cpp\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main(int argc, char** argv) {\n    long long ch;\n    cin>>ch;\n    \n    // Normalize the angle around 360 degrees\n    if(ch < 0)\n        ch += 360;\n    if(ch >= 360)\n        ch -= 360;\n    \n    // Determine the minimum number of 90 degree turns required\n    if((ch >= 0 && ch < 90) || (ch >= 180 && ch < 270))\n        cout << 1; // 1 turn to rotate clockwise to get in the range 0 to 89 degrees\n    else if((ch >= 90 && ch < 270) || (ch >= 360 - 90 && ch < 360 - 270))\n        cout << 2; // 2 turns to rotate clockwise to get in the range 90 to 179 degrees\n    else if((ch >= 270 && ch < 360) || (ch >= 360 - 180 && ch < 360 - 360))\n        cout << 3; // 3 turns to rotate clockwise to get in the range 180 to 269 degrees\n    else // Angle is already in 0 to 359 degrees, no need to turn anymore\n        cout << 0;\n    \n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <cmath>\n\nint main() {\n    int angle = std::stoi(std::cin.getline()); // Read input as a string and convert to integer\n    angle %= 360; // Normalize angle to be within 0 to 360 degrees\n\n    if (-45 <= angle && angle <= 45) {\n        std::cout << 0 << std::endl;\n    } else if (45 < angle && angle <= 45 + 90) {\n        std::cout << 1 << std::endl;\n    } else if (45 + 90 < angle && angle <= 45 + 180) {\n        std::cout << 2 << std::endl;\n    } else if (45 + 180 < angle && angle < 45 + 180 + 90) {\n        std::cout << 3 << std::endl;\n    } else if (45 + 180 + 90 <= angle && angle <= 45 + 180 + 180) {\n        std::cout << 0 << std::endl;\n    } else if (-45 - 90 <= angle && angle <= -45) {\n        std::cout << 3 << std::endl;\n    } else if (-45 - 180 <= angle && angle <= -45 - 90) {\n        std::cout << 2 << std::endl;\n    } else if (-45 - 180 - 90 <= angle && angle <= -45 - 180) {\n        std::cout << 1 << std::endl;\n    } else if (-45 - 180 - 180 <= angle && angle <= -45 - 180) {\n        std::cout << 0 << std::endl;\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  }
+}
