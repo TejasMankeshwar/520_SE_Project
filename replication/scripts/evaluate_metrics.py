@@ -109,3 +109,41 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     print(f"Evaluating metrics in {args.results_dir} with k={args.k}...")
+
+    strategy_dirs = {}
+    if os.path.exists(os.path.join(args.results_dir, "cal_results")):
+        strategy_dirs[os.path.basename(args.results_dir)] = args.results_dir
+    elif os.path.exists(args.results_dir):
+        for d in os.listdir(args.results_dir):
+            p = os.path.join(args.results_dir, d)
+            if os.path.isdir(p) and os.path.exists(os.path.join(p, "cal_results")):
+                strategy_dirs[d] = p
+
+    summary_results = {}
+    for strat, sdir in sorted(strategy_dirs.items()):
+        by_iter = parse_iteration_results(sdir)
+        if not by_iter:
+            continue
+        last_it = max(by_iter.keys())
+        last_data = by_iter[last_it]
+        
+        # Calculate per-language and average pass rates
+        lang_passes = []
+        for k_lang, v_lang in last_data.items():
+            if isinstance(v_lang, dict) and "pass@1" in v_lang:
+                val = v_lang["pass@1"]
+                if val is not None and not np.isnan(val):
+                    lang_passes.append(val)
+        
+        avg_pass = np.mean(lang_passes) if lang_passes else 0.0
+        summary_results[strat] = {
+            "Completed Iterations": last_it,
+            "Languages Evaluated": len(lang_passes),
+            "Pass@1": avg_pass,
+            "Result Files": len(by_iter)
+        }
+
+    if summary_results:
+        print_metrics_table(summary_results)
+    else:
+        print(f"No calculation results found in {args.results_dir}.")

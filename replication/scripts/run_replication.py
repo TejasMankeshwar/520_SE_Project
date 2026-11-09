@@ -14,6 +14,7 @@ import os
 import sys
 import argparse
 import subprocess
+import yaml
 
 PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 LANTERN_DIR = os.path.join(PROJECT_ROOT, "LANTERN")
@@ -26,10 +27,21 @@ STRATEGIES = {
     "nohist": "replication/configs/replicate_nohist.yaml",
 }
 
-def run_strategy(strategy_name: str, config_path: str, model_name: str, api_base: str, api_key: str, execl_url: str):
+def run_strategy(strategy_name: str, config_path: str, model_name: str, api_base: str, api_key: str, execl_url: str, dataset_path: str = None):
+    actual_config_path = config_path
+    if dataset_path and os.path.exists(dataset_path):
+        with open(config_path, "r") as f:
+            cfg = yaml.safe_load(f)
+        cfg["dataset_path"] = dataset_path
+        tmp_config_dir = os.path.join(PROJECT_ROOT, "replication", "configs", ".tmp")
+        os.makedirs(tmp_config_dir, exist_ok=True)
+        actual_config_path = os.path.join(tmp_config_dir, os.path.basename(config_path))
+        with open(actual_config_path, "w") as f:
+            yaml.safe_dump(cfg, f)
+
     print(f"\n{'='*70}")
     print(f"STARTING REPLICATION EXPERIMENT: {strategy_name.upper()}")
-    print(f"Config: {config_path}")
+    print(f"Config: {actual_config_path}")
     print(f"Model: {model_name} | API Base: {api_base}")
     print(f"ExecEval URL: {execl_url}")
     print(f"{'='*70}\n")
@@ -42,7 +54,7 @@ def run_strategy(strategy_name: str, config_path: str, model_name: str, api_base
     env["PYTHONPATH"] = LANTERN_DIR + ":" + env.get("PYTHONPATH", "")
 
     python_bin = sys.executable
-    cmd = [python_bin, os.path.join(LANTERN_DIR, "main.py"), "--config", config_path]
+    cmd = [python_bin, os.path.join(LANTERN_DIR, "main.py"), "--config", actual_config_path]
     print("Running command:", " ".join(cmd))
     
     proc = subprocess.run(cmd, cwd=PROJECT_ROOT, env=env)
@@ -60,11 +72,14 @@ def main():
     parser.add_argument("--api_base", default="http://localhost:11434/v1", help="OpenAI-compatible API base URL")
     parser.add_argument("--api_key", default="ollama", help="API key")
     parser.add_argument("--execl_url", default="http://localhost:5005", help="ExecEval URL")
+    parser.add_argument("--dataset_path", default=None, help="Optional override for benchmark dataset path")
     args = parser.parse_args()
 
     targets = list(STRATEGIES.keys()) if args.strategy == "all" else [args.strategy]
     for strat in targets:
-        run_strategy(strat, STRATEGIES[strat], args.model, args.api_base, args.api_key, args.execl_url)
+        code = run_strategy(strat, STRATEGIES[strat], args.model, args.api_base, args.api_key, args.execl_url, args.dataset_path)
+        if code != 0:
+            sys.exit(code)
 
 if __name__ == "__main__":
     main()
