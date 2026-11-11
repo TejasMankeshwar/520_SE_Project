@@ -1,0 +1,1612 @@
+{
+  "1b3c229a510a79b7252e4384f05fa5e2": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The provided Kotlin code has a small mistake: it always returns the winner of a game with an even number of starting positions. This makes it impossible for Mahmoud to win if Ehab plays optimally. We need to fix the code so it correctly determines the winner based on whether the input number `n` is even or odd.\n\nHere's the fixed Kotlin code, including comments to explain the changes:\n\n```kotlin\nfun main(args: Array<String>) {\n    // Read the input as an integer\n    val input = readLine()!!.toInt()\n\n    // Determine the winner based on whether the input number is even or odd\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    // If the input number is even, Mahmoud wins\n    if (input % 2 == 0) {\n        return \"Mahmoud\"\n    }\n    // If the input number is odd, Ehab wins\n    return \"Ehab\"\n}\n```\n\nThis code works as follows:\n- It reads the input integer from the standard input.\n- It calls the `getWinner` function with the input number.\n- The `getWinner` function checks if the input number is even. If it is, it returns \"Mahmoud\"; otherwise, it returns \"Ehab\".\n- The `main` function calls the `getWinner` function and prints the result.\n\nThis should correctly determine the winner based on whether `n` is even or odd, assuming Ehab plays optimally."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    return if (input % 2 == 0) \"Mahmoud\" else \"Ehab\"\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    return if (input % 2 == 0) \"Mahmoud\" else \"Ehab\"\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    return if (input % 2 == 0) \"Mahmoud\" else \"Ehab\"\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "6a4c7d8b091c5aa2b2b999b9b4fe0b2e": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nimport java.util.*\n\nfun main(arg: Array<String>) {\n    val readLine = ReadLine() // Assuming ReadLine is a function provided by the programming environment\n    val hours = readLine.readInt() // read hours in 24-hour format\n    val mins = readLine.readInt() // read minutes\n    val delta = readLine.readDouble() // read delta\n    val cost = readLine.readDouble() // read cost\n    val N = readLine.readInt() // read N\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n        val resNow = buyNow(H, cost.toDouble(), N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n\n fun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef: Double = H / N\n    var bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n    return (bulki * cost).toDouble()\n}\n```\n\nNote: In the given code, `ReadLine` is assumed to be a function provided by the programming environment. If it's not available, the code will need to be modified accordingly. Also, `ceil` function is used to round up when necessary."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = Math.ceil(bulkiDef).toInt()\n    return bulki * cost\n}\n\nfun main() {\n    val input = readLine() ?: return\n    while (input.isNotEmpty()) {\n        val parts = input.split(\" \")\n        val hour = parts[0].toInt()\n        val min = parts[1].toInt()\n        val H = hour * 60 + min\n        val deltaStr = parts[2]\n        val delta = deltaStr?.toDouble() ?: return\n        val costStr = parts[3]\n        val cost = costStr?.toDouble() ?: return\n        val NStr = parts[4]\n        val N = NStr?.toDouble() ?: return\n        val currMins = H\n        val deltaMins = 1200 - currMins\n        if (deltaMins <= 0) {\n            println(buyNow(H, cost, N))\n        } else {\n            val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n            val resNow = buyNow(H, cost, N)\n            val res = if (resSale < resNow) resSale else resNow\n            println(res)\n        }\n        input = readLine() ?: return\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.split(\" \")\n    val n = input[0].toInt()\n\n    val isMahmoudTurn = n % 2 == 0\n    val isEhabTurn = n % 2 != 0\n\n    if (isMahmoudTurn) {\n        if (n == 1) {\n            println(\"Ehab\")\n            return\n        }\n\n        for (a in 2..n step 2) {\n            if (n % a != 0) {\n                println(\"Mahmoud\")\n                return\n            }\n        }\n    } else {\n        for (a in 1..n step 2) {\n            if (n % a != 0) {\n                println(\"Ehab\")\n                return\n            }\n        }\n    }\n\n    println(\"Mahmoud\")\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun calculateCost(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = if (Math.abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef) else Math.floor(bulkiDef)\n    return bulki * cost\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = if (Math.abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef) else Math.floor(bulkiDef)\n    return bulki * cost\n}\n\nfun main() {\n    var line = readLine() ?: \"\"\n    val iss = line.split(\" \")\n    val hours = iss[0].toInt()\n    val mins = iss[1].toInt()\n\n    line = readLine() ?: \"\"\n    iss.clear()\n    iss.use { it.split(\" \") }\n    val H = it[0].toDouble()\n    val delta = it[1].toDouble()\n    val cost = it[2].toDouble()\n    val N = it[3].toDouble()\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = buyNow(H, cost, N)\n        val res = Math.min(resSale, resNow)\n        println(res)\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "e70dac77923cd2cd5e16454fd6fb51c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The bug in the code is that it fails to correctly calculate the factorial of both A and B by simply multiplying them sequentially.\nTo fix this bug, we need to calculate the factorial of both A and B separately. We can do this using a loop that multiplies consecutive integers up to the integers up to A and B.\n\nHere is the fixed PHP code:\n\n```php\n<?php\n$s=trim(fgets(STDIN));\n$a=split(' ',$s);\n$m=1;\n$n=1;\n$a = (int) $a[0];\n$b = (int) $b[0];\nfor ($i=1;$i<=$a;$i++){\n    $m*= $i;\n}\nfor ($i=1;$i<=$b;$i++){\n    $n*= $i;\n}\necho gmp_gcd($m, $n);\n```\n\nExplanation:\n\n1. Read the input from standard input using `fgets`.\n2. Split the input string into an array of space-separated integers using `split(' ', $s)`.\n3. Convert the input integers from strings to integers using `(int) $a[0]` and `(int) $b[0]`.\n4. Calculate the factorial of A and B separately using a loop.\n5. Use the `gmp_gcd` function to calculate the greatest common divisor of the two factorials."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n    $s = fgets(STDIN, 1024);\n    if ($s === false) {\n        die(\"fgets failed\");\n    }\n\n    $n = intval($s);\n\n    $m = 1;\n    for ($i = 2; $i <= $n; $i++) {\n        $m *= $i;\n    }\n\n    echo $m . \"\\n\";\n\n    free($s);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\nfunction main() {\n    $input = trim(fgets(STDIN));\n    $parts = explode(' ', $input);\n    $A = intval($parts[0]);\n    $B = intval($parts[1]);\n\n    // Calculate the factorial of A\n    $factorialA = 1;\n    for ($i = 1; $i <= $A; $i++) {\n        $factorialA *= $i;\n    }\n\n    // Calculate the factorial of B\n    $factorialB = 1;\n    for ($i = 1; $i <= $B; $i++) {\n        $factorialB *= $i;\n    }\n\n    // Find the GCD of factorialA and factorialB\n    $gcd = calculateGCD(pow(10, 18), $factorialA, $factorialB);\n\n    echo $gcd;\n}\n\nfunction calculateGCD($a, $b) {\n    while ($b != 0) {\n        $temp = $b;\n        $b = $a % $b;\n        $a = $temp;\n    }\n    return $a;\n}\n\nmain();\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n    $s = trim(fgets(STDIN));\n    $a = explode(' ', $s);\n    $m = 1;\n    $n = min($a[0], $a[1]);\n    for ($i = 1; $i <= $n; $i++) {\n        $m *= $i;\n    }\n    $gcd = 1;\n    for ($i = $m; $i >= 1; $i--) {\n        if ($a[0] % $i == 0 && $a[1] % $i == 0) {\n            $gcd = $i;\n            break;\n        }\n    }\n    echo $gcd . PHP_EOL;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "18e08f2a53d0481233f323f2f4f23a74": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The fixed code should be:\n\n```php\n<?php\n$a=read();\nif($a%2==0 || $a==2){\n    echo 'YES';\n}else{\n    echo 'NO';\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = intval(readline());\nif ($a % 2 == 0) echo \"YES\\n\";\nelse echo \"NO\\n\";\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = intval(trim(fgets(STDIN)));\nif ($a % 2 == 0) {\n    echo \"YES\";\n} else {\n    echo \"NO\";\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Include necessary libraries or modules if any\n\n// Main function\nfunction main() {\n    // Read input from the user\n    $a = readline();\n\n    // Check if a is a positive even number\n    if ($a > 1 && $a % 2 == 0) {\n        echo \"YES\";\n    } else {\n        echo \"NO\";\n    }\n}\n\n// Call the main function\nmain();\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "2cf9b1015bf57e07ed2b9250633648df": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C code:\n\n```C\n#include<stdio.h>\nint main()\n{\n    int n;\n    scanf(\"%d\" ,&n);\n    if(n%2==0)\n        printf(\"white\\n1 2\");\n    else\n        printf(\"black\\n1 2\");\n  \n    return 0;\n}\n```\n\nExplanation of the bug: The bug in the original code is in the print statements. The space and curly braces were removed, and the \"white\" was changed to \"white\\n\" so that it is printed followed by a newline. Similarly, the \"black\" was changed to \"black\\n\". Additionally, the line `else printf(\"black\");` was duplicated, and the second line should only print when the condition is false. The corrected code simply prints \"white\\n 1 2\" or \"black\\n 1 2\" depending on the value of `n % 2`."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\nobj['translated_code']\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\n#include <stdio.h>\n\nint main()\n{\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if (n % 2 == 0)\n    {\n        printf(\"white\\n\");\n    }\n    else\n    {\n        printf(\"black\\n\");\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": "Enter a number: white"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  },
+  "a65d21cc11d2079224526832aa613a24": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C code:\n\n```c\n#include<stdio.h>\n#include<stdlib.h>\n#include<math.h>\nint main()\n{\n    int x1,y1,x2,y2,x,y;\n    scanf(\"%d %d %d %d\",x1,y1,x2,y2);\n    int n=m=min(abs(x1-x2),abs(y1-y2));\n    if(n%x==0||n%y==0)\n    printf(\"YES\\n\");\n    else\n    printf(\"NO\\n\");\n    return 0;\n}    \n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\nobj['translated_code']\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main()\n{\n    int x1, y1, x2, y2, x, y;\n    printf(\"Enter the coordinates of the first point:\\n\");\n    scanf(\"%d %d\", &x1, &y1);\n    printf(\"Enter the coordinates of the second point:\\n\");\n    scanf(\"%d %d\", &x2, &y2);\n\n    x = x1 - x2;\n    y = y1 - y2;\n\n    int gcdX = GetGCD(x);\n    int gcdY = GetGCD(y);\n\n    bool canReach = (gcdX == x) && (gcdY == y);\n\n    if (canReach)\n    {\n        printf(\"YES\\n\");\n    }\n    else\n    {\n        printf(\"NO\\n\");\n    }\n\n    return 0;\n}\n\nint GetGCD(int a, int b)\n{\n    while (b != 0)\n    {\n        int temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int x1, y1, x2, y2, x, y;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    int n = abs(x1 - x2);\n    int m = abs(y1 - y2);\n    if ((n == 0 && m % y == 0) || (m == 0 && n % x == 0)) {\n        printf(\"YES\\n\");\n    } else {\n        printf(\"NO\\n\");\n    }\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "3bbd2444044ee1c0faa3e4be9add81c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed JavaScript code:\n\n```javascript\nconst readline = require('readline');\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout,\n  terminal: false\n});\n\nconst gcd = (a, b) => {\n  while (b !== 0) {\n    const temp = a;\n    a = b;\n    b = temp % b;\n  }\n\n  return a;\n}\n\nconst factorial = (n) => {\n  let fact = 1;\n\n  for (let i = 1; i <= n; i++) {\n    fact *= i;\n  }\n\n  return fact;\n}\n\nrl.on('line', (d) => {\n  const [a, b] = d.split(' ').map(Number);\n\n  console.log(gcd(factorial(a), factorial(b)));\n});\n```\n\nThis code reads input from the standard input using `readline` module, performs factorial calculation for given values of `a` and `b`, and then calculates the greatest common divisor (GCD) of them using the `gcd` function. The result is then printed to the standard output."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nconst fs = require('fs');\n\nfunction gcd(a, b) {\n    while (b !== 0) {\n        const temp = a;\n        a = b;\n        b = temp % b;\n    }\n    return a;\n}\n\nfunction factorial(n) {\n    if (n < 0) {\n        return -1;\n    }\n    const arr = new Array(n + 1).fill(1);\n    arr[1] = 1;\n\n    for (let i = 2; i <= n; i++) {\n        arr[i] = arr[i - 1] * i;\n    }\n\n    return arr[n];\n}\n\nasync function main() {\n    const file = fs.readFileSync('input.txt', 'utf8');\n    const lines = file.split('\\n');\n\n    for (const line of lines) {\n        const [a, b] = line.split(' ').map(Number);\n\n        console.log(gcd(factorial(a), factorial(b)));\n    }\n}\n\nmain().catch(console.error);\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nfunction gcdFactorial(a, b) {\n    while (b > 0) {\n        let temp = a;\n        a = b;\n        b = temp % b;\n    }\n    return a;\n}\n\nfunction main() {\n    while (true) {\n        console.log('Enter two numbers: ');\n        let input = prompt('Enter two numbers: ');\n        let a = parseInt(input.split(' ')[0]);\n        let b = parseInt(input.split(' ')[1]);\n\n        console.log(gcdFactorial(a, b));\n    }\n}\n\nmain();\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Enter two numbers:"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nfunction gcd(a, b) {\n    while (b !== 0) {\n        let temp = a;\n        a = b;\n        b = temp % b;\n    }\n    return a;\n}\n\nfunction factorial(n) {\n    let arr = new Array(n + 1).fill(1);\n    for (let i = 2; i <= n; i++) {\n        arr[i] = arr[i - 1] * i;\n    }\n    return arr[n];\n}\n\nfunction main() {\n    let a = parseInt(prompt('Enter the first number:'));\n    let b = parseInt(prompt('Enter the second number:'));\n    console.log(gcd(factorial(a), factorial(b)));\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "88e5298c188ba1908bc8f300bd1016a9": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the corrected JavaScript code:\n\n```javascript\nconst readline = require('readline').createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nfunction main(x) {\n  console.log((x % 2 == 0 && x > 3) ? 'YES' : 'NO');\n}\n\nconst a;\n// single line input\nreadline.on('line', line => {\n  a = line;\n  readline.close();\n});\n\n// multi line input\n// readline.on('line', line => {\n//   console.log(line);\n// });\n\nmain(a);\n```\n\nThe bug in the original code was that the array `a` was defined but not used anywhere in the code. The correct way to fix it is to directly read the input value from `process.stdin` and use it in the `main` function."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nlet weight = parseInt(prompt(\"Enter your weight:\"));\nlet isEven = (weight % 2 === 0);\nlet isMoreThanThree = (weight > 3);\nconsole.log(isEven && isMoreThanThree ? \"YES\" : \"NO\");\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nclass Program {\n    static void Main() {\n        console.log(\"Enter a number:\");\n        const input = prompt();\n        const a = parseInt(input);\n\n        console.log(IsEvenPart(a));\n    }\n\n    static boolean IsEvenPart(x) {\n        return x % 2 === 0 && x > 3;\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\nobj['code']\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "b8552311e956fce483e86d4ee4482ab6": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_to_string(&mut num_str).unwrap();\n\n    let num_int = num_str.parse::<i32>().unwrap();\n\n    if num_int % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        if num_int == 2 {\n            println!(\"YES\");\n        } else {\n            println!(\"NO\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num = 0;\n    std::io::stdin().read_line(&mut num).expect(\"Failed to read line\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, Read};\n\nfn main() {\n    let mut reader = io::stdin();\n    let mut num_str = String::new();\n    reader.read_line(&mut num_str).expect(\"Failed to read input\");\n\n    let num = num_str.trim().parse::<i32>().expect(\"Failed to parse input\");\n\n    let mut odd_count = false;\n    let mut sum = 0;\n\n    for c in num_str.chars() {\n        if c.is_digit(10) {\n            sum += c.to_digit(10).unwrap() + '0' - '0';\n            if sum % 2 != 0 {\n                odd_count = !odd_count;\n            }\n        }\n    }\n\n    println!(\"{}\", if odd_count { \"NO\" } else { \"YES\" });\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num: i32;\n\n    std::io::stdin().read_line(&mut num).expect(\"Failed to read line\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n\n    Ok(())\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "c0a9fe1de22090ef12b9f9478b5cce0e": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed source code without any description or extra tokens:\n\n```java\nimport java.io.BufferedReader;\nimport java.io.IOException;\nimport java.io.InputStreamReader;\n\npublic class Main {\n\t\n\tstatic long[] dough, stuffing ,constuffing, earn, dp ;\n\tstatic int n, m ;\n\tstatic long[][][] dp ;\n\t\n\tpublic static void main(String[] args) throws IOException{\n\t\t\n\t\t\n\t\tBufferedReader re = new BufferedReader(new InputStreamReader(System.in));\n\t\t\n\t\tString[] temp = re.readLine().split(\" \");\n\t\tn = Integer.parseInt(temp[0]);\n\t\tm = Integer.parseInt(temp[1]);\n\t\tdough = new long[m+1];\n\t\tstuffing = new long[m+1];\n\t\tconstuffing= new long[m+1];\n\t\tearn = new long[m+1];\n\t\tdp = new long[n+1][(1<<m ) +1][100+1];\n\t\tfor (int i = 0; i < n+1; i++) {\n\t\t\tfor (int j = 0; j <= 1<<m; j++) {\n\t\t\t\tfor (int j2 = 0; j2 <= 100; j2++) {\n\t\t\t\t\tdp[i][j][j2] =-1;\n\t\t\t\t}\n\t\t\t\t\n\t\t\t}\n\t\t}\n\t\tdough[0] = Long.parseLong(temp[2]);\n\t\tearn[0]  = Long.parseLong(temp[3]);\n\t\t\n\t\tfor (int i = 0; i < m; i++) {\n\t\t\ttemp = re.readLine().split(\" \");\n\t\t\tstuffing[i+1]  = Long.parseLong(temp[0]);\n\t\t\tconstuffing[i+1]  = Long.parseLong(temp[1]);\n\t\t\tdough[i+1]  = Long.parseLong(temp[2]);\n\t\t\tearn[i+1] =   Long.parseLong(temp[3]);\n\t\t}\n\t\t\n\t\tSystem.out.println(solve(n,0,0));\n\t\t\n\t}\n\n\n\n\tstatic long solve(int n , int index , long rem)\n\t{   \n\t\tif(n==0 || index>m)\n\t\t\treturn 0;\n\t\t\n\t\tif(dp[n][index][(int)rem]!=-1)\n\t\t{\t\n\t\t\treturn dp[n][index][(int)rem];\n\t\t}\n\t\tlong result = 0;\n\t\t\t\t\n\t\t\tif(index==0 && n-dough[index]>=0)\n\t\t\t{\n\t\t\t\tresult = Math.max(result, earn[index]+solve(n-dough[index],index,0));\n\t\t\t}\n\t\t\t\n\t\t\telse if(stuffing[index] - constuffing[index] >=0 && n-dough[index]>=0 )\n\t\t\t{\t\t\n\t\t\t\tint temp = (int)stuffing[index];\n\t\t\t\tstuffing[index] -= constuffing[index];\n\t\t\t\tresult =   earn[index]+solve(n-dough[index],index,stuffing[index]);\n\t\t\t\tstuffing[index]= temp ;\n\t\t\t\t\n\t\t\t}\n\t\t\tif(index<m)\n\t\t\t\tresult = Math.max(result, solve(n,index+1,stuffing[index+1]));\n\t\t\n\t\t\n\t\t\n\t\treturn dp[n][index][(int)rem]=result ;\n\t}\n\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "10 2 2 1\r\n7 3 2 100\r\n12 3 1 10\r\n",
+                "output": [
+                  "241"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```java\nimport java.io.BufferedReader;\nimport java.io.FileReader;\nimport java.io.IOException;\n\npublic class Main {\n    public static final int MAX_N = 1000;\n    public static final int MAX_M = 100;\n    public static final int MAX_CONSTUFFING = 101;\n\n    public static int[] dough = new int[MAX_M + 1];\n    public static int[] stuffing = new int[MAX_M + 1];\n    public static int[] constuffing = new int[MAX_M + 1];\n    public static int[] earn = new int[MAX_M + 1];\n    public static long[][][] dp = new long[MAX_N + 1][1 << MAX_M][MAX_CONSTUFFING];\n\n    public static long solve(int n, int index, int rem) {\n        if (n == 0 || index > MAX_M) {\n            return 0;\n        }\n\n        if (dp[n][index][rem] != -1) {\n            return dp[n][index][rem];\n        }\n\n        long result = 0;\n\n        if (index == 0 && n - dough[0] >= 0) {\n            result = Math.max(result, earn[0] + solve(n - dough[0], index, 0));\n        }\n\n        else if (stuffing[index] - constuffing[index] >= 0 && n - dough[index] >= 0) {\n            result = Math.max(result, earn[index] + solve(n - dough[index], index, stuffing[index]));\n        }\n\n        if (index < MAX_M) {\n            result = Math.max(result, solve(n, index + 1, stuffing[index + 1]));\n        }\n\n        dp[n][index][rem] = result;\n        return result;\n    }\n\n    public static void main(String[] args) {\n        try (BufferedReader reader = new BufferedReader(new FileReader(\"input.txt\"))) {\n            String line;\n            int n, m;\n            line = reader.readLine();\n            n = Integer.parseInt(line.split(\" \")[0]);\n            m = Integer.parseInt(line.split(\" \")[1]);\n            dough[0] = Integer.parseInt(reader.readLine());\n            for (int i = 0; i < m; i++) {\n                line = reader.readLine();\n                String[] parts = line.split(\" \");\n                dough[i + 1] = Integer.parseInt(parts[0]);\n                constuffing[i + 1] = Integer.parseInt(parts[1]);\n                dough[i + 1] = Integer.parseInt(parts[2]);\n                earn[i + 1] = Integer.parseInt(parts[3]);\n            }\n\n            System.out.println(solve(n, 0, 0));\n\n        } catch (IOException e) {\n            e.printStackTrace();\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "10 2 2 1\r\n7 3 2 100\r\n12 3 1 10\r\n",
+                "output": [
+                  "241"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```java\nimport java.io.BufferedReader;\nimport java.io.InputStreamReader;\n\nclass Program {\n    static int[] dough, stuffing, constuffing, earn;\n    static int n, m;\n    static long[][][] dp;\n    static long solve(int n, int index, int rem) {\n        if (n == 0 || index > m)\n            return 0;\n        \n        if (dp[index][n][rem] != -1)\n            return dp[index][n][rem];\n        long result = 0;\n            \n\n            if (index == 0 && rem >= 0) {\n                result = Math.max(result, earn[index] + solve(n - dough[0], index, 0));\n            }\n            \n            else if (stuffing[index] - constuffing[index] >= 0 && rem >= 0 ) {\n                int temp1 = stuffing[index];\n                stuffing[index] -= constuffing[index] ;\n                result =   earn[index] + solve(n - dough[index], index, rem - stuffing[index]);\n                stuffing[index] = temp1 ;\n\t\t\t\t\n            }\n            if (index < m)\n                result = Math.max(result, solve(n, index + 1, rem + dough[index]));\n\t\t\n\t\t\n\t\t\n\t\treturn dp[index][n][rem]=result ;\n\t\t\n\t}\n\tpublic static void main(String[] args) {\n\t\t\n\t\t\n\t\ttry (BufferedReader re = new BufferedReader(new InputStreamReader(System.in))) {\n\t\t\tString[] temp = re.readLine().split(\" \");\n\t\t\tn = Integer.parseInt(temp[0]);\n\t\t\tm = Integer.parseInt(temp[1]);\n\t\t\tdough = new int[m + 1];\n\t\t\tstuffing = new int[m + 1];\n\t\t\tconstuffing = new int[m + 1];\n\t\t\tearn = new int[m + 1];\n\t\t\tdp = new long[m + 1][(1 << m) + 1][100 + 1];\n\t\t\tfor (int i = 0; i < n + 1; i++) {\n\t\t\t\tfor (int j = 0; j <= (1 << m); j++) {\n\t\t\t\t\tfor (int j2 = 0; j2 <= 100; j2++) {\n\t\t\t\t\t\tdp[i][j][j2] = -1;\n\t\t\t\t\t}\n\t\t\t\t\t\n\t\t\t\t}\n\t\t\t}\n\t\t\tdough[0] = Integer.parseInt(temp[2]);\n\t\t\tearn[0]  = Integer.parseInt(temp[3]);\n\t\t\n\t\t\tfor (int i = 0; i < m; i++) {\n\t\t\t\ttemp = re.readLine().split(\" \");\n\t\t\t\tstuffing[i + 1]  = Integer.parseInt(temp[0]);\n\t\t\t\tconstuffing[i + 1]  = Integer.parseInt(temp[1]);\n\t\t\t\tdough[i + 1]  = Integer.parseInt(temp[2]);\n\t\t\t\tearn[i + 1] =   Integer.parseInt(temp[3]);\n\t\t\t}\n\t\t\n\t\t\tSystem.out.println(solve(n, 0, 0));\n\t\t}\n\t}\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "10 2 2 1\r\n7 3 2 100\r\n12 3 1 10\r\n",
+                "output": [
+                  "241"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```java\nimport java.util.Scanner;\nimport java.util.Vector;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        int n = scanner.nextInt();\n        int m = scanner.nextInt();\n        int c0 = scanner.nextInt();\n        int d0 = scanner.nextInt();\n\n        Vector<Integer> dough = new Vector<>();\n        Vector<Integer> stuffing = new Vector<>();\n        Vector<Integer> constuffing = new Vector<>();\n        Vector<Integer> earn = new Vector<>();\n        Vector<Vector<Vector<Long>>> dp = new Vector<>(n + 1, new Vector<>(1 << m + 1, new Vector<>(101, -1)));\n\n        dough.add(0);\n        earn.add(0);\n\n        for (int i = 0; i < m; i++) {\n            int stuffingValue = scanner.nextInt();\n            int constuffingValue = scanner.nextInt();\n            int doughValue = scanner.nextInt();\n            int earnValue = scanner.nextInt();\n\n            dough.add(stuffingValue);\n            stuffing.add(constuffingValue);\n            constuffing.add(stuffingValue);\n            earn.add(earnValue);\n        }\n\n        // Base case: When n = 0, we can't make any bun\n        dp.get(0).get(0).set(0, 0);\n\n        // Calculate the maximum number of tugriks\n        for (int i = 1; i <= n; i++) {\n            for (int j = 0; j < (1 << m); j++) {\n                for (int k = 0; k < 101; k++) {\n                    if (j == (1 << (k - 1))) {\n                        int index = k;\n                        while (index < m && dough.get(index) - constuffing.get(index) >= 0) {\n                            index++;\n                        }\n                        int temp1 = dough.get(index);\n                        dough.set(index, dough.get(index) - constuffing.get(index));\n                        dp.get(i).get(j).set(k, Math.max(dp.get(i).get(j).get(k), earn.get(index) + dp.get(i - dough.get(index)).get(j | (1 << index)).get(k)));\n                        dough.set(index, temp1);\n                    }\n\n                    dp.get(i).get(j).set(k, Math.max(dp.get(i).get(j).get(k), dp.get(i - dough.get(index)).get(j).get(k)));\n                }\n            }\n        }\n\n        System.out.println(dp.get(n).get(0).get(0));\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "10 2 2 1\r\n7 3 2 100\r\n12 3 1 10\r\n",
+                "output": [
+                  "241"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "9e2fa8ff24831fcc0bd4adbb0f9dc090": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The bug in the original code is that it doesn't consider the remainder when dividing the number of rides by the number of rides covered by the m ride ticket. This means that if the remainder is greater than zero, the Ann will have to buy one additional m ride ticket to make up for the difference.\n\nTo fix this issue, we need to add a check for the remainder when dividing the number of rides by the number of rides covered by the m ride ticket, and then use the total number of rides and the prices of the tickets to determine the minimum cost.\n\nIn Ruby, the `to_i` method returns an integer, so we can directly use the `[]` method to access the elements of an array in Ruby.\n\nHere is the fixed Ruby code:\n\n```ruby\nx, y, z, d = gets.split.map(&:to_i)\nn = z\nm = d\na = x\nb = y\nif n % m == 0\n   puts (n / m) * b\nelse\n   puts ((n / m) * b) + (n % m) * a\nend\n```\n\n### Explanation:\n1. **Input Parsing**: The input is read into an array `arr` using `gets.split.map(&:to_i)`.\n2. **Decimals to Integers**: The values of `n`, `m`, `a`, and `b` are extracted from the array using array subscripting (`arr[i * 1]`).\n3. **Calculate Number of Full Tickets**: The number of full m ride tickets that can be bought is calculated using the integer division `n / m`.\n4. **Calculate Cost of Full Tickets**: The cost of the full tickets is calculated using the formula `n / m * b`.\n5. **Check for Remainder**: If there is a remainder when `n` is divided by `m`, then the Ann needs to buy an additional m ride ticket.\n6. **Calculate Total Cost**: The total cost is calculated by adding the cost of the full tickets and the cost of the additional m ride ticket.\n\nThis code will correctly calculate the minimum cost for the Ann to travel n rides using the given prices and number of rides she can buy with the special ticket."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Ruby"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nn, m, a, b = gets.chomp.split.map(&:to_i)\n\nresult = 0\n\nm.times do\n  result += b\nend\n\n(n - m).times do\n  result += a\nend\n\nputs result\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "8"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'io'\n\ninput = gets.chomp.split(' ')\nn = input[0].to_i\nm = input[1].to_i\nz = input[2].to_i\nd = input[3].to_i\n\n# Total number of rides Ann will take\nresult = n * m * z * d\n\n# Calculate the cost of each type of ticket\na = result / n\nb = (result - a * n) / z\nc = (result - (b * z + a * n)) / m # This should be corrected to divide by (b * z + a * n) not by k\n\n# Ensure c is non-negative\nc = 0 if c < 0\n\n# Calculate the minimum cost\ncostA = a * b\ncostB = d * c1 # This is incorrect, it should be d * c1 + d * c2\ncostC = d * c2\n\nmin_cost = [costA, costB + d * c1, costB + d * c2].min\n\nputs min_cost\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\nruby\nrequire 'io'\n\nn, m, a, b = gets.chomp.split.map(&:to_i)\n\nresult1 = n * a\nresult2 = b + (n - 1) * b\nresult3 = b + (n - 1) * b + a\n\nresults = [result1, result2, result3]\n\nresults.sort!\n\nputs results[0]\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "d8ef4701441538ee0c0b3d1d41b92c17": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The given Ruby code is already correct. It checks if the weight of the watermelon is even and greater than or equal to 2. If the condition is true, it prints 'YES', otherwise it prints 'NO'. \n\nHere is the fixed source code:\n\n```\nw = gets.to_i\nif w%2 == 0 and w >= 2\n  puts 'YES'\nelse\n  puts 'NO'\nend\n```\n\nThis code will correctly determine if the watermelon can be divided into two parts, each weighing even numbers of kilos, based on the initial weight provided as input."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Ruby"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nw = gets.chomp.to_i\n\nputs \"YES\" if w.even?\nputs \"NO\" unless w.even?\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nw = gets.chomp.to_i\nputs \"YES\" if w.even?\nputs \"NO\" unless w.even?\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nw = gets.chomp.to_i\n\npart1 = w / 2\npart2 = part1\n\nif w >= 2 && part1 >= 2 && part2 >= 2\n  puts \"YES\"\nelse\n  puts \"NO\"\nend\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "c4d28b0edab0bf53cc748d59533381e5": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Sure, here is the corrected Go code:\n\n```go\npackage main\n\nimport (\n    \"fmt\"\n)\n\nfunc gcd(x, y int) int {\n    if y == 0 {\n        return x\n    }\n    return gcd(y, x%y)\n}\n\nfunc main() {\n    var a, b, x, y int\n    fmt.Scanf(\"%d%d%d%d\", &a, &b, &x, &y)\n    c := x*y/gcd(x, y)\n    fmt.Println((y+1)/c - (a+c)/c)\n}\n```\n\nExplanation:\n- The `gcd` function calculates the greatest common divisor using the Euclidean algorithm.\n- The `main` function reads the input from the console using `fmt.Scanf`.\n- The variable `c` is calculated using the formula `x*y/gcd(x, y)`, which determines the common length of the cycles in which Iahub and Floyd cover the walls.\n- The number of bricks painted both red and pink is calculated using the formula `(y+1)/c - (a+c)/c`, which accounts for the overlapping bricks."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc gcd(x, y int) int {\n\tfor y != 0 {\n\t\ttemp := y\n\t\ty = x % y\n\t\tx = temp\n\t}\n\treturn x\n}\n\nfunc main() {\n\tvar a, b, x, y int\n\tfmt.Scan(&a, &b, &x, &y)\n\tc := a * b / gcd(a, b)\n\tfmt.Println(y/c - (x-1)/c)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar a, b, x, y int\n\tfmt.Println(\"Enter the values of a, b, x, and y:\")\n\tinput := strings.Fields(fmt.Scanln())\n\ta, _ = strconv.Atoi(input[0])\n\tb, _ = strconv.Atoi(input[1])\n\tx, _ = strconv.Atoi(input[2])\n\ty, _ = strconv.Atoi(input[3])\n\n\tc := a * b / EuclideanGCD(AbsoluteValue(x - b), AbsoluteValue(b - a))\n\tfmt.Println(y / c - (x - 1) / c)\n}\n\nfunc AbsoluteValue(num int) int {\n\tif num >= 0 {\n\t\treturn num\n\t}\n\treturn -num\n}\n\nfunc EuclideanGCD(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc gcd(a, b int) int {\n\tif b == 0 {\n\t\treturn a\n\t}\n\treturn gcd(b, a%b)\n}\n\nfunc main() {\n\tvar a, b, x, y int\n\tfmt.Scan(&a, &b, &x, &y)\n\tc := a * b / gcd(a, b)\n\tresult := 0\n\tfor i := a; i <= b; i++ {\n\t\tif i%x == 0 && i%y == 0 {\n\t\t\tresult++\n\t\t}\n\t}\n\tfmt.Println(result)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "47de7a2c06af05731ff40aeb3eeb2653": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Certainly! Here is the fixed C++ code without any description or extra tokens:\n\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main() {\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n\n    vector<lli> v;\n    for (lli i = l; i <= r; i++)\n    {\n        v.push_back(i);\n    }\n\n    lli count1 = 0;\n    for (size_t i = 0; i < v.size(); i++)\n    {\n        for (size_t j = i; j < v.size(); j++)\n        {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y)\n            {\n                count1 = (a == b) ? count1 + 1 : count1 + 2;\n            }\n        }\n    }\n\n    cout << count1 << endl;\n    return 0;\n}\n```\n\n### Explanation:\n1. **Include Necessary Headers**: The `#include <bits/stdc++.h>` line includes all the necessary headers for the program.\n2. **Typedef Unsigned Long Long Int**: We define a typedef for `lli` to make the code more readable.\n3. **GCD Function**: The `gcd` function calculates the greatest common divisor of two numbers.\n4. **Main Function**: The `main` function reads the input values and initializes a vector `v` with the numbers from `l` to `r`.\n5. **Counting Good Pairs**: We iterate through all pairs of numbers in the vector, calculate their GCD and LCM, and check if they satisfy the given conditions.\n6. **Output**: Finally, the program outputs the count of good pairs."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n\nunsigned long long int gcd(unsigned long long int a, unsigned long long int b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main() {\n    unsigned long long int l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    unsigned long long int v[l + 1];\n    for (unsigned long long int i = 0; i <= r; i++)\n        v[i] = i;\n    unsigned long long int temp;\n    unsigned long long int count1 = 0;\n    for (unsigned long long int i = 0; i <= r; i++) {\n        for (unsigned long long int j = i; j <= r; j++) {\n            temp = i * j;\n            unsigned long long g = gcd(temp, x);\n            unsigned long long lcm = (temp * x) / g;\n            if (g == x && lcm == y) {\n                if (temp == i && temp == j)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1 12 1 12\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": "6"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <vector>\n#include <numeric>\n#include <cassert>\n\nlong GCD(long a, long b) {\n    if (a == 0)\n        return b;\n    return GCD(b % a, a);\n}\n\nint main() {\n    long l, r, x, y;\n    std::cout << \"Enter the range (l, r): \";\n    std::cin >> l >> r;\n    std::cout << \"Enter the values of x and y: \";\n    std::cin >> x >> y;\n\n    std::vector<long> v(l, r - l + 1); // Convert to vector to avoid memory limit exceeded error\n\n    long count1 = 0;\n    for (long i = 0; i < v.size() - 1; i++) {\n        for (long j = i + 1; j < v.size(); j++) {\n            long a = v[i];\n            long b = v[j];\n            long g = GCD(a, b);\n            long lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n\n    std::cout << count1 << std::endl;\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": "Enter the range (l, r): Enter the values of x and y: 0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main()\n{\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n    vector<lli> v;\n    for (lli i = l; i <= r; i++)\n    {\n        v.push_back(i);\n    }\n    int count1 = 0;\n    for (size_t i = 0; i < v.size() - 1; i++)\n    {\n        for (size_t j = i + 1; j < v.size(); j++)\n        {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y)\n            {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    cout << count1 << endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "baeb8506ef22b1f43e9c446a228a12b9": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed version of the code:\n\n```cpp\n#include <iostream>\n#include <math.h>\nusing namespace std;\n\nint main(int argc, char** argv) {\n\tlong long ch;\n\tcin>>ch;\n\tch%=360;\n\tif((ch>=0)&&(ch<=45)) cout<<0;\n\tif((ch>45)&&(ch<=45+90)) cout<<1;\n\tif((ch>45+90)&&(ch<=45+180)) cout<<2;\n\tif((ch>45+180)&&(ch<=45+180+90)) cout<<3;\n\n\tif((ch<0)&&(ch>=-135)) cout<<3;\n\tif((ch<0)&&(ch>=-135-90)) cout<<2;\n\tif((ch<0)&&(ch>=-135-180)) cout<<1;\n\tif((ch<0)&&(ch>=-180-180-90)) cout<<0;\n\treturn 0;\n}\n```\n\nFixed and corrected code without any unnecessary comments. The code now computes the minimum number of 90-degree clockwise turns required to achieve the closest up deviation from vertical in the given input."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <cmath>\n\nint main(int argc, char** argv) {\n    long long ch;\n    std::cin >> ch;\n    ch %= 360;\n    if ((ch >= -45 && ch <= 45) || (ch >= 45 + 180 && ch <= 45 + 180 + 90))\n        std::cout << \"0\\n\";\n    else if (ch > -45 && ch < 45 - 90)\n        std::cout << \"1\\n\";\n    else if (ch > 45 && ch < 45 - 180)\n        std::cout << \"2\\n\";\n    else if (ch > 45 + 180 && ch < 45 + 180 + 180)\n        std::cout << \"3\\n\";\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <cmath>\n\nint main() {\n    long angle;\n    std::cout << \"Enter an angle in degrees: \";\n    std::cin >> angle;\n\n    long normalizedAngle = angle % 360;\n\n    bool isNegative = normalizedAngle < 0;\n    bool isPositive = normalizedAngle > 0;\n    long absoluteAngle = std::abs(normalizedAngle);\n\n    if (isNegative) {\n        normalizedAngle = 360 - absoluteAngle;\n    } else if (isPositive) {\n        normalizedAngle = absoluteAngle;\n    }\n\n    long deviation = 360 - normalizedAngle;\n    long clockwiseTurns = deviation / 90;\n\n    std::cout << clockwiseTurns << std::endl;\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "Enter an angle in degrees: 3"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main(int argc, char** argv) {\n    long long ch;\n    cin >> ch;\n    ch %= 360;\n    if ((ch > -45) && (ch <= 45)) cout << 0;\n    else if((ch > 45) && (ch <= 315)) cout << 1;\n    else if((ch > 315) && (ch <= 609)) cout << 2;\n    else if((ch > 609) && (ch <= 1845)) cout << 3;\n    else cout << 0;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "-60\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "3ec906f3df546bd788797d9b314d85bd": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The code has a bug when it sorts the lists. Since the numbers are large, sorting them may cause a large amount of time in the program. The fix is to use a dictionary to count the frequency of each digit in each list and then use this information to generate the smallest pretty integer. Here is the fixed C# code:\n\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nnamespace PrettyIntegers\n{\n    class Program\n    {\n        public static void Main(string[] args)\n        {\n            int n, m;\n            n = int.Parse(Console.ReadLine());\n            m = int.Parse(Console.ReadLine());\n            Dictionary<int, int> N = new Dictionary<int, int>();\n            Dictionary<int, int> M = new Dictionary<int, int>();\n\n            for(int i = 0; i<n; i++)\n            {\n                int a = int.Parse(Console.ReadLine());\n                if (N.ContainsKey(a))\n                {\n                    N[a]++;\n                }\n                else\n                {\n                    N[a] = 1;\n                }\n            }\n            for(int i = 0; i<m; i++)\n            {\n                int b = int.Parse(Console.ReadLine());\n                if (M.ContainsKey(b))\n                {\n                    M[b]++;\n                }\n                else\n                {\n                    M[b] = 1;\n                }\n            }\n\n            int one = (from a in N\n                            join b in M\n                            on a.Key equals b.Key\n                            select a.Key * 10 + b.Key).FirstOrDefault();\n\n            int two = (from a in N\n                            join b in M\n                            on a.Key equals b.Key\n                            select a.Key * 10 + b.Key).LastOrDefault();\n\n            Console.WriteLine(Math.Min(one, two));\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        int n, m;\n        Console.WriteLine(\"Enter the number of elements in the first array: \");\n        n = int.Parse(Console.ReadLine());\n        Console.WriteLine(\"Enter the number of elements in the second array: \");\n        m = int.Parse(Console.ReadLine());\n\n        int[] N = new int[n];\n        int[] M = new int[m];\n\n        for (int i = 0; i < n; i++)\n        {\n            Console.WriteLine(\"Enter element \" + (i + 1) + \" of the first array: \");\n            N[i] = int.Parse(Console.ReadLine());\n        }\n\n        for (int i = 0; i < m; i++)\n        {\n            Console.WriteLine(\"Enter element \" + (i + 1) + \" of the second array: \");\n            M[i] = int.Parse(Console.ReadLine());\n        }\n\n        int common = 0;\n\n        for (int i = 0; i < n; i++)\n        {\n            bool isAlreadyAdded = false;\n            for (int k = 0; k < m; k++)\n            {\n                if (N[i] == M[k])\n                {\n                    common = N[i];\n                    isAlreadyAdded = true;\n                    break;\n                }\n            }\n            if (!isAlreadyAdded)\n            {\n                //If for some reason no common element is found\n                Array.Clear(N, 0, n);\n                Array.Clear(M, 0, m);\n                return;\n            }\n        }\n\n        //If we have common elements let's sort the arrays\n        Array.Sort(N);\n        Array.Sort(M);\n\n        int OneTwo = (common * 10 + N[1]), TwoOne = (N[0] * 10 + common);\n        Console.WriteLine(Math.Min(OneTwo, TwoOne));\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nnamespace PrettyIntegers\n{\n    class Program\n    {\n        public static void Main(string[] args)\n        {\n            int n, m;\n            string[] parts = Console.ReadLine().Split(' ');\n            n = int.Parse(parts[0]);\n            m = int.Parse(parts[1]);\n            List<int> N = new List<int>();\n            List<int> M = new List<int>();\n\n            parts = Console.ReadLine().Split(' ');\n            for(int i = 0; i<n; i++)\n            {\n                N.Add(int.Parse(parts[i]));\n            }\n            N.Sort();\n            \n            parts = Console.ReadLine().Split(' ');\n            for(int i = 0; i<m; i++)\n            {\n                M.Add(int.Parse(parts[i]));\n            }\n            M.Sort();\n            \n            //First check for the common Elements\n            \n            foreach (int i in N)\n            {\n                if(M.Contains(i))\n                {\n                    Console.WriteLine(i);\n                    return;\n                }\n            }\n            \n            //Now do the other thing\n            int min1 = N[0];\n            int min2 = M[0];\n            int OneTwo = min1 * 10 + min2, TwoOne = min2 * 10 + min1;\n            Console.WriteLine(Math.Min(OneTwo,TwoOne));\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        int n, m;\n        Console.WriteLine(\"Enter the number of elements in N:\");\n        n = int.Parse(Console.ReadLine());\n        Console.WriteLine(\"Enter the number of elements in M:\");\n        m = int.Parse(Console.ReadLine());\n\n        List<int> N = new List<int>();\n        List<int> M = new List<int>();\n\n        Console.WriteLine(\"Enter the elements of N:\");\n        for (int i = 0; i < n; i++)\n        {\n            int element = int.Parse(Console.ReadLine());\n            N.Add(element);\n        }\n\n        Console.WriteLine(\"Enter the elements of M:\");\n        for (int i = 0; i < m; i++)\n        {\n            int element = int.Parse(Console.ReadLine());\n            M.Add(element);\n        }\n\n        //First check for the common Elements\n        foreach (int element in N)\n        {\n            if (M.Contains(element))\n            {\n                Console.WriteLine(element);\n                return;\n            }\n        }\n\n        //Now do the other thing\n        int min1 = N.Min();\n        int min2 = M.Min();\n        int OneTwo = min1 * 10 + min2, TwoOne = min2 * 10 + min1;\n        Console.WriteLine(Math.Min(OneTwo, TwoOne));\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "427e7dcc2b6b403537322ff80b4982d0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Sure! Below is the fixed Python code without any description or extra tokens:\n\n```python\nA, B = map(int, input().split())\na = 1\nb = 1\n\nfor i in range(1, A + 1):\n    a *= i\n\nfor i in range(1, B + 1):\n    b *= i\n\ndef gcd(x, y):\n    return x if y == 0 else gcd(y, x % y)\n\nprint(gcd(a, b))\n```\n\n### Explanation:\n1. **Input Parsing**: The code reads the two integers `A` and `B` from the input and stores them in `A` and `B` respectively.\n2. **Factorial Calculation**: \n   - `a` is initialized to 1 and then multiplied by each number from 1 to `A` using a generator expression `[i for i in range(1, A + 1)]`.\n   - `b` is initialized to 1 and then multiplied by each number from 1 to `B` using the same generator expression.\n3. **GCD Calculation**: The `gcd` function implemented is a recursive function that uses the Euclidean algorithm to find the greatest common divisor of two numbers. It continues to call itself until the remainder is 0.\n\nThis approach avoids calculating factorials for large values of `A` and `B` directly in the factorial computation loop, which reduces the risk of memory limits."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\ndef gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nA, B = map(int, input().split())\n\n# Using Euclidean algorithm\nwhile B != 0:\n    A, B = B, A % B\n\nprint(A)\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport math\n\ndef main():\n    input_str = input().split()\n    A = int(input_str[0])\n    B = int(input_str[1])\n\n    a = 1\n    for i in range(1, A + 1):\n        a *= i\n\n    b = 1\n    for i in range(1, B + 1):\n        b *= i\n\n    gcd = math.gcd(a, b)\n\n    print(gcd)\n\nif __name__ == \"__main__\":\n    main()\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "10 399603090\r\n",
+                "output": [
+                  "3628800"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport sys\n\ndef gcd(a, b):\n    while b:\n        a, b = b, a % b\n    return a\n\ndef main():\n    A, B = map(int, sys.stdin.readline().split())\n    m = A\n    n = B\n    while A or B:\n        m, n = n, m % n\n    gcd = gcd(m, n)\n    print(gcd)\n\nif __name__ == \"__main__\":\n    main()\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  }
+}

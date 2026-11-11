@@ -26,8 +26,8 @@ repair:
 result:
   k: 10
 state:
-  action: start
-  it: 0
+  action: re_cal
+  it: 3
 termination:
   max_it: 3
 translate:

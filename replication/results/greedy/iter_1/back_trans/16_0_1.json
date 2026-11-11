@@ -1,0 +1,74 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-977",
+        "object": "chat.completion",
+        "created": 1794369842,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    return if (input % 2 == 0) \"Mahmoud\" else \"Ehab\"\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 144,
+            "prompt_tokens_details": {
+                "cached_tokens": 41
+            },
+            "completion_tokens": 59,
+            "total_tokens": 203
+        },
+        "prompt": "Here is code in C programming lanaguge. Translate the following code from C to Kotlin programming lanaguge. Do not output any extra description or tokens other than the translated code. \n\n#include <stdio.h>\n\nint main() {\n    int input;\n    scanf(\"%d\", &input);\n    printf(\"%s\\n\", getWinner(input));\n    return 0;\n}\n\nchar* getWinner(int input) {\n    if (input % 2 == 0) {\n        return \"Mahmoud\";\n    } else {\n        return \"Ehab\";\n    }\n}"
+    },
+    "source_data": {
+        "delete_cnt": 1,
+        "fix_code_uid": "",
+        "difficulty": 800,
+        "replace_cnt": 1,
+        "fix_ops_cnt": 2,
+        "prob_desc_output_spec": "Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.",
+        "apr_id": "dfc1dcd44fec0030fa56afe726073fd5",
+        "bug_source_code": "#include <stdio.h>\n\nint main() {\n    int input;\n    scanf(\"%d\", &input);\n    printf(\"%s\\n\", getWinner(input));\n    return 0;\n}\n\nchar* getWinner(int input) {\n    if (input % 2 == 0) {\n        return \"Mahmoud\";\n    } else {\n        return \"Ehab\";\n    }\n}",
+        "prob_desc_input_spec": "The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.",
+        "src_uid": "5e74750f44142624e6da41d4b35beb9a",
+        "bug_code_uid": "1b3c229a510a79b7252e4384f05fa5e2",
+        "equal_cnt": 3,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.967391312122345,
+        "bug_exec_outcome": "COMPILATION_ERROR",
+        "lang_cluster": "Kotlin",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "1",
+            "2"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?",
+        "lang": "Kotlin",
+        "fix_exec_outcome": "",
+        "insert_cnt": 0,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.",
+        "file_name": "Kotlin.jsonl",
+        "tags": [
+            "math",
+            "games"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1522771500",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "Ehab",
+            "Mahmoud"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"1\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"2\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"10000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"33333\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"5\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"1000000000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"999999999\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"123123123\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222221\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222220\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"3\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"4\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"6\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"7\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"8\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"9\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"10\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870912\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870913\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"536870911\\r\\n\", \"output\": [\"Ehab\"]}]",
+        "source_lang": "Kotlin",
+        "target_lang": "C",
+        "transed_file": "16_0_1"
+    }
+}

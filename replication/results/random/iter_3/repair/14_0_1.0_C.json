@@ -1,0 +1,73 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-597",
+        "object": "chat.completion",
+        "created": 1794371244,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "Sure, here is the fixed C code without any description or extra tokens:\n\n```c\n#include <stdio.h>\n\ndouble buyNow(double H, double cost, double N) {\n    double bulkiDef = H / N;\n    int bulki = (abs(bulkiDef - bulkiDef) > 0.00001) ? ceil(bulkiDef) : bulkiDef;\n    return bulki * cost;\n}\n\nint main() {\n    double H, delta, cost, N;\n    scanf(\"%lf %lf %lf %lf\", &H, &delta, &cost, &N);\n\n    int currMins = (H / 60) * 60 + delta;\n    int deltaMins = 1200 - currMins;\n\n    if (deltaMins <= 0) {\n        printf(\"%lf\\n\", buyNow(H, cost, N));\n    } else {\n        double resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N);\n        double resNow = buyNow(H, cost, N);\n        double res = (resSale < resNow) ? resSale : resNow;\n        printf(\"%.2f\\n\", res);\n    }\n\n    return 0;\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 740,
+            "prompt_tokens_details": {
+                "cached_tokens": 351
+            },
+            "completion_tokens": 269,
+            "total_tokens": 1009
+        },
+        "prompt": "Fix a buggy program written in C language to solve the following programming problem:\nDescription: Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?\nInput Specification: The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.\nOutput Specification: Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.\n\nSample Input:\n1\nSample Output:\nEhab\n\nSample Input:\n2\nSample Output:\nMahmoud\n\nNotes: NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.\nTake input from standard input and output to standard output\n\nHere is the code with a bug of RUNTIME_ERROR:\n\n\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\ndouble buyNow(double H, double cost, double N) {\n    double bulkiDef = H / N;\n    int bulki = (abs(bulkiDef - bulkiDef) > 0.00001) ? ceil(bulkiDef) : bulkiDef;\n    return bulki * cost;\n}\n\nint main() {\n    char input[100];\n    scanf(\"%s\", input);\n    char *hours = strtok(input, \" \");\n    char *mins = strtok(NULL, \" \");\n    int hoursValue = atoi(hours);\n    int minsValue = atoi(mins);\n\n    scanf(\"%s\", input);\n    char *H = strtok(input, \" \");\n    char *delta = strtok(NULL, \" \");\n    char *cost = strtok(NULL, \" \");\n    char *N = strtok(NULL, \" \");\n    double HValue = atof(H);\n    double deltaValue = atof(delta);\n    double costValue = atof(cost);\n    double NValue = atof(N);\n\n    int currMins = hoursValue * 60 + minsValue;\n    int deltaMins = 1200 - currMins;\n\n    if (deltaMins <= 0) {\n        printf(\"%.2f\\n\", buyNow(HValue, costValue, NValue));\n    } else {\n        double resSale = buyNow(HValue + (deltaMins * deltaValue), costValue * 0.8, NValue);\n        double resNow = buyNow(HValue, costValue, NValue);\n        double res = (resSale < resNow) ? resSale : resNow;\n        printf(\"%.2f\\n\", res);\n    }\n\n    return 0;\n}\n\n\nProvide the fixed C code without any description or extra tokens.\n\nFixed source code:"
+    },
+    "source_data": {
+        "delete_cnt": 8,
+        "fix_code_uid": "",
+        "difficulty": 800,
+        "replace_cnt": 9,
+        "fix_ops_cnt": 19,
+        "prob_desc_output_spec": "Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.",
+        "apr_id": "ac2dc4be2d05d709722ae9aadce585e1",
+        "bug_source_code": "\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\ndouble buyNow(double H, double cost, double N) {\n    double bulkiDef = H / N;\n    int bulki = (abs(bulkiDef - bulkiDef) > 0.00001) ? ceil(bulkiDef) : bulkiDef;\n    return bulki * cost;\n}\n\nint main() {\n    char input[100];\n    scanf(\"%s\", input);\n    char *hours = strtok(input, \" \");\n    char *mins = strtok(NULL, \" \");\n    int hoursValue = atoi(hours);\n    int minsValue = atoi(mins);\n\n    scanf(\"%s\", input);\n    char *H = strtok(input, \" \");\n    char *delta = strtok(NULL, \" \");\n    char *cost = strtok(NULL, \" \");\n    char *N = strtok(NULL, \" \");\n    double HValue = atof(H);\n    double deltaValue = atof(delta);\n    double costValue = atof(cost);\n    double NValue = atof(N);\n\n    int currMins = hoursValue * 60 + minsValue;\n    int deltaMins = 1200 - currMins;\n\n    if (deltaMins <= 0) {\n        printf(\"%.2f\\n\", buyNow(HValue, costValue, NValue));\n    } else {\n        double resSale = buyNow(HValue + (deltaMins * deltaValue), costValue * 0.8, NValue);\n        double resNow = buyNow(HValue, costValue, NValue);\n        double res = (resSale < resNow) ? resSale : resNow;\n        printf(\"%.2f\\n\", res);\n    }\n\n    return 0;\n}\n",
+        "prob_desc_input_spec": "The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.",
+        "src_uid": "5e74750f44142624e6da41d4b35beb9a",
+        "bug_code_uid": "6a4c7d8b091c5aa2b2b999b9b4fe0b2e",
+        "equal_cnt": 19,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.20666666328907013,
+        "bug_exec_outcome": "RUNTIME_ERROR",
+        "lang_cluster": "C",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "1",
+            "2"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?",
+        "lang": "Kotlin",
+        "fix_exec_outcome": "",
+        "insert_cnt": 2,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.",
+        "file_name": "Kotlin.jsonl",
+        "tags": [
+            "math",
+            "games"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1522771500",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "Ehab",
+            "Mahmoud"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"1\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"2\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"10000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"33333\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"5\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"1000000000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"999999999\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"123123123\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222221\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222220\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"3\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"4\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"6\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"7\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"8\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"9\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"10\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870912\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870913\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"536870911\\r\\n\", \"output\": [\"Ehab\"]}]",
+        "source_lang": "Kotlin",
+        "target_lang": "C"
+    }
+}
