@@ -65,10 +65,22 @@ def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_p
     env["API_BASE"] = api_base
     env["MODEL_NAME"] = model
     env["EXECL_URL"] = execl_url
-    env["PYTHONPATH"] = os.path.join(PROJECT_ROOT, "LANTERN") + ":" + env.get("PYTHONPATH", "")
+    
+    venv_site = os.path.join(PROJECT_ROOT, ".venv", "Lib", "site-packages")
+    python_paths = [os.path.join(PROJECT_ROOT, "LANTERN")]
+    if os.path.exists(venv_site):
+        python_paths.append(venv_site)
+    if env.get("PYTHONPATH"):
+        python_paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
 
-    venv_python = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
-    python_bin = venv_python if os.path.exists(venv_python) else sys.executable
+    venv_win = os.path.join(PROJECT_ROOT, ".venv", "Scripts", "python.exe")
+    venv_unix = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
+    python_bin = sys.executable
+    if os.path.exists(venv_win):
+        python_bin = venv_win
+    elif os.path.exists(venv_unix):
+        python_bin = venv_unix
 
     cmd = [
         python_bin,
@@ -873,8 +885,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             else:
                 # launch it
                 script = os.path.join(REPLICATION_DIR, "scripts", "local_exec_eval.py")
-                venv_python = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
-                python_bin = venv_python if os.path.exists(venv_python) else sys.executable
+                venv_win = os.path.join(PROJECT_ROOT, ".venv", "Scripts", "python.exe")
+                venv_unix = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
+                python_bin = sys.executable
+                if os.path.exists(venv_win):
+                    python_bin = venv_win
+                elif os.path.exists(venv_unix):
+                    python_bin = venv_unix
                 proc = subprocess.Popen([python_bin, script, "5005"], cwd=PROJECT_ROOT)
                 execl_state["process"] = proc
                 time.sleep(1.0)
