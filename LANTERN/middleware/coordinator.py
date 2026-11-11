@@ -178,11 +178,11 @@ class Coordinator:
 
             if self.__perform_action(
                 decide.run, 
-                self.__check_state("it", 0, "ge") and self.__check_state("action", "init") and self.__check_mode(["reasoning", "nohist", "nocot"], "in"), 
+                self.__check_state("it", 0, "ge") and self.__check_state("action", "init") and self.__check_mode(["reasoning", "nohist", "nocot", "classifier_reasoning", "classifier"], "in"), 
                 this_it, 
                 "decide", 
                 "determining target language", 
-                self.__get_args("base_dir", "num_proc", "dry_run", f"it:{this_it}", "translate.mode", "hist_top_k", "dataset_path")
+                self.__get_args("base_dir", "num_proc", "dry_run", f"it:{this_it}", "translate.mode", "hist_top_k", "dataset_path", f"config_path:{self.config_path}")
             ):
                 self.__update_state(action="decide")
 

@@ -395,6 +395,7 @@ HTML_PAGE = """<!DOCTYPE html>
             <label>Strategy / Research Question</label>
             <select id="strategy">
               <option value="reasoning">Reasoning Strategy (LANTERN) [RQ1-R, RQ2-R]</option>
+              <option value="classifier">LANTERN + Bug Classifier [RQ4 Extension]</option>
               <option value="greedy">Greedy Selection [RQ2-R]</option>
               <option value="random">Random Selection [RQ2-R]</option>
               <option value="direct">Direct Repair Baseline [RQ1-R]</option>

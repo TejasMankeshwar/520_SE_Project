@@ -196,7 +196,7 @@ def run(base_dir, num_proc, dry_run, it, mode, r_mode, dataset_path, config_path
 
     decision = TransDecision(base_dir, it, config_path)
 
-    if mode in ["reasoning", "nohist", "nocot"]:
+    if mode in ["reasoning", "nohist", "nocot", "classifier_reasoning", "classifier"]:
         build_target_db(base_dir, it)
 
 

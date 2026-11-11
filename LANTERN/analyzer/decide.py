@@ -6,6 +6,7 @@ sys.path.append(project_root)
 import time
 import tqdm
 import json
+import yaml
 import openai
 import requests
 # from openai import OpenAI
@@ -17,6 +18,8 @@ from promptsource.templates import Template
 from analyzer.decision import TransDecision
 from middleware import retrieval
 from middleware import prompt
+from middleware.history import get_historical_chain
+from classifier.bug_classifier import get_classifier
 
 SHORT_LANG_MAP = {
     "GNU C++": "C++",
@@ -73,8 +76,10 @@ model_name = os.environ["MODEL_NAME"]
 
 
 
-def gen(prompt_text, temperature, nsample):
+def gen(prompt_text, temperature, nsample, sys_prompt=None):
     cnt = 0
+    if sys_prompt is None:
+        sys_prompt = f"{prompt.PROMPTS['system_decide']}" if 'claude' not in model_name else f"{prompt.PROMPTS['system_decide_cs']}"
     while True:
         if cnt == 999:
             return None
@@ -82,7 +87,7 @@ def gen(prompt_text, temperature, nsample):
             c = openai.ChatCompletion.create(
                 model=model_name,
                 messages=[
-                    {"role": "system", "content": f"{prompt.PROMPTS['system_decide']}" if 'claude' not in model_name else f"{prompt.PROMPTS['system_decide_cs']}"},
+                    {"role": "system", "content": sys_prompt},
                     {"role": "user", "content": f"{prompt_text}"},
                 ],
                 temperature=temperature,
@@ -155,33 +160,69 @@ def gen_request(prompt_text, temperature, nsample):
 
 
 
-def process_prompt(dt, bug_retrieval, temperature, mode, dec_dir, index, dry_run=0):
+def process_prompt(dt, bug_retrieval, temperature, mode, dec_dir, index, dry_run=0, candidates=None, characteristics=None):
     file_path = os.path.join(dec_dir, f"{index}_{temperature}_{dt['lang_cluster']}.json")
     if not os.path.exists(file_path):
         dt["prob_desc_sample_inputs"] = json.loads(dt["prob_desc_sample_inputs"])
         dt["prob_desc_sample_outputs"] = json.loads(dt["prob_desc_sample_outputs"])
-        if mode == 'nohist':
+        if mode in ['classifier_reasoning', 'classifier'] or candidates is not None:
+            lm_io = prompt.classifier_decision(bug_retrieval)
+            sys_prompt = prompt.PROMPTS['system_decide_classifier']
+        elif mode == 'nohist':
             lm_io = prompt.nohist(bug_retrieval)
+            sys_prompt = prompt.PROMPTS['system_decide']
         else:
             lm_io = prompt.decision(bug_retrieval)
+            sys_prompt = prompt.PROMPTS['system_decide']
         assert len(lm_io) == 2, f"{json.dumps(lm_io, indent=4)}"
         if dry_run:
-            mock_content = '```json\n{"Target Language": "Python", "Justification": "High repair capability in Python"}\n```'
+            chosen_target = candidates[0] if (candidates and len(candidates) > 0) else "Python"
+            mock_content = f'```json\n{{"Target Language": "{chosen_target}", "Justification": "Selected from narrowed candidate languages [{", ".join(candidates if candidates else [chosen_target])}] based on predicted bug characteristics."}}\n```'
             out = {"choices": [{"message": {"content": mock_content}}], "prompt": lm_io[0]}
-            export_data = {"oai_response": out, "source_data": dt}
+            export_data = {
+                "oai_response": out,
+                "source_data": dt,
+                "candidate_languages": candidates,
+                "predicted_characteristics": characteristics
+            }
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
         else:
-            out = gen(lm_io[0], temperature, 1)
+            out = gen(lm_io[0], temperature, 1, sys_prompt=sys_prompt)
             # out = gen_request(lm_io[0], temperature, 1)
-            export_data = {"oai_response": out, "source_data": dt}
+            export_data = {
+                "oai_response": out,
+                "source_data": dt,
+                "candidate_languages": candidates,
+                "predicted_characteristics": characteristics
+            }
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
 
 
-def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path):
+def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path, config_path=None, **kwargs):
     iter_dir = os.path.join(base_dir, f"iter_{it}")
     dec_dir = os.path.join(iter_dir, f"decide")
     if not os.path.exists(dec_dir):
         os.makedirs(dec_dir, exist_ok=True)
+
+    # Check if classifier mode is enabled
+    classifier_enabled = mode in ["classifier_reasoning", "classifier"]
+    classifier_top_k = 3
+    classifier_model_path = None
+    if config_path and os.path.exists(config_path):
+        try:
+            with open(config_path, "r") as cf:
+                cfg = yaml.safe_load(cf)
+            clf_cfg = cfg.get("classifier", {})
+            if clf_cfg.get("enabled", False):
+                classifier_enabled = True
+            classifier_top_k = clf_cfg.get("top_k", 3)
+            classifier_model_path = clf_cfg.get("model_path", None)
+        except Exception as e:
+            print(f"Warning reading config file {config_path}: {e}")
+
+    classifier = get_classifier(model_path=classifier_model_path, top_k=classifier_top_k) if classifier_enabled else None
+    if classifier_enabled:
+        print(f"Classifier-guided target-language selection ACTIVE (Top-{classifier_top_k} candidates)")
 
     apr_dataset = datasets.load_from_disk(dataset_path)
 
@@ -221,10 +262,25 @@ def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path):
                     uid = dt["bug_code_uid"]
                     if uid in decision_data:
                         continue
-                if mode == 'nohist':
+                candidates = None
+                characteristics = None
+                if classifier_enabled and classifier is not None:
+                    attempted_langs = get_historical_chain(base_dir, dt["bug_code_uid"], it, 'target_lang')
+                    characteristics, candidates, justification = classifier.predict_and_filter(
+                        dt, attempted_langs=attempted_langs, top_k=classifier_top_k
+                    )
+                    classifier_info = dict(characteristics)
+                    classifier_info["justification"] = justification
+                    classifier_info["candidates"] = candidates
+                    bug_retrieval = retrieval.retrieve(
+                        base_dir, it, dt["bug_code_uid"], hist_top_k, bug_properties, cos,
+                        candidate_scope=candidates, classifier_info=classifier_info
+                    )
+                elif mode == 'nohist':
                     bug_retrieval = retrieval.retrieve(base_dir, it, dt["bug_code_uid"], hist_top_k, bug_properties, cos, nohist=True)
                 else:
                     bug_retrieval = retrieval.retrieve(base_dir, it, dt["bug_code_uid"], hist_top_k, bug_properties, cos)
+
                 future = executor.submit(
                     process_prompt,
                     dt,
@@ -234,6 +290,8 @@ def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path):
                     dec_dir,
                     idx,
                     dry_run,
+                    candidates,
+                    characteristics,
                 )
                 futures.append(future)
 
@@ -287,5 +345,10 @@ if __name__ == "__main__":
         default="/root/my/data/xCodeEval/apr",
         help="APR dataset path.",
     )
+    parser.add_argument(
+        "--config_path",
+        default=None,
+        help="Path to coordinator config file.",
+    )
     args = parser.parse_args()
-    run(args.base_dir, args.num_proc, args.dry_run, args.it, args.hist_top_k, args.dataset_path)
+    run(args.base_dir, args.num_proc, args.dry_run, args.it, args.mode, args.hist_top_k, args.dataset_path, args.config_path)

@@ -252,7 +252,21 @@ def build_target_db(base_dir, it):
                 # Get target language and code ID
                 target_lang = code_json["Target Language"]
                 
-                
+                # If classifier candidate languages were specified, validate candidate compliance
+                candidate_langs = data.get("candidate_languages")
+                if candidate_langs and isinstance(candidate_langs, list):
+                    # Check if target_lang is in candidates (case-insensitive match)
+                    matched_lang = None
+                    for c_lang in candidate_langs:
+                        if target_lang.strip().lower() == c_lang.strip().lower():
+                            matched_lang = c_lang
+                            break
+                    if matched_lang:
+                        target_lang = matched_lang
+                    else:
+                        print(f"Notice: LLM selected '{target_lang}' which is outside narrowed candidates {candidate_langs}. Falling back to top candidate '{candidate_langs[0]}'.")
+                        target_lang = candidate_langs[0]
+
                 # Store in target_db
                 target_db[code_id] = target_lang
     
@@ -534,7 +548,7 @@ def process_history(history_df):
     return output
 
 
-def process_df(query_df, similar_bugs_df, similar_bugs_t_df, print_mode=False, nohist=False):
+def process_df(query_df, similar_bugs_df, similar_bugs_t_df, print_mode=False, nohist=False, candidate_scope=None, classifier_info=None):
     if print_mode:
         return (query_df, similar_bugs_df, similar_bugs_t_df)
     bug_retrieval = dict()
@@ -545,12 +559,25 @@ def process_df(query_df, similar_bugs_df, similar_bugs_t_df, print_mode=False, n
     repair_hist = process_history(similar_bugs_df)
     trans_repair_hist = '' if similar_bugs_t_df is None else process_history(similar_bugs_t_df)
     bug_retrieval['history'] = repair_hist if trans_repair_hist == '' else repair_hist + '\n\n' + 'Historical Translation-Repair Data:\n' + trans_repair_hist
-    bug_retrieval['scope'] = '[C, C#, C++, Go, Java, Javascript, Kotlin, PHP, Python, Ruby, Rust]'
+    
+    # Target language candidate space: narrowed by classifier if provided, otherwise all 11 languages
+    if candidate_scope and isinstance(candidate_scope, (list, tuple, set)):
+        bug_retrieval['scope'] = '[' + ', '.join(candidate_scope) + ']'
+    else:
+        bug_retrieval['scope'] = '[C, C#, C++, Go, Java, Javascript, Kotlin, PHP, Python, Ruby, Rust]'
+
+    if classifier_info and isinstance(classifier_info, dict):
+        bug_retrieval['predicted_category'] = classifier_info.get('category', 'Algorithmic / General Issue')
+        bug_retrieval['predicted_bottleneck'] = classifier_info.get('primary_bottleneck', 'Logic / Execution Outcome')
+        bug_retrieval['predicted_complexity'] = classifier_info.get('complexity_level', 'Medium')
+        bug_retrieval['predicted_tags'] = str(classifier_info.get('algorithmic_focus', query_df.get('tags', [])))
+        bug_retrieval['classifier_justification'] = classifier_info.get('justification', '')
+
     bug_retrieval['attempted'] = query_df['translation_history']
     return bug_retrieval
 
 
-def retrieve(base_dir, it, bug_code_uid, top_k, bug_properties, cos, print_mode=False, nohist=False):
+def retrieve(base_dir, it, bug_code_uid, top_k, bug_properties, cos, print_mode=False, nohist=False, candidate_scope=None, classifier_info=None):
     iter1_dir = os.path.join(base_dir, 'iter_1')
     initial_unfixed_file = os.path.join(iter1_dir, 'unfixed.json')
     with open(initial_unfixed_file, 'r') as uf1:
@@ -566,7 +593,7 @@ def retrieve(base_dir, it, bug_code_uid, top_k, bug_properties, cos, print_mode=
         similar_bugs_t_df = retrieve_trans(base_dir, it, bug_code_uid, top_k, trans_fixed_ids, bug_properties, cos, print_mode)
     else:
         similar_bugs_t_df = None
-    return process_df(query_df, similar_bugs_df, similar_bugs_t_df, print_mode, nohist)
+    return process_df(query_df, similar_bugs_df, similar_bugs_t_df, print_mode, nohist, candidate_scope=candidate_scope, classifier_info=classifier_info)
 
 
 def print_bug_info(query_df, similar_bugs_df):

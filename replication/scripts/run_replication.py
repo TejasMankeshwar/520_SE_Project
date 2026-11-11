@@ -21,6 +21,7 @@ LANTERN_DIR = os.path.join(PROJECT_ROOT, "LANTERN")
 
 STRATEGIES = {
     "reasoning": "replication/configs/replicate_reasoning.yaml",
+    "classifier": "replication/configs/replicate_classifier.yaml",
     "greedy": "replication/configs/replicate_greedy.yaml",
     "random": "replication/configs/replicate_random.yaml",
     "direct": "replication/configs/replicate_direct.yaml",
