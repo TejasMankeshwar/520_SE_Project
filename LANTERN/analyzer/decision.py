@@ -45,6 +45,8 @@ class TransDecision:
         dec_path = os.path.join(base_dir, f"iter_{it}/decision.json")
         with open(dec_path, "r") as f:
             data = json.load(f)
+        if id not in data:
+            return self.get_random_lang(base_dir, id, self.LANGS)
         return data[id]
     
     def get_diff(self, base_dir):

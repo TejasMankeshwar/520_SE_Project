@@ -26,8 +26,8 @@ repair:
 result:
   k: 10
 state:
-  action: init
-  it: 1
+  action: save_history
+  it: 3
 termination:
   max_it: 3
 translate:

@@ -83,6 +83,7 @@ def gen(prompt, temperature, nsample):
                     {"role": "user", "content": f"{prompt}"},
                 ],
                 temperature=temperature,
+                max_tokens=2048,
                 top_p=1,
                 n=nsample,
                 do_sample=True,
