@@ -52,7 +52,14 @@ def run_strategy(strategy_name: str, config_path: str, model_name: str, api_base
     env["API_BASE"] = api_base
     env["MODEL_NAME"] = model_name
     env["EXECL_URL"] = execl_url
-    env["PYTHONPATH"] = LANTERN_DIR + ":" + env.get("PYTHONPATH", "")
+
+    venv_site = os.path.join(PROJECT_ROOT, ".venv", "Lib", "site-packages")
+    python_paths = [LANTERN_DIR]
+    if os.path.exists(venv_site):
+        python_paths.append(venv_site)
+    if env.get("PYTHONPATH"):
+        python_paths.append(env["PYTHONPATH"])
+    env["PYTHONPATH"] = os.pathsep.join(python_paths)
 
     python_bin = sys.executable
     cmd = [python_bin, os.path.join(LANTERN_DIR, "main.py"), "--config", actual_config_path]
