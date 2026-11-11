@@ -817,8 +817,13 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/eval_metrics":
-            venv_python = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
-            python_bin = venv_python if os.path.exists(venv_python) else sys.executable
+            venv_win = os.path.join(PROJECT_ROOT, ".venv", "Scripts", "python.exe")
+            venv_unix = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
+            python_bin = sys.executable
+            if os.path.exists(venv_win):
+                python_bin = venv_win
+            elif os.path.exists(venv_unix):
+                python_bin = venv_unix
             eval_script = os.path.join(REPLICATION_DIR, "scripts", "evaluate_metrics.py")
             res = subprocess.run([python_bin, eval_script, "--results_dir", RESULTS_DIR], capture_output=True, text=True)
             self.send_json({"output": res.stdout, "error": res.stderr})
