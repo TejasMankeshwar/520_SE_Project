@@ -480,9 +480,57 @@ HTML_PAGE = """<!DOCTYPE html>
   <!-- TAB: METRICS -->
   <div id="tab-metrics" class="tab-content">
     <div class="card">
-      <h2>Evaluation Metrics (LANTERN Paper Benchmarks)</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; gap: 12px; flex-wrap: wrap;">
+        <div>
+          <h2 style="margin-bottom: 4px;">Live Local Experiments Summary (All Proposal Metrics)</h2>
+          <p style="font-size: 12px; color: var(--text-muted);">
+            Computed directly from <code>replication/results</code>: Pass@1/Pass@10, MAP@k, NDCG@k, Precision@k, Recall@k, F1@k, First Fix Iteration, Translation Attempts, and LLM Token Usage.
+          </p>
+        </div>
+        <div style="display: flex; align-items: center; gap: 8px;">
+          <label for="eval-k" style="font-size: 12px; color: var(--text-muted);">k:</label>
+          <select id="eval-k" style="background: #0d1117; border: 1px solid var(--border); color: #fff; padding: 5px 8px; border-radius: 6px; font-size: 12px;" onchange="computeLiveMetrics()">
+            <option value="1">1</option>
+            <option value="3" selected>3</option>
+            <option value="5">5</option>
+            <option value="10">10</option>
+          </select>
+          <button class="btn btn-outline" onclick="computeLiveMetrics()">Refresh Metrics</button>
+        </div>
+      </div>
+      <div class="table-container" style="margin-bottom: 16px;">
+        <table id="live-metrics-table">
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Iters</th>
+              <th>Langs</th>
+              <th>Fixed</th>
+              <th>Pass@1</th>
+              <th>Pass@10</th>
+              <th id="th-map">MAP@3</th>
+              <th id="th-ndcg">NDCG@3</th>
+              <th id="th-p">P@3</th>
+              <th id="th-r">R@3</th>
+              <th id="th-f1">F1@3</th>
+              <th>First Fix It</th>
+              <th>Trans Att</th>
+              <th>LLM Calls</th>
+              <th>Total Tokens</th>
+            </tr>
+          </thead>
+          <tbody id="live-metrics-body">
+            <tr><td colspan="15" style="color: var(--text-muted);">Loading live metrics...</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div id="live-metrics-output" class="code-preview">Click 'Refresh Metrics' to evaluate all current runs in replication/results.</div>
+    </div>
+
+    <div class="card">
+      <h2>Reference Targets (LANTERN ICSE '26 / Proposal Baseline Targets)</h2>
       <p style="font-size: 13px; color: var(--text-muted); margin-bottom: 16px;">
-        Metrics computed directly against the xCodeEval unit test suites: Pass@k (Repair Success), MAP@k (Mean Average Precision), NDCG@k.
+        Static reference table for target comparison against multi-sample paper settings.
       </p>
       <div class="table-container">
         <table id="metrics-table">
@@ -546,14 +594,6 @@ HTML_PAGE = """<!DOCTYPE html>
           </tbody>
         </table>
       </div>
-    </div>
-
-    <div class="card">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px;">
-        <h2>Current Local Replication Experiments Summary</h2>
-        <button class="btn btn-outline" onclick="computeLiveMetrics()">Run Metrics Evaluation</button>
-      </div>
-      <div id="live-metrics-output" class="code-preview">Click 'Run Metrics Evaluation' to evaluate all current runs in replication/results.</div>
     </div>
   </div>
 
@@ -714,13 +754,50 @@ HTML_PAGE = """<!DOCTYPE html>
 
     async function computeLiveMetrics() {
       const box = document.getElementById('live-metrics-output');
+      const tbody = document.getElementById('live-metrics-body');
+      const k = document.getElementById('eval-k') ? document.getElementById('eval-k').value : '3';
+      document.getElementById('th-map').textContent = 'MAP@' + k;
+      document.getElementById('th-ndcg').textContent = 'NDCG@' + k;
+      document.getElementById('th-p').textContent = 'P@' + k;
+      document.getElementById('th-r').textContent = 'R@' + k;
+      document.getElementById('th-f1').textContent = 'F1@' + k;
       box.textContent = 'Computing metrics across all strategies in replication/results...';
       try {
-        const res = await fetch('/api/eval_metrics');
+        const res = await fetch('/api/eval_metrics?k=' + encodeURIComponent(k));
         const data = await res.json();
         box.textContent = data.output || data.error || 'Done';
+        if (data.rows && data.rows.length > 0) {
+          tbody.innerHTML = '';
+          data.rows.forEach(r => {
+            const tr = document.createElement('tr');
+            const p10 = r['Pass@10'] !== null && r['Pass@10'] !== undefined ? Number(r['Pass@10']).toFixed(4) : 'N/A (n=1)';
+            const ffi = r['AvgFirstFixIter'] !== null && r['AvgFirstFixIter'] !== undefined ? Number(r['AvgFirstFixIter']).toFixed(2) : '-';
+            const tok = r['TotalTokens'] !== null && r['TotalTokens'] !== undefined ? Number(r['TotalTokens']).toLocaleString() : 'N/A';
+            tr.innerHTML = `
+              <td><strong>${r['Strategy']}</strong></td>
+              <td>${r['Iters']}</td>
+              <td>${r['Langs']}</td>
+              <td>${r['Fixed']}</td>
+              <td>${Number(r['Pass@1']).toFixed(4)}</td>
+              <td>${p10}</td>
+              <td>${Number(r['MAP@' + k]).toFixed(4)}</td>
+              <td>${Number(r['NDCG@' + k]).toFixed(4)}</td>
+              <td>${Number(r['P@' + k]).toFixed(4)}</td>
+              <td>${Number(r['R@' + k]).toFixed(4)}</td>
+              <td>${Number(r['F1@' + k]).toFixed(4)}</td>
+              <td>${ffi}</td>
+              <td>${r['TransAttempts']}</td>
+              <td>${r['LLMCalls']}</td>
+              <td>${tok}</td>
+            `;
+            tbody.appendChild(tr);
+          });
+        } else {
+          tbody.innerHTML = '<tr><td colspan="15" style="color: var(--text-muted);">No completed experiment results found yet.</td></tr>';
+        }
       } catch (e) {
         box.textContent = 'Error: ' + e;
+        tbody.innerHTML = '<tr><td colspan="15" style="color: var(--danger);">Error loading metrics: ' + e + '</td></tr>';
       }
     }
 
@@ -819,6 +896,10 @@ class DashboardHandler(BaseHTTPRequestHandler):
             return
 
         elif path == "/api/eval_metrics":
+            query = urllib.parse.parse_qs(parsed.query)
+            k_val = query.get("k", ["3"])[0]
+            if not str(k_val).isdigit():
+                k_val = "3"
             venv_win = os.path.join(PROJECT_ROOT, ".venv", "Scripts", "python.exe")
             venv_unix = os.path.join(PROJECT_ROOT, ".venv", "bin", "python")
             python_bin = sys.executable
@@ -827,8 +908,14 @@ class DashboardHandler(BaseHTTPRequestHandler):
             elif os.path.exists(venv_unix):
                 python_bin = venv_unix
             eval_script = os.path.join(REPLICATION_DIR, "scripts", "evaluate_metrics.py")
-            res = subprocess.run([python_bin, eval_script, "--results_dir", RESULTS_DIR], capture_output=True, text=True)
-            self.send_json({"output": res.stdout, "error": res.stderr})
+            res_txt = subprocess.run([python_bin, eval_script, "--results_dir", RESULTS_DIR, "--k", str(k_val)], capture_output=True, text=True)
+            res_json = subprocess.run([python_bin, eval_script, "--results_dir", RESULTS_DIR, "--k", str(k_val), "--json"], capture_output=True, text=True)
+            rows = []
+            try:
+                rows = json.loads(res_json.stdout).get("rows", [])
+            except Exception:
+                rows = []
+            self.send_json({"output": res_txt.stdout, "error": res_txt.stderr, "rows": rows})
             return
 
         else:

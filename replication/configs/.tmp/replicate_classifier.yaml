@@ -30,8 +30,8 @@ repair:
 result:
   k: 10
 state:
-  action: re_gen
-  it: 0
+  action: save_history
+  it: 3
 termination:
   max_it: 3
 translate:
