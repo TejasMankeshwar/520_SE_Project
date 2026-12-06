@@ -1,0 +1,76 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-628",
+        "object": "chat.completion",
+        "created": 1796519799,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "```cpp\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint gcd(int a, int b) {\n    while (b != 0) {\n        int temp = b;\n        b = a % b;\n        a = temp;\n    }\n    return a;\n}\n\nint main() {\n    int l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n\n    std::vector<int> v;\n    for (int i = l; i <= r; i++) {\n        v.push_back(i);\n    }\n\n    int count1 = 0;\n    for (int i = 0; i < v.size() - 1; i++) {\n        for (int j = i; j < v.size(); j++) {\n            int a = v[i], b = v[j];\n            int g = gcd(a, b);\n            int lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b) {\n                    count1++;\n                } else {\n                    count1 = count1 + 2;\n                }\n            }\n        }\n    }\n\n    std::cout << count1 << std::endl;\n\n    return 0;\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 295,
+            "prompt_tokens_details": {
+                "cached_tokens": 28
+            },
+            "completion_tokens": 260,
+            "total_tokens": 555
+        },
+        "prompt": "Here is code in Go programming lanaguge. Translate the following code from Go to C++ programming lanaguge. Do not output any extra description or tokens other than the translated code. \n\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc main() {\n\tvar l, r, x, y int\n\tfmt.Scan(&l, &r, &x, &y)\n\n\tv := make([]int, 0, r-l+1)\n\tfor i := l; i <= r; i++ {\n\t\tv = append(v, i)\n\t}\n\n\tcount1 := 0\n\tfor i := 0; i < len(v)-1; i++ {\n\t\tfor j := i; j < len(v); j++ {\n\t\t\ta, b := v[i], v[j]\n\t\t\tg := gcd(a, b)\n\t\t\tlcm := (a * b) / g\n\t\t\tif g == x && lcm == y {\n\t\t\t\tif a == b {\n\t\t\t\t\tcount1++\n\t\t\t\t} else {\n\t\t\t\t\tcount1 = count1 + 2\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\tfmt.Println(count1)\n}"
+    },
+    "source_data": {
+        "delete_cnt": 1,
+        "fix_code_uid": "",
+        "difficulty": 1600,
+        "replace_cnt": 6,
+        "fix_ops_cnt": 12,
+        "prob_desc_output_spec": "In the only line print the only integer\u00a0\u2014 the answer for the problem.",
+        "apr_id": "9d2ab24ce1bf8ded15a327153e66b6b0",
+        "bug_source_code": "package main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc main() {\n\tvar l, r, x, y int\n\tfmt.Scan(&l, &r, &x, &y)\n\n\tv := make([]int, 0, r-l+1)\n\tfor i := l; i <= r; i++ {\n\t\tv = append(v, i)\n\t}\n\n\tcount1 := 0\n\tfor i := 0; i < len(v)-1; i++ {\n\t\tfor j := i; j < len(v); j++ {\n\t\t\ta, b := v[i], v[j]\n\t\t\tg := gcd(a, b)\n\t\t\tlcm := (a * b) / g\n\t\t\tif g == x && lcm == y {\n\t\t\t\tif a == b {\n\t\t\t\t\tcount1++\n\t\t\t\t} else {\n\t\t\t\t\tcount1 = count1 + 2\n\t\t\t\t}\n\t\t\t}\n\t\t}\n\t}\n\n\tfmt.Println(count1)\n}",
+        "prob_desc_input_spec": "The only line contains four integers l,\u2009r,\u2009x,\u2009y (1\u2009\u2264\u2009l\u2009\u2264\u2009r\u2009\u2264\u2009109, 1\u2009\u2264\u2009x\u2009\u2264\u2009y\u2009\u2264\u2009109).",
+        "src_uid": "d37dde5841116352c9b37538631d0b15",
+        "bug_code_uid": "47de7a2c06af05731ff40aeb3eeb2653",
+        "equal_cnt": 12,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.41631972789764404,
+        "bug_exec_outcome": "MEMORY_LIMIT_EXCEEDED",
+        "lang_cluster": "C++",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "1 2 1 2",
+            "1 12 1 12",
+            "50 100 3 30"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Today on Informatics class Nastya learned about GCD and LCM (see links below). Nastya is very intelligent, so she solved all the tasks momentarily and now suggests you to solve one of them as well.We define a pair of integers (a,\u2009b) good, if GCD(a,\u2009b)\u2009=\u2009x and LCM(a,\u2009b)\u2009=\u2009y, where GCD(a,\u2009b) denotes the greatest common divisor of a and b, and LCM(a,\u2009b) denotes the least common multiple of a and b.You are given two integers x and y. You are to find the number of good pairs of integers (a,\u2009b) such that l\u2009\u2264\u2009a,\u2009b\u2009\u2264\u2009r. Note that pairs (a,\u2009b) and (b,\u2009a) are considered different if a\u2009\u2260\u2009b.",
+        "lang": "GNU C++14",
+        "fix_exec_outcome": "",
+        "insert_cnt": 5,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first example there are two suitable good pairs of integers (a,\u2009b): (1,\u20092) and (2,\u20091).In the second example there are four suitable good pairs of integers (a,\u2009b): (1,\u200912), (12,\u20091), (3,\u20094) and (4,\u20093).In the third example there are good pairs of integers, for example, (3,\u200930), but none of them fits the condition l\u2009\u2264\u2009a,\u2009b\u2009\u2264\u2009r.",
+        "file_name": "C++.jsonl",
+        "tags": [
+            "math",
+            "number theory"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1529339700",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "2",
+            "4",
+            "0"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"1 2 1 2\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 12 1 12\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"50 100 3 30\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000000000 1 1000000000\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"1 1000000000 158260522 200224287\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000000000 2 755829150\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"1 1000000000 158260522 158260522\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"1 1000000000 877914575 877914575\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"232 380232688 116 760465376\\r\\n\", \"output\": [\"30\"]}, {\"input\": \"47259 3393570 267 600661890\\r\\n\", \"output\": [\"30\"]}, {\"input\": \"1 1000000000 1 672672000\\r\\n\", \"output\": [\"64\"]}, {\"input\": \"1000000000 1000000000 1000000000 1000000000\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"1 1000000000 1 649209600\\r\\n\", \"output\": [\"32\"]}, {\"input\": \"1 1000000000 1 682290000\\r\\n\", \"output\": [\"32\"]}, {\"input\": \"1 1000000000 1 228614400\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 1 800280000\\r\\n\", \"output\": [\"32\"]}, {\"input\": \"1 1000000000 1 919987200\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 1 456537870\\r\\n\", \"output\": [\"64\"]}, {\"input\": \"1 1000000000 1 7198102\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"1 1000000000 1 58986263\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 1 316465536\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 1 9558312\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 1 5461344\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"58 308939059 29 617878118\\r\\n\", \"output\": [\"62\"]}, {\"input\": \"837 16262937 27 504151047\\r\\n\", \"output\": [\"28\"]}, {\"input\": \"47275 402550 25 761222050\\r\\n\", \"output\": [\"12\"]}, {\"input\": \"22 944623394 22 944623394\\r\\n\", \"output\": [\"32\"]}, {\"input\": \"1032 8756124 12 753026664\\r\\n\", \"output\": [\"18\"]}, {\"input\": \"7238 939389 11 618117962\\r\\n\", \"output\": [\"10\"]}, {\"input\": \"58351 322621 23 818489477\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"3450 7068875 25 975504750\\r\\n\", \"output\": [\"86\"]}, {\"input\": \"13266 1606792 22 968895576\\r\\n\", \"output\": [\"14\"]}, {\"input\": \"21930 632925 15 925336350\\r\\n\", \"output\": [\"42\"]}, {\"input\": \"2193 4224517 17 544962693\\r\\n\", \"output\": [\"42\"]}, {\"input\": \"526792 39807152 22904 915564496\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"67728 122875524 16932 491502096\\r\\n\", \"output\": [\"12\"]}, {\"input\": \"319813 63298373 24601 822878849\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"572464 23409136 15472 866138032\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"39443 809059020 19716 777638472\\r\\n\", \"output\": [\"12\"]}, {\"input\": \"2544768 8906688 27072 837228672\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"413592 46975344 21768 892531536\\r\\n\", \"output\": [\"10\"]}, {\"input\": \"11349 816231429 11349 816231429\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"16578 939956022 16578 939956022\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"2783175 6882425 21575 887832825\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"2862252 7077972 22188 913058388\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1856828 13124976 25436 958123248\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"100 1000000000 158260522 158260522\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"100 1000000000 877914575 877914575\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"100 1000000000 602436426 602436426\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"100 1000000000 24979445 24979445\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"1 1000000000 18470 112519240\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"1 1000000000 22692 2201124\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 1000000000 24190 400949250\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 33409 694005157\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 1000000000 24967 470827686\\r\\n\", \"output\": [\"16\"]}, {\"input\": \"1 1000000000 35461 152517761\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"2 1000000000 158260522 200224287\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2 1000000000 602436426 611751520\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2 1000000000 861648772 942726551\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2 1000000000 433933447 485982495\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2 1000000000 262703497 480832794\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2672374 422235092 1336187 844470184\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1321815 935845020 1321815 935845020\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"29259607 69772909 2250739 907047817\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"11678540 172842392 2335708 864211960\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"297 173688298 2876112 851329152\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"7249 55497026 659 610467286\\r\\n\", \"output\": [\"28\"]}, {\"input\": \"398520 1481490 810 728893080\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"2354 369467362 1177 738934724\\r\\n\", \"output\": [\"14\"]}, {\"input\": \"407264 2497352 1144 889057312\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"321399 1651014 603 879990462\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"475640 486640 440 526057840\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"631714 179724831 1136 717625968\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"280476 1595832 588 761211864\\r\\n\", \"output\": [\"8\"]}, {\"input\": \"10455 39598005 615 673166085\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"24725 19759875 575 849674625\\r\\n\", \"output\": [\"22\"]}, {\"input\": \"22 158 2 1738\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 2623 1 2623\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"7 163677675 3 18\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"159 20749927 1 158\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"5252 477594071 1 5251\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2202 449433679 3 6603\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"6 111 3 222\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"26 46 2 598\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"26 82 2 1066\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 2993 1 2993\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"17 17 1 289\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"177 267 3 15753\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"7388 22705183 1 7387\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 100 3 100\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000 6 1024\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 100 2 4\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 10000 2 455\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000000000 250000000 1000000000\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"3 3 1 1\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000000000 100000000 1000000000\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"5 10 3 3\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000 5 13\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"2 2 3 3\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000000000 499999993 999999986\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 1 1 10\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 10 10 100\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1 1000 4 36\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 1000000000 10000000 20000000\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"100 100 5 5\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"3 3 3 9\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"36 200 24 144\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"1 100 3 10\\r\\n\", \"output\": [\"0\"]}]",
+        "source_lang": "C++",
+        "target_lang": "Go",
+        "transed_file": "9_0_0"
+    }
+}

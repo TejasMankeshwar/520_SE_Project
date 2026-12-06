@@ -4,7 +4,7 @@ dry_run: 0
 gen:
   nattempt: 1
   nsample: 1
-  temperature: 1.0
+  temperature: 0.3
 hist_top_k: 5
 langs:
 - C

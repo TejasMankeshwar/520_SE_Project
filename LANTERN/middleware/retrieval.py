@@ -39,13 +39,6 @@ def init_vec_db(base_dir, local_dataset_path):
     vec_db_dir = os.path.join(base_dir, 'vec_db')
     os.makedirs(vec_db_dir, exist_ok=True)
     save_path = os.path.join(vec_db_dir, 'vec_db.json')
-    if os.path.exists(save_path):
-        return
-    apr_dataset = datasets.load_from_disk(local_dataset_path)
-    categorical_features = []
-    tag_features = []
-    bug_uids = []
-
     initial_ids = set()
     eval_dir = os.path.join(base_dir, "eval_apr_val_execeval")
     for filename in os.listdir(eval_dir):
@@ -53,6 +46,24 @@ def init_vec_db(base_dir, local_dataset_path):
         with jsonlines.open(file_path) as jrp:
             for sample in jrp:
                 initial_ids.add(sample["source_data"]["bug_code_uid"])
+
+    if os.path.exists(save_path):
+        try:
+            with open(save_path, 'r') as f:
+                existing_enc = json.load(f).get('encodings', {})
+            if initial_ids.issubset(existing_enc.keys()):
+                return
+        except Exception:
+            pass
+        # Stale vec_db from a different dataset; clear cos.json so it is recomputed
+        cos_path = os.path.join(vec_db_dir, 'cos.json')
+        if os.path.exists(cos_path):
+            os.remove(cos_path)
+
+    apr_dataset = datasets.load_from_disk(local_dataset_path)
+    categorical_features = []
+    tag_features = []
+    bug_uids = []
     
     for bug in apr_dataset:
         if bug['bug_code_uid'] in initial_ids:

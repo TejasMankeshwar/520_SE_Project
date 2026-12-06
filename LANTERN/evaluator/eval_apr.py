@@ -1,4 +1,5 @@
 import os
+import re
 import json
 import tqdm
 import jsonlines
@@ -145,23 +146,21 @@ def get_idx(file_name):
 
 
 def sanitize_code(code):
-    prefixes = ["csharp", "cpp", "c++", "go", "javascript", "kotlin", "php", "python", "ruby", "rust", "c", "java"]
-    FLAG = True
-    while FLAG == True:
-        FLAG = False
-        if code.startswith("```"):
-            FLAG = True
-            code = code.replace("```", "", 1)
-        last_index = code.rfind("```")
-        if last_index != -1:
-            FLAG = True
-            code = code[:last_index] + "" + code[last_index + len("```") :]
-        for prefix in prefixes:
-            if code.startswith(prefix):
-                FLAG = True
-                code = code.replace(prefix, "", 1)
-                break
-    return code
+    if not code:
+        return ""
+    # Extract fenced code block even if preceded by conversational prose
+    m = re.search(r"```(?:[a-zA-Z0-9+#_-]*)[ \t]*\r?\n(.*?)```", code, re.DOTALL)
+    if m:
+        return m.group(1).strip()
+    if "```" in code:
+        parts = code.split("```")
+        if len(parts) >= 2:
+            block = parts[1]
+            lines = block.split("\n", 1)
+            if len(lines) == 2 and len(lines[0].strip()) <= 20 and " " not in lines[0].strip():
+                return lines[1].strip()
+            return block.strip()
+    return code.strip()
 
 
 def fix_uts(uts):

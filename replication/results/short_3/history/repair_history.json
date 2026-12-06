@@ -1,0 +1,146 @@
+{
+  "2cf9b1015bf57e07ed2b9250633648df": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C code:\n\n```c\n#include<stdio.h>\n\nint main()\n{\n    int n;\n    scanf(\"%d\" ,&n);\n    if(n%2==0)\n        printf(\"white\\n1 2\");\n    else\n        printf(\"black\\n3 1\");\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "3\r\n",
+                "output": [
+                  "black"
+                ],
+                "result": "black\n3 1"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if (n % 2 == 0) {\n        printf(\"white\\n\");\n        printf(\"1 2\\n\");\n    } else {\n        printf(\"black\\n\");\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": "Enter a number: white\n1 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int n;\n    printf(\"Enter a number: \");\n    scanf(\"%d\", &n);\n\n    if (n % 2 == 0) {\n        printf(\"white\\n\");\n        printf(\"1 2\\n\");\n    } else {\n        printf(\"black\\n\");\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": "Enter a number: white\n1 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  },
+  "47de7a2c06af05731ff40aeb3eeb2653": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C++ code without any description or extra tokens:\n\n```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a,lli b)\n{\n\tif(a==0)\n\t\treturn b;\n\treturn gcd(b%a,a);\n}\n\nint main()\n{\n\tlli l,r,x,y;\n\tcin>>l>>r>>x>>y;\n\tvector<lli> v;\n\tfor(lli i=l;i<=r;i++)\n\t{\n\t\tv.push_back(i);\n\t}\n\tlli count1=0;\n\tfor(size_t i=0;i<v.size()-1;i++)\n\t{\n\t\tfor(size_t j=i;j<v.size();j++)\n\t\t{\n\t\t\tlli a,b;\n\t\t\ta=v[i];\n\t\t\tb=v[j];\n\t\t\tlli g=gcd(a,b);\n\t\t\tlli lcm=(a*b)/g;\n\t\t\tif(g==x&&lcm==y)\n\t\t\t{\n\t\t\t\tif(a==b)\n\t\t\t\t\tcount1++;\n\t\t\t\telse\n\t\t\t\t\tcount1=count1+2;\n\t\t\t}\n\t\t}\n\t}\n\tcout<<count1<<endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main()\n{\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n    vector<lli> v;\n    for (lli i = l; i <= r; i++)\n    {\n        v.push_back(i);\n    }\n    lli count1 = 0;\n    for (size_t i = 0; i < v.size() - 1; i++)\n    {\n        for (size_t j = i + 1; j < v.size(); j++)\n        {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y)\n            {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    cout << count1 << endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main() {\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n    vector<lli> v;\n    for (lli i = l; i <= r; i++) {\n        v.push_back(i);\n    }\n    lli count1 = 0;\n    for (size_t i = 0; i < v.size() - 1; i++) {\n        for (size_t j = i + 1; j < v.size(); j++) {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    cout << count1 << endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-992",
+        "object": "chat.completion",
+        "created": 1796517480,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "```kotlin\nimport java.util.Scanner\n\nfun main() {\n    val scanner = Scanner(System.`in`)\n\n    val hoursMins = scanner.nextLine().split(\" \")\n    val hours = hoursMins[0].toInt()\n    val mins = hoursMins[1].toInt()\n\n    val HDeltaCostN = scanner.nextLine().split(\" \")\n    val H = HDeltaCostN[0].toDouble()\n    val delta = HDeltaCostN[1].toDouble()\n    val cost = HDeltaCostN[2].toDouble()\n    val N = HDeltaCostN[3].toDouble()\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = buyNow(H, cost, N)\n        val res = Math.min(resSale, resNow)\n        println(res)\n    }\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = (bulkiDef + 0.00001).toInt() // Round up to the nearest whole number\n    return bulki * cost\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 383,
+            "prompt_tokens_details": {
+                "cached_tokens": 28
+            },
+            "completion_tokens": 304,
+            "total_tokens": 687
+        },
+        "prompt": "Here is code in Java programming lanaguge. Translate the following code from Java to Kotlin programming lanaguge. Do not output any extra description or tokens other than the translated code. \n\nimport java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        String[] hoursMins = scanner.nextLine().split(\" \");\n        int hours = Integer.parseInt(hoursMins[0]);\n        int mins = Integer.parseInt(hoursMins[1]);\n\n        String[] HDeltaCostN = scanner.nextLine().split(\" \");\n        double H = Double.parseDouble(HDeltaCostN[0]);\n        double delta = Double.parseDouble(HDeltaCostN[1]);\n        double cost = Double.parseDouble(HDeltaCostN[2]);\n        double N = Double.parseDouble(HDeltaCostN[3]);\n\n        int currMins = hours * 60 + mins;\n        double deltaMins = 1200 - currMins;\n\n        if (deltaMins <= 0) {\n            System.out.println(buyNow(H, cost, N));\n        } else {\n            double resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N);\n            double resNow = buyNow(H, cost, N);\n            double res = Math.min(resSale, resNow);\n            System.out.println(res);\n        }\n    }\n\n    public static double buyNow(double H, double cost, double N) {\n        double bulkiDef = H / N;\n        int bulki = (int) (bulkiDef + 0.00001); // Round up to the nearest whole number\n        return bulki * cost;\n    }\n}"
+    },
+    "source_data": {
+        "delete_cnt": 8,
+        "fix_code_uid": "",
+        "difficulty": 800,
+        "replace_cnt": 9,
+        "fix_ops_cnt": 19,
+        "prob_desc_output_spec": "Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.",
+        "apr_id": "ac2dc4be2d05d709722ae9aadce585e1",
+        "bug_source_code": "import java.util.Scanner;\n\npublic class Main {\n    public static void main(String[] args) {\n        Scanner scanner = new Scanner(System.in);\n\n        String[] hoursMins = scanner.nextLine().split(\" \");\n        int hours = Integer.parseInt(hoursMins[0]);\n        int mins = Integer.parseInt(hoursMins[1]);\n\n        String[] HDeltaCostN = scanner.nextLine().split(\" \");\n        double H = Double.parseDouble(HDeltaCostN[0]);\n        double delta = Double.parseDouble(HDeltaCostN[1]);\n        double cost = Double.parseDouble(HDeltaCostN[2]);\n        double N = Double.parseDouble(HDeltaCostN[3]);\n\n        int currMins = hours * 60 + mins;\n        double deltaMins = 1200 - currMins;\n\n        if (deltaMins <= 0) {\n            System.out.println(buyNow(H, cost, N));\n        } else {\n            double resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N);\n            double resNow = buyNow(H, cost, N);\n            double res = Math.min(resSale, resNow);\n            System.out.println(res);\n        }\n    }\n\n    public static double buyNow(double H, double cost, double N) {\n        double bulkiDef = H / N;\n        int bulki = (int) (bulkiDef + 0.00001); // Round up to the nearest whole number\n        return bulki * cost;\n    }\n}",
+        "prob_desc_input_spec": "The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.",
+        "src_uid": "5e74750f44142624e6da41d4b35beb9a",
+        "bug_code_uid": "6a4c7d8b091c5aa2b2b999b9b4fe0b2e",
+        "equal_cnt": 19,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.20666666328907013,
+        "bug_exec_outcome": "RUNTIME_ERROR",
+        "lang_cluster": "Kotlin",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "1",
+            "2"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?",
+        "lang": "Kotlin",
+        "fix_exec_outcome": "",
+        "insert_cnt": 2,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.",
+        "file_name": "Kotlin.jsonl",
+        "tags": [
+            "math",
+            "games"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1522771500",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "Ehab",
+            "Mahmoud"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"1\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"2\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"10000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"33333\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"5\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"1000000000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"999999999\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"123123123\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222221\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222220\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"3\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"4\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"6\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"7\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"8\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"9\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"10\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870912\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870913\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"536870911\\r\\n\", \"output\": [\"Ehab\"]}]",
+        "source_lang": "Kotlin",
+        "target_lang": "Java",
+        "transed_file": "5_0_0"
+    }
+}

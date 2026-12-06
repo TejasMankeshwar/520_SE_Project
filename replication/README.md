@@ -1,98 +1,99 @@
-# LANTERN Replication Guide
+# LANTERN Replication & Visual Studio Guide
 
-This directory contains the complete reproduction pipeline for the ICSE 2026 paper:
+Reproduction pipeline and interactive browser UI for the ICSE 2026 paper:
 **"Unlocking LLM Repair Capabilities Through Cross-Language Translation and Multi-Agent Refinement"** (Luo et al., 2026).
 
 ---
 
-## 1. Setup & Environment (100% Free & Local)
+## Quick Start from Scratch (Browser UI)
 
-### Virtual Environment
-We use a lightweight Python 3.10 virtual environment configured with `uv`:
+Open **3 terminal tabs** in the project root (`/Users/.../520_SE_Project`):
+
+### Terminal 1 — Start Ollama (Local LLM)
+```bash
+ollama serve
+```
+*(Verify the default model is pulled: `ollama list` → should show `qwen2.5-coder:1.5b`. If missing, run `ollama pull qwen2.5-coder:1.5b`. Optional stronger model: `ollama pull qwen2.5-coder:7b`.)*
+
+### Terminal 2 — Start Local ExecEval Server (Port `5005`)
+```bash
+source .venv/bin/activate
+python replication/scripts/local_exec_eval.py 5005
+```
+
+### Terminal 3 — Start the Web Dashboard (Port `8080`)
+```bash
+source .venv/bin/activate
+python replication/scripts/web_dashboard.py 8080
+```
+
+Then open **[http://localhost:8080](http://localhost:8080)** in **Google Chrome**:
+1. Check that **Ollama Engine** and **ExecEval Runtime (:5005)** at the top right are green.
+2. In **Pipeline Runner**, pick a strategy (e.g. `Reasoning Strategy (LANTERN)`) and a dataset (e.g. `apr_subset_3` for a ~1-minute run, or `apr_subset_22`), then click **Run Pipeline**.
+3. Click **Inspect Execution Flowchart →** (or the **Pipeline Flowchart** tab) to see:
+   - **What the issue was** (original language, error type, failing test case) vs. **what removed the bug** (line-by-line `+`/`-` diff).
+   - Every pipeline stage (`Initial Bug` → `Iter 0` → `Decide` → `Translate` → `Repair` → `Back-Trans` → `Re-Eval` → `Final Outcome`) with **Prev/Next/Auto-Play** walkthrough.
+
+---
+
+## 1. Environment & Language Runtimes
+
+Always use the `.venv` virtual environment (not conda `base`):
 ```bash
 source .venv/bin/activate
 ```
 
-Dependencies installed:
-- `datasets` (xCodeEval APR benchmark)
-- `pyyaml`, `pandas`, `scikit-learn`, `requests`, `jsonlines`, `tqdm`
-- `openai==0.28.1` (protocol compatibility with LANTERN pipeline)
-- `promptsource` (Jinja2 prompt templating)
-
-### Free Local LLM Runtime (Ollama)
-The pipeline is pre-configured to run with local models via Ollama with zero paid API costs:
-- **Default model**: `qwen2.5-coder:1.5b` (lightweight, fits easily in 8GB RAM, fast code repair & translation)
-- **Local API endpoint**: `http://localhost:11434/v1`
-
-To verify or change model:
-```bash
-ollama list
-# Optional larger local model if desired:
-# ollama pull qwen2.5-coder:7b
-```
-
-### Local Test Execution Engine (`local_exec_eval.py`)
-To avoid Docker installation requirements and macOS AirPlay port 5000 conflicts, we built a native local runner emulating ExecEval on port 5005:
-```bash
-python replication/scripts/local_exec_eval.py 5005 &
-export EXECL_URL=http://localhost:5005
-```
-It tests code against benchmark hidden unit tests and evaluates output correctness.
+`local_exec_eval.py` natively supports all 11 benchmark languages when their compilers/runtimes are installed:
+- **Ready out of the box on macOS**: `Python`, `C`, `C++`, `Java`, `JavaScript (Node.js)`, `Ruby`
+- **Optional (install via Homebrew to evaluate locally)**:
+  ```bash
+  brew install go rust kotlin php mono
+  ```
 
 ---
 
-## 2. Benchmark Subsets (Addressing Proposal Computational Constraints)
+## 2. Benchmark Subsets
 
-The original xCodeEval benchmark contains 5,068 bugs across 11 programming languages:
-`C`, `C#`, `C++`, `Go`, `Java`, `Javascript`, `Kotlin`, `PHP`, `Python`, `Ruby`, `Rust`.
+- `replication/data/apr_mini_2`: 2 bugs (ultra-fast smoke test)
+- `replication/data/apr_subset_3`: 3 bugs (`C++`, `C`, `Python` — ~1 minute)
+- `replication/data/apr_subset_22`: 22 bugs (2 per language)
+- `replication/data/apr_subset_33`: 33 bugs (3 per language)
+- `replication/data/apr_subset_55`: 55 bugs (5 per language)
+- `LANTERN/dataset/apr`: Full 5,068-bug xCodeEval dataset
 
-To address computational constraints (as proposed in `520_ProjectProposal.pdf`):
-- `replication/data/apr_subset_22`: 2 bugs per language (22 bugs total) covering diverse bug outcomes.
-- `replication/data/apr_subset_55`: 5 bugs per language (55 bugs total) covering diverse difficulty ratings and error categories.
-- `LANTERN/dataset/apr`: Full 5,068 bugs dataset.
-
-To generate new custom stratified subsets:
+Generate a custom stratified subset anytime:
 ```bash
-python replication/scripts/create_subset.py --per_lang 3 --output_path replication/data/apr_subset_33
+.venv/bin/python replication/scripts/create_subset.py --per_lang 3 --output_path replication/data/apr_subset_33
 ```
 
 ---
 
-## 3. Running the Replication Strategies (Replication RQs)
+## 3. Running Strategies via CLI (Optional)
 
-Each strategy is configured via a dedicated YAML file:
+You can also run any strategy directly from the terminal (with Ollama and `local_exec_eval.py 5005` running):
 
 | Strategy | YAML Config | Research Question | Description |
 |---|---|---|---|
-| **Direct Repair** | `replication/configs/replicate_direct.yaml` | **RQ1-R** | Direct LLM repair on source code without cross-language translation |
+| **Direct Repair** | `replication/configs/replicate_direct.yaml` | **RQ1-R** | Direct LLM repair without cross-language translation |
 | **Greedy Selection** | `replication/configs/replicate_greedy.yaml` | **RQ2-R** | Selects target languages ordered by historical pass rate |
 | **Random Selection** | `replication/configs/replicate_random.yaml` | **RQ2-R** | Random selection among unattempted target languages |
-| **Reasoning (LANTERN)** | `replication/configs/replicate_reasoning.yaml` | **RQ1-R, RQ2-R** | Dynamic LLM reasoning with bug features and historical feedback |
-| **w/o Historical Feedback** | `replication/configs/replicate_nohist.yaml` | **RQ3-R** | Ablation: Reasoning about bug without historical retrieval |
+| **Reasoning (LANTERN)** | `replication/configs/replicate_reasoning.yaml` | **RQ1-R, RQ2-R** | Dynamic LLM reasoning with bug features & history |
+| **w/o Historical Feedback** | `replication/configs/replicate_nohist.yaml` | **RQ3-R** | Ablation: reasoning without historical retrieval |
 
-### Running via the unified runner:
 ```bash
-# 1. Run LANTERN Reasoning Strategy:
-python replication/scripts/run_replication.py --strategy reasoning
-
-# 2. Run Greedy Selection Strategy:
-python replication/scripts/run_replication.py --strategy greedy
-
-# 3. Run Random Selection Strategy:
-python replication/scripts/run_replication.py --strategy random
-
-# 4. Run Direct Repair Baseline:
-python replication/scripts/run_replication.py --strategy direct
-
-# 5. Run Ablation (No History):
-python replication/scripts/run_replication.py --strategy nohist
+.venv/bin/python replication/scripts/run_replication.py --strategy reasoning
+.venv/bin/python replication/scripts/run_replication.py --strategy direct
+.venv/bin/python replication/scripts/run_replication.py --strategy greedy
+.venv/bin/python replication/scripts/run_replication.py --strategy random
+.venv/bin/python replication/scripts/run_replication.py --strategy nohist
 ```
 
 ---
 
 ## 4. Evaluating Metrics
 
-Compute `Pass@10`, `MAP@k`, `NDCG@k`, `Precision@k`, `Recall@k`, and `F1@k`:
+Print the summary table across all completed runs in `replication/results/`:
 ```bash
-python replication/scripts/evaluate_metrics.py --results_dir replication/results --k 3
+.venv/bin/python replication/scripts/evaluate_metrics.py --results_dir replication/results --k 3
 ```
+See [`replication/METRICS_ANALYSIS.md`](METRICS_ANALYSIS.md) for metric definitions and hardware/model benchmark expectations.

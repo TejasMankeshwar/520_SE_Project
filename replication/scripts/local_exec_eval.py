@@ -7,6 +7,7 @@ Executes code against test inputs with timeouts and standard output comparisons.
 
 import sys
 import os
+import re
 import json
 import subprocess
 import tempfile
@@ -75,6 +76,11 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
             is_c = "C11" in language or "GNU C" in language
             is_ruby = "Ruby" in language
             is_java = "Java" in language
+            is_go = language.strip() == "Go"
+            is_rust = "Rust" in language
+            is_kotlin = "Kotlin" in language
+            is_php = "PHP" in language
+            is_csharp = "C#" in language or "Mono" in language
 
             cmd_prefix = None
             compile_success = True
@@ -98,7 +104,7 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                 with open(src_path, "w", encoding="utf-8") as f:
                     f.write(source_code)
                 compiler = "clang++" if is_cpp else "clang"
-                comp = subprocess.run([compiler, "-O2", src_path, "-o", bin_path],
+                comp = subprocess.run([compiler, "-O2", src_path, "-lm", "-o", bin_path],
                                       capture_output=True, text=True, timeout=10)
                 if comp.returncode != 0:
                     compile_success = False
@@ -112,7 +118,11 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                 cmd_prefix = ["ruby", src_path]
 
             elif is_java and shutil.which("javac") and shutil.which("java"):
-                src_path = os.path.join(temp_dir, "Main.java")
+                m_pub = re.search(r"public\s+class\s+([A-Za-z_][A-Za-z0-9_]*)", source_code)
+                m_cls = re.search(r"class\s+([A-Za-z_][A-Za-z0-9_]*)", source_code)
+                cls_name = m_pub.group(1) if m_pub else (m_cls.group(1) if m_cls else "Main")
+                file_cls = m_pub.group(1) if m_pub else "Main"
+                src_path = os.path.join(temp_dir, f"{file_cls}.java")
                 with open(src_path, "w", encoding="utf-8") as f:
                     f.write(source_code)
                 comp = subprocess.run(["javac", src_path],
@@ -120,7 +130,61 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                 if comp.returncode != 0:
                     compile_success = False
                 else:
-                    cmd_prefix = ["java", "-cp", temp_dir, "Main"]
+                    cmd_prefix = ["java", "-cp", temp_dir, cls_name]
+
+            elif is_go and shutil.which("go"):
+                src_path = os.path.join(temp_dir, "solution.go")
+                bin_path = os.path.join(temp_dir, "solution.out")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                comp = subprocess.run(["go", "build", "-o", bin_path, src_path],
+                                      capture_output=True, text=True, timeout=15)
+                if comp.returncode != 0:
+                    compile_success = False
+                else:
+                    cmd_prefix = [bin_path]
+
+            elif is_rust and shutil.which("rustc"):
+                src_path = os.path.join(temp_dir, "solution.rs")
+                bin_path = os.path.join(temp_dir, "solution.out")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                comp = subprocess.run(["rustc", "--edition", "2018", "-O", src_path, "-o", bin_path],
+                                      capture_output=True, text=True, timeout=15)
+                if comp.returncode != 0:
+                    compile_success = False
+                else:
+                    cmd_prefix = [bin_path]
+
+            elif is_kotlin and shutil.which("kotlinc") and shutil.which("java"):
+                src_path = os.path.join(temp_dir, "Main.kt")
+                jar_path = os.path.join(temp_dir, "solution.jar")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                comp = subprocess.run(["kotlinc", src_path, "-include-runtime", "-d", jar_path],
+                                      capture_output=True, text=True, timeout=30)
+                if comp.returncode != 0:
+                    compile_success = False
+                else:
+                    cmd_prefix = ["java", "-jar", jar_path]
+
+            elif is_php and shutil.which("php"):
+                src_path = os.path.join(temp_dir, "solution.php")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                cmd_prefix = ["php", src_path]
+
+            elif is_csharp and shutil.which("mcs") and shutil.which("mono"):
+                src_path = os.path.join(temp_dir, "solution.cs")
+                exe_path = os.path.join(temp_dir, "solution.exe")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                comp = subprocess.run(["mcs", src_path, f"-out:{exe_path}"],
+                                      capture_output=True, text=True, timeout=15)
+                if comp.returncode != 0:
+                    compile_success = False
+                else:
+                    cmd_prefix = ["mono", exe_path]
 
             if not compile_success:
                 for ut in unittests:

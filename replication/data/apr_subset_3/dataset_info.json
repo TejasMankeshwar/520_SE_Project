@@ -1,0 +1,139 @@
+{
+  "citation": "",
+  "description": "",
+  "features": {
+    "delete_cnt": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "fix_code_uid": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "difficulty": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "replace_cnt": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "fix_ops_cnt": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "prob_desc_output_spec": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "apr_id": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "bug_source_code": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_input_spec": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "src_uid": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "bug_code_uid": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "equal_cnt": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "prob_desc_time_limit": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "similarity_score": {
+      "dtype": "float64",
+      "_type": "Value"
+    },
+    "bug_exec_outcome": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "lang_cluster": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "potential_dominant_fix_op": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_sample_inputs": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_input_from": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_description": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "lang": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "fix_exec_outcome": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "insert_cnt": {
+      "dtype": "int64",
+      "_type": "Value"
+    },
+    "fix_source_code": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_notes": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "file_name": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "tags": {
+      "feature": {
+        "dtype": "string",
+        "_type": "Value"
+      },
+      "_type": "List"
+    },
+    "prob_desc_output_to": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_created_at": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_memory_limit": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "prob_desc_sample_outputs": {
+      "dtype": "string",
+      "_type": "Value"
+    },
+    "hidden_unit_tests": {
+      "dtype": "string",
+      "_type": "Value"
+    }
+  },
+  "homepage": "",
+  "license": ""
+}

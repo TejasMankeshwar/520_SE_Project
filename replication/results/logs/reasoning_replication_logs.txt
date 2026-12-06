@@ -26,3 +26,116 @@
 2026-11-08 22:53:51 - INFO - Iteration 3: Performing action <re_eval> - evaluating back-translated patched code
 2026-11-08 22:53:58 - INFO - Iteration 3: Performing action <re_cal> - calculating results
 2026-11-08 22:53:58 - INFO - Iteration 3: Performing action <save_history> - saving historical data
+2026-11-11 01:35:24 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-11-11 01:35:25 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-11-11 01:35:27 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-11-11 01:35:27 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-11-11 01:35:27 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-11-11 01:35:27 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-11-11 01:35:27 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-11-11 01:35:28 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-11-11 01:35:30 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-11-11 01:35:31 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-11-11 01:35:36 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-11-11 01:35:36 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-11-11 01:35:36 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-11-11 01:35:36 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-11-11 01:35:36 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-11-11 01:35:37 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-11-11 01:35:39 - INFO - Iteration 2: Performing action <back_translate> - back-translating generated patched code
+2026-11-11 01:35:40 - INFO - Iteration 2: Performing action <re_eval> - evaluating back-translated patched code
+2026-11-11 01:35:48 - INFO - Iteration 2: Performing action <re_cal> - calculating results
+2026-11-11 01:35:48 - INFO - Iteration 2: Performing action <save_history> - saving historical data
+2026-11-11 01:35:48 - INFO - Iteration 3: Performing action <initialize> - initializing new iteration
+2026-11-11 01:35:48 - INFO - Iteration 3: Performing action <decide> - determining target language
+2026-11-11 01:35:48 - INFO - Iteration 3: Performing action <translate> - translating unfixed bugs
+2026-11-11 01:35:49 - INFO - Iteration 3: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-11-11 01:35:50 - INFO - Iteration 3: Performing action <back_translate> - back-translating generated patched code
+2026-11-11 01:35:52 - INFO - Iteration 3: Performing action <re_eval> - evaluating back-translated patched code
+2026-11-11 01:35:57 - INFO - Iteration 3: Performing action <re_cal> - calculating results
+2026-11-11 01:35:57 - INFO - Iteration 3: Performing action <save_history> - saving historical data
+2026-12-05 19:01:45 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:01:47 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 19:01:48 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 19:01:48 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 19:01:48 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 19:01:48 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 19:01:48 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:01:50 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 19:01:51 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 19:01:52 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 19:01:58 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 19:01:58 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-12-05 19:01:58 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-12-05 19:01:58 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-12-05 19:01:58 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:01:59 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 19:02:00 - INFO - Iteration 2: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 19:02:02 - INFO - Iteration 2: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 19:02:10 - INFO - Iteration 2: Performing action <re_cal> - calculating results
+2026-12-05 19:02:10 - INFO - Iteration 2: Performing action <save_history> - saving historical data
+2026-12-05 19:02:10 - INFO - Iteration 3: Performing action <initialize> - initializing new iteration
+2026-12-05 19:02:10 - INFO - Iteration 3: Performing action <decide> - determining target language
+2026-12-05 19:02:10 - INFO - Iteration 3: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:02:12 - INFO - Iteration 3: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 19:02:13 - INFO - Iteration 3: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 19:02:14 - INFO - Iteration 3: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 19:02:20 - INFO - Iteration 3: Performing action <re_cal> - calculating results
+2026-12-05 19:02:20 - INFO - Iteration 3: Performing action <save_history> - saving historical data
+2026-12-05 19:15:50 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:16:58 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:17:46 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 19:17:49 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 19:17:49 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 19:17:49 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 19:17:49 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 19:21:23 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:21:25 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 19:21:27 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 19:21:27 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 19:21:27 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 19:21:27 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 19:32:41 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:34:14 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 19:34:41 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 19:34:41 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 19:34:41 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 19:34:41 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 19:34:56 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:35:43 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 19:37:48 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 19:39:47 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 19:40:09 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 19:40:09 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-12-05 19:40:09 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-12-05 19:40:09 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-12-05 19:40:25 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:41:30 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:07:42 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 20:07:49 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 20:08:17 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 20:08:17 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 20:08:17 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 20:08:17 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 20:08:17 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:08:23 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:09:35 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:09:38 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:10:00 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 20:10:00 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-12-05 20:10:00 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-12-05 20:10:00 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-12-05 20:10:00 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:10:06 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:11:47 - INFO - Iteration 2: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:14:08 - INFO - Iteration 2: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:14:28 - INFO - Iteration 2: Performing action <re_cal> - calculating results
+2026-12-05 20:14:28 - INFO - Iteration 2: Performing action <save_history> - saving historical data
+2026-12-05 20:14:28 - INFO - Iteration 3: Performing action <initialize> - initializing new iteration
+2026-12-05 20:14:28 - INFO - Iteration 3: Performing action <decide> - determining target language
+2026-12-05 20:14:28 - INFO - Iteration 3: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:14:34 - INFO - Iteration 3: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:15:47 - INFO - Iteration 3: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:16:59 - INFO - Iteration 3: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:17:10 - INFO - Iteration 3: Performing action <re_cal> - calculating results
+2026-12-05 20:17:11 - INFO - Iteration 3: Performing action <save_history> - saving historical data
