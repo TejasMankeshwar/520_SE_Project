@@ -75,6 +75,27 @@ def calculate_f1_at_k(precision, recall):
     return float(2.0 * precision * recall / (precision + recall))
 
 
+# Emitted by the execution harness when a patch could not be run at all (no
+# language handler, or the toolchain is missing on this machine). It is a gap in
+# measurement, not a failed repair, so these bugs are left out of the ranking
+# metrics instead of being scored as misses. See replication/EVAL_HARNESS_FIX.md.
+UNSUPPORTED_OUTCOME = "UNSUPPORTED"
+
+
+def _is_sample_unsupported(sample):
+    """True if the harness could not execute this patch at all."""
+    ut_results = sample.get("unit_test_results", [])
+    if not ut_results:
+        return False
+    ut_res = ut_results[0]
+    if not ut_res or not isinstance(ut_res, list):
+        return False
+    return all(
+        isinstance(x, dict) and x.get("exec_outcome") == UNSUPPORTED_OUTCOME
+        for x in ut_res
+    )
+
+
 def _is_sample_passed(sample):
     ut_results = sample.get("unit_test_results", [])
     if not ut_results:
@@ -124,10 +145,19 @@ def _discover_iteration_dirs(base_dir):
 
 
 def _load_eval_outcomes(eval_dir):
-    """Returns dict {bug_code_uid: bool_passed} across all language .jsonl files in eval_dir."""
+    """
+    Returns (outcomes, unsupported) where outcomes is {bug_code_uid: bool_passed}
+    across all language .jsonl files in eval_dir, and unsupported is the set of
+    bug ids the harness could not execute.
+
+    A bug the harness never ran is deliberately absent from `outcomes` rather
+    than present with False. Recording it as False would count an unmeasured bug
+    as a failed repair and drag down Pass@1, MAP@k, NDCG@k, P@k, R@k and F1@k.
+    """
     outcomes = {}
+    unsupported = set()
     if not os.path.exists(eval_dir):
-        return outcomes
+        return outcomes, unsupported
     for fname in sorted(os.listdir(eval_dir)):
         if not fname.endswith(".jsonl"):
             continue
@@ -138,11 +168,16 @@ def _load_eval_outcomes(eval_dir):
                     uid = sample.get("source_data", {}).get("bug_code_uid")
                     if not uid:
                         continue
+                    if _is_sample_unsupported(sample):
+                        unsupported.add(uid)
+                        continue
                     passed = _is_sample_passed(sample)
                     outcomes[uid] = outcomes.get(uid, False) or passed
         except Exception:
             continue
-    return outcomes
+    # A bug that was runnable in at least one file is measured, not unsupported.
+    unsupported -= set(outcomes.keys())
+    return outcomes, unsupported
 
 
 def _collect_usage_and_translations(base_dir, iter_nums):
@@ -222,8 +257,20 @@ def evaluate_strategy(strat_name, sdir, k=3):
         macro_pass_10 = float(np.mean(p10_vals)) if p10_vals else None
 
     # Per-bug evaluation across iter 0 and iter 1..max_it
-    iter0_outcomes = _load_eval_outcomes(os.path.join(sdir, "eval_apr_val_execeval"))
-    iter_outcomes = {it: _load_eval_outcomes(os.path.join(sdir, f"iter_{it}", "eval")) for it in iter_nums}
+    iter0_outcomes, iter0_unsupported = _load_eval_outcomes(
+        os.path.join(sdir, "eval_apr_val_execeval"))
+    _loaded = {it: _load_eval_outcomes(os.path.join(sdir, f"iter_{it}", "eval"))
+               for it in iter_nums}
+    iter_outcomes = {it: pair[0] for it, pair in _loaded.items()}
+
+    # Bugs the harness could not execute anywhere. Reported so the gap is
+    # visible rather than silently shrinking the denominator.
+    unsupported_bugs = set(iter0_unsupported)
+    for pair in _loaded.values():
+        unsupported_bugs |= pair[1]
+    unsupported_bugs -= set(iter0_outcomes.keys())
+    for m in iter_outcomes.values():
+        unsupported_bugs -= set(m.keys())
 
     all_bugs = sorted(set(iter0_outcomes.keys()) | {u for m in iter_outcomes.values() for u in m.keys()})
     fixed_bugs = set()
@@ -244,7 +291,12 @@ def evaluate_strategy(strat_name, sdir, k=3):
     trans_bugs = sorted({u for m in iter_outcomes.values() for u in m.keys()})
     aps, ndcgs, precs, recs, f1s = [], [], [], [], []
     for uid in trans_bugs:
-        rel = [1 if iter_outcomes[it].get(uid, False) else 0 for it in iter_nums]
+        # Only score iterations where this bug was actually executed. An
+        # iteration that could not run it is not a ranking miss.
+        rel = [1 if iter_outcomes[it].get(uid, False) else 0
+               for it in iter_nums if uid in iter_outcomes[it]]
+        if not rel:
+            continue
         aps.append(calculate_ap_at_k(rel, k))
         ndcgs.append(calculate_ndcg_at_k(rel, k))
         p = calculate_precision_at_k(rel, k)
@@ -264,6 +316,7 @@ def evaluate_strategy(strat_name, sdir, k=3):
         "Iters": max_it,
         "Langs": langs_evaluated,
         "Fixed": f"{len(fixed_bugs)}/{len(all_bugs)}",
+        "Unsupported": len(unsupported_bugs),
         "Pass@1": macro_pass_1 if macro_pass_1 is not None else (len(fixed_bugs) / len(all_bugs) if all_bugs else 0.0),
         "Pass@10": macro_pass_10,
         f"MAP@{k}": float(np.mean(aps)) if aps else 0.0,
@@ -288,6 +341,7 @@ def format_metrics_table(rows, k=3):
             "Iters": r["Iters"],
             "Langs": r["Langs"],
             "Fixed": r["Fixed"],
+            "Unsup": r.get("Unsupported", 0),
             "Pass@1": f"{r['Pass@1']:.4f}",
             "Pass@10": f"{r['Pass@10']:.4f}" if r["Pass@10"] is not None else "N/A(n=1)",
             f"MAP@{k}": f"{r[f'MAP@{k}']:.4f}",
