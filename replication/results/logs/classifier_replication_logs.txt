@@ -8,3 +8,39 @@
 2026-12-05 19:33:18 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
 2026-12-05 19:37:51 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
 2026-12-05 19:48:23 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 19:53:35 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 19:53:40 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 19:53:40 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-12-05 19:53:40 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-12-05 19:53:40 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-12-05 20:00:52 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:04:54 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:24:23 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 20:24:27 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 20:24:32 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 20:24:32 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 20:24:32 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 20:24:32 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 20:24:32 - INFO - Loaded pre-trained bug classifier from LANTERN/classifier/model/bug_classifier.joblib
+2026-12-05 20:24:32 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:24:37 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:24:41 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:24:46 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:24:51 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 20:24:51 - INFO - Iteration 1: Performing action <save_history> - saving historical data
+2026-12-05 20:24:51 - INFO - Iteration 2: Performing action <initialize> - initializing new iteration
+2026-12-05 20:24:51 - INFO - Iteration 2: Performing action <decide> - determining target language
+2026-12-05 20:24:51 - INFO - Iteration 2: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:24:55 - INFO - Iteration 2: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:30:07 - INFO - Iteration 2: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:32:25 - INFO - Iteration 2: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:32:29 - INFO - Iteration 2: Performing action <re_cal> - calculating results
+2026-12-05 20:32:29 - INFO - Iteration 2: Performing action <save_history> - saving historical data
+2026-12-05 20:32:29 - INFO - Iteration 3: Performing action <initialize> - initializing new iteration
+2026-12-05 20:32:29 - INFO - Iteration 3: Performing action <decide> - determining target language
+2026-12-05 20:35:57 - INFO - Iteration 3: Performing action <translate> - translating unfixed bugs
+2026-12-05 20:38:13 - INFO - Iteration 3: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 20:44:36 - INFO - Iteration 3: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 20:47:08 - INFO - Iteration 3: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 20:47:13 - INFO - Iteration 3: Performing action <re_cal> - calculating results
+2026-12-05 20:47:13 - INFO - Iteration 3: Performing action <save_history> - saving historical data

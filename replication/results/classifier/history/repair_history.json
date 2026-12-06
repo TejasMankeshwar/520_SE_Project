@@ -22,6 +22,75 @@
         }
       },
       "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n\nint main() {\n    int ch = std::stoi(std::cin);\n    ch %= 360;\n    \n    if (ch >= -45 && ch <= 45) {\n        std::cout << 0 << std::endl;\n    } else if (ch > 45 && ch <= 45 + 90) {\n        std::cout << 1 << std::endl;\n    } else if (ch > 45 + 90 && ch <= 45 + 180) {\n        std::cout << 2 << std::endl;\n    } else if (ch >= 45 + 180 && ch < 45 + 180 + 90) {\n        std::cout << 3 << std::endl;\n    } else if (ch > 45 + 180 + 90 && ch <= 45 + 180 + 180) {\n        std::cout << 0 << std::endl;\n    \n    if (ch >= -45 - 90 && ch < -45) {\n        std::cout << 3 << std::endl;\n    } else if (ch > -45 - 180 && ch < -45 - 90) {\n        std::cout << 2 << std::endl;\n    } else if (ch > -45 - 180 - 90 && ch < -45 - 180) {\n        std::cout << 1 << std::endl;\n    } else if (ch >= -45 - 180 - 180 && ch <= -45 - 180 - 90) {\n        std::cout << 0 << std::endl;\n    }\n    \n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    long ch = stol(readline());\n\n    // Normalize the given angle within 360 degrees range to avoid negative values\n    long normalizedCh = (ch % 360 + 360) % 360;\n\n    if ((normalizedCh >= -180 && normalizedCh <= 45) || (normalizedCh >= 180 && normalizedCh <= 45)) {\n        cout << 2;\n    } else if ((normalizedCh >= -90 && normalizedCh <= 90) || (normalizedCh >= 90 && normalizedCh <= 90)) {\n        cout << 1;\n    } else if ((normalizedCh >= -135 && normalizedCh <= 45) || (normalizedCh >= 135 && normalizedCh <= 45)) {\n        cout << 2;\n    } else if (normalizedCh == -45 || normalizedCh == 45) {\n        cout << 1;\n    } else {\n        cout << 0;\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```cpp\n#include <iostream>\n#include <cmath>\n\nint minTurnsForNecklaceRotation(long long angle) {\n    // Find the closest multiple of 90 degrees less than or equal to angle\n    long long closestMultiple = (angle / 90) - ((angle % 90 != 0)) * 90;\n\n    // Calculate the absolute difference between angle and closestMultiple\n    long long diff = angle - closestMultiple;\n\n    if (diff < 45) { // If the difference is less than 45 degrees, return 0\n        return 0;\n    } else if (diff >= -45 && diff <= 45) { // If the difference is in the range [-45, 45], return 1\n        return 1;\n    } else{ // If the difference is outside the range [-45, 45], calculate the number of full 90-degree rotations needed\n        return static_cast<int>(std::abs(diff) / 90);\n    }\n}\n\nint main() {\n    long long ch;\n    std::cin >> ch;\n\n    std::cout << minTurnsForNecklaceRotation(ch) << std::endl;\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "-60\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
     }
   },
   "b668c67c20123dd5cadf6716a9ad1279": {
@@ -47,6 +116,75 @@
         }
       },
       "lang": "Python"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\ndef main():\n    r = int(input()) or return\n\n    y = ((r * 4 - 3) ^ r) // 2\n\n    if y % 2 == 0:\n        print(f\"{y} {y//2}\")\n    else:\n        print(\"NO\")\n\nif __name__ == \"__main__\":\n    main()\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "19\r\n",
+                "output": [
+                  "1 8"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport math\n\nr = int(input())\n\nx = math.sqrt(r)\n\nif x * x == r:\n    print(\"YES\")\n    print(x)\nelse:\n    print(\"NO\")\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "19\r\n",
+                "output": [
+                  "1 8"
+                ],
+                "result": "NO"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport sys\n\ndef main():\n    r = int(sys.stdin.readline())\n    \n    if r % 7 == 0:\n        print(r // 7)\n    else:\n        print(\"NO\")\n\nif __name__ == \"__main__\":\n    main()\n```\n\nIn this Python code, we use `sys.stdin.readline()` to read the input from the standard input (the keyboard), convert it to an integer using `int()`, and store it in the variable `r`. We then check if `r` is divisible by 7 using the modulus operator `%`. If it is, we print the result of dividing `r` by 7. Otherwise, we print \"NO\"."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "19\r\n",
+                "output": [
+                  "1 8"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
     }
   }
 }
