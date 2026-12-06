@@ -1,6 +1,6 @@
 # Fixing the Evaluation Harness: Why Our Numbers Were Wrong
 
-**Branch:** `fix/exec-eval-unsupported-accounting`
+**Branch:** `fix/eval-harness-unsupported-outcome`
 **Files changed:** 5 (`+143 / -22`)
 **Short version:** Our local test runner was marking five of our eleven
 languages as "failed" without ever running their code. Every Pass@k number we
