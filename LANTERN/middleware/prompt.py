@@ -544,47 +544,71 @@ Fixed source code:
  ||END-of-SRC|| 
 '''
 
+_TEXT_DEFAULTS = {
+    "prob_desc_description": "N/A",
+    "prob_desc_input_spec": "N/A",
+    "prob_desc_output_spec": "N/A",
+    "prob_desc_notes": "None",
+    "prob_desc_input_from": "standard input",
+    "prob_desc_output_to": "standard output",
+    "bug_exec_outcome": "UNKNOWN",
+    "bug_source_code": "// empty source",
+    "repair_hist": "No previous repair history.",
+    "plan": "No plan provided.",
+    "history": "No historical repair data available.",
+    "attempted": "[]",
+    "classifier_justification": "N/A",
+    "predicted_category": "Algorithmic / General Issue",
+    "predicted_bottleneck": "Logic / Execution Outcome",
+    "predicted_complexity": "Medium",
+    "predicted_tags": "[]",
+}
+
+
+def _sanitize_template_inputs(data):
+    """Return a shallow copy of data with None/empty template values coalesced."""
+    safe = dict(data)
+    for key, default in _TEXT_DEFAULTS.items():
+        if key in safe:
+            val = safe[key]
+            if val is None or (isinstance(val, str) and val.strip() == ""):
+                safe[key] = default
+    for list_key in ("prob_desc_sample_inputs", "prob_desc_sample_outputs"):
+        if list_key in safe:
+            val = safe[list_key]
+            if not val:
+                safe[list_key] = ["N/A"]
+    return safe
+
+
+def _apply_template(name, template_str, data):
+    tpl = Template(name, template_str, "xCodeEval", delimeter="||END-of-SRC||")
+    return tpl.apply(_sanitize_template_inputs(data))
+
+
 def apr(dt):
-    tpl = Template("apr", PROMPTS['apr'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("apr", PROMPTS['apr'], dt)
 
 def apr_hist(dt):
-    tpl = Template("apr-hist", PROMPTS['apr-hist'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("apr-hist", PROMPTS['apr-hist'], dt)
 
 def plan(dt):
-    tpl = Template("plan", FEW_SHOT_SP, "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("plan", FEW_SHOT_SP, dt)
 
 def imp(dt):
-    tpl = Template("implementation", IMPLEMENTATION, "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("implementation", IMPLEMENTATION, dt)
 
 def decision(bug_retrieval):
-    tpl = Template("decision", PROMPTS['language_decision'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(bug_retrieval)
-    return prompt_text
+    return _apply_template("decision", PROMPTS['language_decision'], bug_retrieval)
 
 def classifier_decision(bug_retrieval):
-    tpl = Template("decision_classifier", PROMPTS['language_decision_classifier'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(bug_retrieval)
-    return prompt_text
+    return _apply_template("decision_classifier", PROMPTS['language_decision_classifier'], bug_retrieval)
 
 def nohist(bug_retrieval):
-    tpl = Template("decision_nohist", PROMPTS['nohist'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(bug_retrieval)
-    return prompt_text
+    return _apply_template("decision_nohist", PROMPTS['nohist'], bug_retrieval)
 
 def trans(dt):
-    tpl = Template("trans", PROMPTS['translation'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("trans", PROMPTS['translation'], dt)
 
 def back_trans(dt):
-    tpl = Template("backtrans", PROMPTS['back_translation'], "xCodeEval", delimeter="||END-of-SRC||")
-    prompt_text = tpl.apply(dt)
-    return prompt_text
+    return _apply_template("backtrans", PROMPTS['back_translation'], dt)

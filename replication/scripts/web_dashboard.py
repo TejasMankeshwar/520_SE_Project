@@ -65,6 +65,7 @@ def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_p
     env["API_BASE"] = api_base
     env["MODEL_NAME"] = model
     env["EXECL_URL"] = execl_url
+    env["PYTHONUNBUFFERED"] = "1"
     
     venv_site = os.path.join(PROJECT_ROOT, ".venv", "Lib", "site-packages")
     python_paths = [os.path.join(PROJECT_ROOT, "LANTERN")]
@@ -417,6 +418,7 @@ HTML_PAGE = """<!DOCTYPE html>
           <div class="form-group">
             <label>Benchmark Dataset Subset</label>
             <select id="dataset_path">
+              <option value="replication/data/apr_mini_2">apr_mini_2 (2 bugs - Quick Browser Test)</option>
               <option value="replication/data/apr_subset_22">apr_subset_22 (22 bugs, 2 per language)</option>
               <option value="replication/data/apr_subset_55">apr_subset_55 (55 bugs, 5 per language)</option>
               <option value="LANTERN/dataset/apr">Full xCodeEval Benchmark (5,068 bugs)</option>

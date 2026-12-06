@@ -1,0 +1,18 @@
+2026-12-05 18:31:07 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 18:34:37 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 18:34:40 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 18:34:40 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 18:34:40 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 18:38:37 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 18:38:37 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 18:38:37 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 18:38:37 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 18:38:37 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 18:38:37 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 18:38:37 - INFO - Loaded pre-trained bug classifier from LANTERN/classifier/model/bug_classifier.joblib
+2026-12-05 18:40:26 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 18:42:36 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 18:48:02 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code
+2026-12-05 18:50:00 - INFO - Iteration 1: Performing action <re_eval> - evaluating back-translated patched code
+2026-12-05 18:50:03 - INFO - Iteration 1: Performing action <re_cal> - calculating results
+2026-12-05 18:50:03 - INFO - Iteration 1: Performing action <save_history> - saving historical data

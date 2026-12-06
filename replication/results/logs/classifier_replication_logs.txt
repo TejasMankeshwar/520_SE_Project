@@ -1,0 +1,10 @@
+2026-12-05 19:16:03 - INFO - Iteration 0: Performing action <gen_apr> - generating patched code
+2026-12-05 19:27:25 - INFO - Iteration 0: Performing action <eval_apr> - evaluating patched code
+2026-12-05 19:27:29 - INFO - Iteration 0: Performing action <cal> - calculating results
+2026-12-05 19:27:29 - INFO - Iteration 0: Performing action <save_history> - saving historical data
+2026-12-05 19:27:29 - INFO - Iteration 1: Performing action <initialize> - initializing new iteration
+2026-12-05 19:27:29 - INFO - Iteration 1: Performing action <decide> - determining target language
+2026-12-05 19:27:30 - INFO - Loaded pre-trained bug classifier from LANTERN/classifier/model/bug_classifier.joblib
+2026-12-05 19:33:18 - INFO - Iteration 1: Performing action <translate> - translating unfixed bugs
+2026-12-05 19:37:51 - INFO - Iteration 1: Performing action <re_gen> - generating patched code for unfixed bugs
+2026-12-05 19:48:23 - INFO - Iteration 1: Performing action <back_translate> - back-translating generated patched code

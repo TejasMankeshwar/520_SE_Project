@@ -1,0 +1,52 @@
+{
+  "baeb8506ef22b1f43e9c446a228a12b9": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The error in the original program is due to misinterpretation of input and output. The angle is given as a positive or negative integer representing clockwise or counterclockwise rotation of the camera respectively. Also, we need to consider both 90 degree clockwise and counter-clockwise rotations simultaneously.\n\nHere is a corrected version of the code in C++:\n\n```cpp\n#include <iostream>\nusing namespace std;\n\nint main() {\n    long long ch;\n    cin>>ch;\n    ch%=360; // Normalize angle to within [-360, 360) range\n\n    if((ch>=-45 && ch<=45)) \n        cout << 0; // No rotation needed\n    else if(ch>45 && ch<180 - 90)\n        cout << 1; // 1 rotation clockwise\n    else if(ch>=180 && ch<45 + 90) \n         cout << 2; // 2 rotations clockwise\n    else if(ch>=360 - 45 || ch<-45 + 45)\n        cout << 3; // 3 rotations clockwise\n    else if(ch>180+45 && ch<360-90)\n         cout << 2; // 2 rotations counterclockwise\n\n    return 0;\n}\n```\n\n### Explanation:\n- The angle `ch` is read from standard input.\n- The angle is normalized to within the range `[-360, 360)` using modulo operation (`ch %= 360`).\n- The conditions to determine the minimum number of 90 degrees clockwise turns are as follows:\n  - If the angle lies between `-45` and `45`, no rotation is needed.\n  - If the angle lies between `45` and `270`, one rotation clockwise is sufficient.\n  - If the angle lies between `270` and `315`, two rotations clockwise are sufficient (180 degrees from the previous position plus another 90 degrees).\n  - If the angle lies between `-135` and `45` outside this range, three rotations clockwise are necessary.\n  - If the angle lies between `270` and `45` or is less than `-135`, it is equivalent to going from the right side to the left side of the camera. In this case, turning left by an additional 180 degrees (if positive) or right by an additional 360 degrees (if negative) will result in a deviation from \"true up\".\n\nThis corrected program will correctly determine and output the minimum number of 90 degree clockwise turns needed for the desired alignment of the image."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "b668c67c20123dd5cadf6716a9ad1279": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here's the fixed Python code:\n\n```python\ndef hash_function(x, y):\n    return x**2 + 2*x*y + x + 1\n\ndef reverse_hash(r):\n    for x in range(1, int(sqrt(r)) + 1):\n        if hash_function(x, (r - pow(x, 2) - (x - 1))) == r:\n            y = (r - pow(x, 2)) // (2)\n            return x, y\n    return \"NO\"\n\nt = int(input())\nif t <= 0:\n    print(\"NO\")\nelse:\n    result = reverse_hash(t)\n    if result != \"NO\":\n        print(result)\n    else:\n        print(\"NO\")\n```\n\nThis code defines a helper function `reverse_hash` that iterates through all possible values of `x` to find a pair `(x, y)` such that `H(x, y) = r`. It uses the formula for the hash function and divides the remaining value `r-pow(x^2, 2)-x+1` by 2. If it finds such a pair, it returns `(x, y)`. If no such pair is found after iterating through all possible values of `x`, it returns \"NO\"."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "19\r\n",
+                "output": [
+                  "1 8"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  }
+}

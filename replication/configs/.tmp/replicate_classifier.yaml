@@ -1,0 +1,39 @@
+base_dir: replication/results/classifier
+classifier:
+  enabled: true
+  model_path: LANTERN/classifier/model/bug_classifier.joblib
+  top_k: 3
+dataset_path: replication/data/apr_mini_2
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 5
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: classifier_replication
+num_proc: 1
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: re_gen
+  it: 0
+termination:
+  max_it: 3
+translate:
+  mode: classifier_reasoning
+unfixed_k: 0

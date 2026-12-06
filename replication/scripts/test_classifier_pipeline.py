@@ -124,5 +124,53 @@ class TestBugClassifierPipeline(unittest.TestCase):
         self.assertIn("Filtered to top-3 compiled languages to resolve TLE.", prompt_text)
         self.assertIn("The target language you select MUST be one of the narrowed candidate languages", prompt_text)
 
+    def test_source_language_excluded_from_candidates(self):
+        """Test that the bug's source language is never selected as a cross-language target."""
+        for src_lang in ["C++", "Python", "Rust", "C", "Java"]:
+            bug = {
+                "bug_source_code": "for (int i = 0; i < n; ++i) for (int j = 0; j < n; ++j) ans += (i ^ j);",
+                "lang_cluster": src_lang,
+                "bug_exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "difficulty": 1800,
+                "tags": ["math", "bitmasks"]
+            }
+            _, candidates, _ = self.classifier.predict_and_filter(bug, attempted_langs=[], top_k=3)
+            self.assertNotIn(src_lang, candidates, f"Source language {src_lang} leaked into candidates {candidates}")
+
+    def test_structural_signal_detection(self):
+        """Test that code-structural patterns enrich characteristics and bottlenecks."""
+        bug = {
+            "bug_source_code": "int* p = (int*)malloc(sizeof(int)*10);\nfor(int i=0;i<n;i++){\n  for(int j=0;j<n;j++){\n    *p += (i << j);\n  }\n}",
+            "lang_cluster": "C",
+            "bug_exec_outcome": "RUNTIME_ERROR",
+            "difficulty": 1500,
+            "tags": ["implementation"]
+        }
+        characteristics, _, _ = self.classifier.predict_and_filter(bug)
+        signals = characteristics["structural_signals"]
+        self.assertIn("nested_loops", signals)
+        self.assertIn("pointer_arithmetic", signals)
+        self.assertIn("bitwise_ops", signals)
+        self.assertIn("Unsafe Pointer Usage", characteristics["primary_bottleneck"])
+
+    def test_prompt_handles_none_and_empty_fields(self):
+        """Test that prompt.apr safely handles None/empty prob_desc_notes without crashing."""
+        dt = {
+            "lang_cluster": "Python",
+            "prob_desc_description": "Given x, print x+1.",
+            "prob_desc_input_spec": "One integer x.",
+            "prob_desc_output_spec": "One integer.",
+            "prob_desc_sample_inputs": ["4"],
+            "prob_desc_sample_outputs": ["5"],
+            "prob_desc_notes": None,
+            "prob_desc_input_from": "standard input",
+            "prob_desc_output_to": "standard output",
+            "bug_exec_outcome": "COMPILATION_ERROR",
+            "bug_source_code": "print(int(input())+1",
+        }
+        rendered = prompt.apr(dt)
+        self.assertIsInstance(rendered, (list, tuple))
+        self.assertIn("Notes: None", rendered[0])
+
 if __name__ == "__main__":
     unittest.main()

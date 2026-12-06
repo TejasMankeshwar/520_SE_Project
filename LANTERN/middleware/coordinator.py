@@ -33,7 +33,7 @@ class Coordinator:
         res = {}
         for arg in args:
             if ":" in arg:
-                k, v = arg.split(":")
+                k, v = arg.split(":", 1)
                 res[k] = int(v) if v.isnumeric() else v
             else:
                 v = None

@@ -72,7 +72,7 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
             is_py = "PyPy" in language or "Python" in language
             is_js = "Node" in language or "Javascript" in language or "JS" in language
             is_cpp = "C++" in language or "Clang++" in language
-            is_c = "C11" in language or "GNU C" in language
+            is_c = ("C11" in language or "GNU C" in language) and not is_cpp
             is_ruby = "Ruby" in language
             is_java = "Java" in language
 
@@ -91,19 +91,25 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                     f.write(source_code)
                 cmd_prefix = ["node", src_path]
 
-            elif (is_cpp or is_c) and shutil.which("clang++"):
-                ext = ".cpp" if is_cpp else ".c"
-                src_path = os.path.join(temp_dir, f"solution{ext}")
-                bin_path = os.path.join(temp_dir, "solution.out")
-                with open(src_path, "w", encoding="utf-8") as f:
-                    f.write(source_code)
-                compiler = "clang++" if is_cpp else "clang"
-                comp = subprocess.run([compiler, "-O2", src_path, "-o", bin_path],
-                                      capture_output=True, text=True, timeout=10)
-                if comp.returncode != 0:
-                    compile_success = False
-                else:
-                    cmd_prefix = [bin_path]
+            elif is_cpp or is_c:
+                compiler = (
+                    (shutil.which("clang++") or shutil.which("g++"))
+                    if is_cpp
+                    else (shutil.which("clang") or shutil.which("gcc"))
+                )
+                if compiler:
+                    ext = ".cpp" if is_cpp else ".c"
+                    bin_name = "solution.exe" if os.name == "nt" else "solution.out"
+                    src_path = os.path.join(temp_dir, f"solution{ext}")
+                    bin_path = os.path.join(temp_dir, bin_name)
+                    with open(src_path, "w", encoding="utf-8") as f:
+                        f.write(source_code)
+                    comp = subprocess.run([compiler, "-O2", src_path, "-o", bin_path],
+                                          capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
+                    if comp.returncode != 0:
+                        compile_success = False
+                    else:
+                        cmd_prefix = [bin_path]
 
             elif is_ruby and shutil.which("ruby"):
                 src_path = os.path.join(temp_dir, "solution.rb")
@@ -115,8 +121,8 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                 src_path = os.path.join(temp_dir, "Main.java")
                 with open(src_path, "w", encoding="utf-8") as f:
                     f.write(source_code)
-                comp = subprocess.run(["javac", src_path],
-                                      capture_output=True, text=True, timeout=10)
+                comp = subprocess.run(["javac", "-encoding", "UTF-8", src_path],
+                                      capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
                 if comp.returncode != 0:
                     compile_success = False
                 else:
@@ -162,6 +168,8 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                         input=test_input,
                         capture_output=True,
                         text=True,
+                        encoding="utf-8",
+                        errors="replace",
                         timeout=3
                     )
                     actual_output = proc.stdout.strip()

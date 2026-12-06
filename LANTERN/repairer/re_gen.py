@@ -90,6 +90,7 @@ def gen(prompt_text, temperature, nsample, mode, msg=None):
                 model=model_name,
                 messages=messages,
                 temperature=temperature,
+                max_tokens=2048,
                 top_p=1,
                 n=nsample,
                 do_sample=True,
