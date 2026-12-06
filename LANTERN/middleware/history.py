@@ -88,6 +88,14 @@ def analyze_unit_test_distribution(base_dir: str, it: int) -> Dict[str, Dict[str
                         bug_source_code = data['oai_response']['choices'][0]["message"]["content"]
                         unit_tests = data['unit_test_results'][0]
                         
+                        # A patch the harness never executed is not evidence that
+                        # the target language failed. Recording it as a failure
+                        # pattern would teach the analyzer to avoid that language.
+                        if unit_tests and all(
+                            t.get('exec_outcome') == "UNSUPPORTED" for t in unit_tests
+                        ):
+                            continue
+
                         # Filter out PASSED tests
                         failed_tests = [
                             test for test in unit_tests 

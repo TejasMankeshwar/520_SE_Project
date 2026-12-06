@@ -24,6 +24,9 @@ class ExecOutcome(Enum):
     MEMORY_LIMIT_EXCEEDED = (
         "MEMORY_LIMIT_EXCEEDED"  # code exceeded memory limit during execution
     )
+    UNSUPPORTED = "UNSUPPORTED"  # harness could not execute this at all (no
+    # language handler or no toolchain installed). Not a repair failure: excluded
+    # from pass@k rather than counted against the patch.
 
 
 @dataclass

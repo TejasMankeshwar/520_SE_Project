@@ -75,6 +75,8 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
             is_c = ("C11" in language or "GNU C" in language) and not is_cpp
             is_ruby = "Ruby" in language
             is_java = "Java" in language
+            is_go = language.strip().lower() in ("go", "golang")
+            is_php = "PHP" in language.upper()
 
             cmd_prefix = None
             compile_success = True
@@ -117,6 +119,39 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                     f.write(source_code)
                 cmd_prefix = ["ruby", src_path]
 
+            elif is_go and shutil.which("go"):
+                # Single-file build. Go 1.16+ compiles `go build file.go` outside a
+                # module, so no go.mod is needed. Source must declare `package main`;
+                # if the model omits it this is a genuine COMPILATION_ERROR.
+                src_path = os.path.join(temp_dir, "solution.go")
+                bin_name = "solution.exe" if os.name == "nt" else "solution.out"
+                bin_path = os.path.join(temp_dir, bin_name)
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                # Uses the default shared GOCACHE: it is concurrency-safe, and
+                # isolating it per request would force a cold rebuild per bug.
+                # Timeout is 60s, not 10s, to absorb the first cold compile.
+                comp = subprocess.run(
+                    ["go", "build", "-o", bin_path, src_path],
+                    capture_output=True, text=True, encoding="utf-8",
+                    errors="replace", timeout=60, cwd=temp_dir,
+                )
+                if comp.returncode != 0:
+                    compile_success = False
+                else:
+                    cmd_prefix = [bin_path]
+
+            elif is_php and shutil.which("php"):
+                # Interpreted, so syntax errors surface at run time as a non-zero
+                # exit -> RUNTIME_ERROR rather than COMPILATION_ERROR.
+                # Note: source is written verbatim. If the model omits the opening
+                # `<?php` tag, PHP echoes the file as raw text and the test scores
+                # WRONG_ANSWER. That matches real ExecEval, so we do not inject it.
+                src_path = os.path.join(temp_dir, "solution.php")
+                with open(src_path, "w", encoding="utf-8") as f:
+                    f.write(source_code)
+                cmd_prefix = ["php", src_path]
+
             elif is_java and shutil.which("javac") and shutil.which("java"):
                 src_path = os.path.join(temp_dir, "Main.java")
                 with open(src_path, "w", encoding="utf-8") as f:
@@ -143,14 +178,18 @@ class ExecEvalHandler(BaseHTTPRequestHandler):
                 return results
 
             if cmd_prefix is None:
-                # Fallback for languages without local compiler (e.g. C#, Rust, Kotlin, PHP)
-                # If code is blank or has obvious syntax issues, mark runtime/compilation error
+                # No handler for this language (Mono C#, Kotlin, Rust) or its
+                # toolchain is not installed on this machine. The patch was never
+                # executed, so we CANNOT say it failed. Reporting RUNTIME_ERROR
+                # here silently scored five of eleven languages as 0% and taught
+                # the analyzer to avoid exactly the languages LANTERN favours.
+                # UNSUPPORTED is excluded from the pass@k denominator downstream.
                 for ut in unittests:
                     results.append({
                         "input": ut.get("input", ""),
                         "output": ut.get("output", []),
                         "result": None,
-                        "exec_outcome": "RUNTIME_ERROR",
+                        "exec_outcome": "UNSUPPORTED",
                         "peak_memory_consumed": None,
                         "time_consumed": None
                     })
