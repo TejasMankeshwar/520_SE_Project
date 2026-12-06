@@ -23,6 +23,19 @@ LANG_CLUSTER_TO_LANG_COMPILER = {
     "Rust": "Rust 2018",
 }
 
+# Emitted by the execution harness when a patch could not be run at all, because
+# no handler exists for the language or its toolchain is missing. This is a hole
+# in measurement, not a failed repair, so such bugs are dropped from pass@k
+# instead of being counted as zeroes.
+UNSUPPORTED_OUTCOME = "UNSUPPORTED"
+
+
+def is_unsupported(ut_res):
+    """True if every test in this result was reported UNSUPPORTED."""
+    return bool(ut_res) and all(
+        t.get("exec_outcome") == UNSUPPORTED_OUTCOME for t in ut_res
+    )
+
 
 def estimate_pass_at_k(
     num_samples: Union[int, List[int], np.ndarray],
@@ -240,6 +253,8 @@ def run(base_dir, k, it, name, note):
     
     for lang, compiler in tqdm.tqdm(LANG_CLUSTER_TO_LANG_COMPILER.items()):
         results = defaultdict(list)
+        eval_dict = dict()
+        unsupported_uids = set()
         for i in range(it + 1):
             if i == 0:
                 eval_out_file = get_execeval_out_file_name(output_path, compiler)
@@ -249,9 +264,14 @@ def run(base_dir, k, it, name, note):
             with jsonlines.open(eval_out_file) as jrp:
                 for sample in jrp:
                     uid = sample["source_data"]["bug_code_uid"]
+                    ut_res = sample["unit_test_results"][0]
+                    # Never executed -> not evidence of anything. Record it so the
+                    # gap is reported, but keep it out of total/correct entirely.
+                    if is_unsupported(ut_res):
+                        unsupported_uids.add(uid)
+                        continue
                     if uid not in tmp_dict:
                         tmp_dict[uid] = {"correct": 0, "ut_reses": [], "src_uid": sample["source_data"]["src_uid"]}
-                    ut_res = sample["unit_test_results"][0]
                     if all(x["exec_outcome"] == "PASSED" for x in ut_res):
                         tmp_dict[uid]["correct"] += 1
                     tmp_dict[uid]["ut_reses"].append(ut_res)
@@ -259,7 +279,12 @@ def run(base_dir, k, it, name, note):
                 eval_dict = tmp_dict.copy()
             else:
                 for uid in tmp_dict.keys():
-                    if tmp_dict[uid]["correct"] > eval_dict[uid]["correct"]:
+                    # A bug can become measurable only in a later iteration: it may
+                    # have been UNSUPPORTED in its source language and turned
+                    # executable after translation. Adopt it rather than KeyError.
+                    if uid not in eval_dict:
+                        eval_dict[uid] = tmp_dict[uid]
+                    elif tmp_dict[uid]["correct"] > eval_dict[uid]["correct"]:
                         eval_dict[uid]["correct"] = tmp_dict[uid]["correct"]
                         eval_dict[uid]["ut_reses"] = tmp_dict[uid]["ut_reses"]
         for uid in eval_dict.keys():
@@ -276,11 +301,25 @@ def run(base_dir, k, it, name, note):
         total = np.array(total)
         correct = np.array(correct)
 
-        pass_at_k[lang] = {
-            f"pass@{k}": estimate_pass_at_k(total, correct, k).mean()
-            for k in ks
-            if (total >= k).all()
-        }
+        # An empty `total` means nothing in this language could be executed.
+        # .mean() of an empty array is NaN, so mark the language unmeasured
+        # instead of emitting NaN pass@k values that later average to zero.
+        n_evaluated = int(len(total))
+        if n_evaluated == 0:
+            pass_at_k[lang] = {
+                "n_evaluated": 0,
+                "n_unsupported": len(unsupported_uids),
+                "measured": False,
+            }
+        else:
+            pass_at_k[lang] = {
+                f"pass@{k}": estimate_pass_at_k(total, correct, k).mean()
+                for k in ks
+                if (total >= k).all()
+            }
+            pass_at_k[lang]["n_evaluated"] = n_evaluated
+            pass_at_k[lang]["n_unsupported"] = len(unsupported_uids)
+            pass_at_k[lang]["measured"] = True
                     
     
     # construct result as {[task_id]: [unit_test_results]}
@@ -325,19 +364,38 @@ def run(base_dir, k, it, name, note):
 
 
     langs = sorted(list(pass_at_k.keys()))
-    # preview Pass@5
-    for lang in langs:
-        print(f" & {lang}", end="")
-    print()
-    avg = 0
-    p_key = "pass@5" if "pass@5" in pass_at_k[langs[0]] else f"pass@{k}"
-    for lang in langs:
-        val = pass_at_k[lang].get(p_key, 0.0)
-        print(f" & {round(val*100, 2)}", end="")
-        avg += val * 100
-    avg /= len(langs)
-    print(f" & {round(avg, 2)}")
+    measured = [l for l in langs if pass_at_k[l].get("measured")]
+    skipped = [l for l in langs if not pass_at_k[l].get("measured")]
+
+    # Average over languages that actually ran. Previously an unmeasurable
+    # language contributed .get(p_key, 0.0) == 0.0, which dragged every
+    # strategy toward zero and made the harness gap look like a model result.
+    p_key = None
+    for cand in ["pass@5", f"pass@{k}", "pass@1"]:
+        if any(cand in pass_at_k[l] for l in measured):
+            p_key = cand
+            break
+
+    avg = 0.0
+    if measured and p_key:
+        print("".join(f" & {l}" for l in measured))
+        for lang in measured:
+            val = pass_at_k[lang].get(p_key, 0.0)
+            n = pass_at_k[lang].get("n_evaluated", 0)
+            print(f" & {round(val*100, 2)} (n={n})", end="")
+            avg += val * 100
+        avg /= len(measured)
+        print(f" & {round(avg, 2)}")
+    else:
+        print("[get_result] no language produced an executable result.")
+
+    if skipped:
+        print(f"[get_result] excluded, nothing executable: {', '.join(skipped)}")
+
     pass_at_k['avg'] = avg
+    pass_at_k['metric_used'] = p_key
+    pass_at_k['languages_measured'] = measured
+    pass_at_k['languages_unsupported'] = skipped
 
     now = time.gmtime()
     os.makedirs(output_dir, exist_ok=True)

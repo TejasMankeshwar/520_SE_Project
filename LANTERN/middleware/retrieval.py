@@ -302,10 +302,23 @@ def update_pass_10(base_dir, it):
                     tmp[uid]["total"] = 0
                     tmp[uid]["correct"] = 0
                 ut_res = data['unit_test_results'][0]
+                # Unexecutable patches are not failed attempts. Counting them
+                # would depress this bug's pass@10 in the history table shown to
+                # the analyzer, steering it away from languages we cannot run.
+                if ut_res and all(
+                    x["exec_outcome"] == "UNSUPPORTED" for x in ut_res
+                ):
+                    continue
                 if all(x["exec_outcome"] == "PASSED" for x in ut_res):
                     tmp[uid]["correct"] += 1
                 tmp[uid]["total"] += 1
     for uid in tmp.keys():
+        # No executable attempt at all. Must not fall through to
+        # estimate_pass_at_k, which returns a vacuous 1.0 when n == c == 0.
+        # Keep the key present so retrieve_pass_10 cannot KeyError.
+        if tmp[uid]["total"] == 0:
+            pass_10_d[uid] = "unmeasured"
+            continue
         total = np.array([tmp[uid]["total"]])
         correct = np.array([tmp[uid]["correct"]])
         pass_10_d[uid] = round(estimate_pass_at_k(total, correct, 10).mean(), 4)
