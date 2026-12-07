@@ -11,6 +11,7 @@ import concurrent
 import numpy as np
 from promptsource.templates import Template
 from middleware import prompt
+from middleware import prompt_strategies
 import shutil
 
 SHORT_LANG_MAP = {
@@ -67,17 +68,18 @@ openai.api_base = os.environ["API_BASE"]
 model_name = os.environ["MODEL_NAME"]
 
 
-def gen(prompt, temperature, nsample):
+def gen(prompt, temperature, nsample, system_prompt=""):
     cnt = 0
+    msgs = [{"role": "user", "content": f"{prompt}"}]
+    if system_prompt:
+        msgs.insert(0, {"role": "system", "content": system_prompt})
     while True:
         if cnt == 999:
             return None
         try:
             c = openai.ChatCompletion.create(
                 model=model_name,
-                messages=[
-                    {"role": "user", "content": f"{prompt}"},
-                ],
+                messages=msgs,
                 temperature=temperature,
                 max_tokens=2048,
                 top_p=1,
@@ -158,7 +160,10 @@ def process_prompt(dt, temperature, back_trans_dir, dry_run=0):
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
         else:
-            out = gen(lm_io[0], temperature, 1)
+            sys_p, usr_p = prompt_strategies.apply_translate_prompt(
+                lm_io[0], dt.get("target_lang", ""), dt.get("source_lang", dt.get("lang_cluster", ""))
+            )
+            out = gen(usr_p, temperature, 1, system_prompt=sys_p)
             # out = gen_request(lm_io[0], temperature, 1)
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
@@ -182,32 +187,7 @@ def process_prompt(dt, temperature, back_trans_dir, dry_run=0):
 #                 break
 #     return code
 
-def sanitize_code(code):
-    prefixes = ["csharp", "cpp", "go", "javascript", "kotlin", "php", "python", "ruby", "rust", "c", "java", "json"]
-    
-    # Find the first occurrence of ```
-    start_idx = code.find("```")
-    if start_idx == -1:
-        return code  # No code block found
-    
-    # Extract everything from the first ``` onwards
-    code_block = code[start_idx:]
-    
-    # Remove the opening ```
-    code_block = code_block[3:]
-    
-    # Check if it starts with a language prefix and remove it
-    for prefix in prefixes:
-        if code_block.startswith(prefix):
-            code_block = code_block[len(prefix):]
-            break
-    
-    # Find the closing ```
-    end_idx = code_block.find("```")
-    if end_idx != -1:
-        code_block = code_block[:end_idx]
-    
-    return code_block.strip()
+from middleware.code_utils import sanitize_code
 
 def load_json_files(dir):
     json_files = []

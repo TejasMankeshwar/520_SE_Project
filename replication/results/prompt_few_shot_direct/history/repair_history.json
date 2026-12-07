@@ -1,0 +1,53 @@
+{
+  "baeb8506ef22b1f43e9c446a228a12b9": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main(int argc, char** argv) {\n\tlong long ch;\n\tcin>>ch;\n\tch%=360;\n\tif(ch<45) {\n\t\tif(ch>0) cout<<2;\n\t\telse cout<<1;\n\t}\n\telse if(ch<135) cout<<1;\n\telse if(ch<225) cout<<0;\n\telse cout<<2;\n\t\n\tif(ch<-45) {\n\t\tif(ch>0) cout<<1;\n\t\telse cout<<0;\n\t}\n\telse if(ch<-135) cout<<0;\n\telse if(ch<-225) cout<<2;\n\telse if(ch<-315) cout<<1;\n\treturn 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "-60\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "10"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "2cf9b1015bf57e07ed2b9250633648df": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n\n    if (n % 2 == 0) {\n        printf(\"white\");\n        printf(\"1 2\");\n    } else {\n        printf(\"black\");\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": "white1 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  }
+}

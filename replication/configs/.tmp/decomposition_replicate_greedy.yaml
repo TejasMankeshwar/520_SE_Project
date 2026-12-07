@@ -1,0 +1,37 @@
+base_dir: replication/results/prompt_decomposition_greedy
+dataset_path: replication/data/apr_subset_3
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 5
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: greedy_decomposition
+num_proc: 1
+prompt:
+  strategy: decomposition
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: save_history
+  it: 3
+termination:
+  max_it: 3
+translate:
+  mode: greedy
+unfixed_k: 0

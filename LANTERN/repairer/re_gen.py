@@ -17,6 +17,7 @@ from promptsource.templates import Template
 from middleware.repair_retrieval import add_hist, construct_conversation, add_hist_testfailure
 from middleware.history import load_last_repair, load_last_tests, get_last_incorrect_samples_cr
 from middleware import prompt
+from middleware import prompt_strategies
 
 
 SHORT_LANG_MAP = {
@@ -73,13 +74,14 @@ openai.api_base = os.environ["API_BASE"]
 model_name = os.environ["MODEL_NAME"]
 
 
-def gen(prompt_text, temperature, nsample, mode, msg=None):
+def gen(prompt_text, temperature, nsample, mode, msg=None, system_prompt=None):
     cnt = 0
     if mode == "ultimate2":
         messages = msg
     else:
+        sys_p = system_prompt if system_prompt is not None else f"{prompt.PROMPTS['system']}"
         messages = [
-                    {"role": "system", "content": f"{prompt.PROMPTS['system']}"},
+                    {"role": "system", "content": sys_p},
                     {"role": "user", "content": f"{prompt_text}"},
                 ]
     while True:
@@ -192,29 +194,16 @@ def process_prompt(dt, temperature, nsample, output_dir, index, attempt, mode, m
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
         else:
-            out = gen(lm_io[0], temperature, nsample, mode, msg)
+            if mode in ["ultimate2"]:
+                out = gen(lm_io[0], temperature, nsample, mode, msg)
+            else:
+                sys_p, usr_p = prompt_strategies.apply_repair_prompt(lm_io[0], prompt.PROMPTS['system'], language)
+                out = gen(usr_p, temperature, nsample, mode, msg, system_prompt=sys_p)
             # out = gen_request(s_prompt, lm_io[0], temperature, nsample, mode, msg)
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
 
-def sanitize_code(code):
-    prefixes = ["csharp", "cpp", "go", "javascript", "kotlin", "php", "python", "ruby", "rust", "c", "java"]
-    FLAG = True
-    while FLAG == True:
-        FLAG = False
-        if code.startswith("```"):
-            FLAG = True
-            code = code.replace("```", "", 1)
-        last_index = code.rfind("```")
-        if last_index != -1:
-            FLAG = True
-            code = code[:last_index] + "" + code[last_index + len("```") :]
-        for prefix in prefixes:
-            if code.startswith(prefix):
-                FLAG = True
-                code = code.replace(prefix, "", 1)
-                break
-    return code
+from middleware.code_utils import sanitize_code
 
 def load_json_files(dir):
     json_files = []

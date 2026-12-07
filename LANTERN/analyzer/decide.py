@@ -17,6 +17,8 @@ from promptsource.templates import Template
 from analyzer.decision import TransDecision
 from middleware import retrieval
 from middleware import prompt
+from middleware import prompt_strategies
+from analyzer.bug_classifier import BugLanguageClassifier
 
 SHORT_LANG_MAP = {
     "GNU C++": "C++",
@@ -74,6 +76,8 @@ model_name = os.environ["MODEL_NAME"]
 
 
 def gen(prompt_text, temperature, nsample):
+    default_sys = f"{prompt.PROMPTS['system_decide']}" if 'claude' not in model_name else f"{prompt.PROMPTS['system_decide_cs']}"
+    sys_prompt, usr_prompt = prompt_strategies.apply_decide_prompt(prompt_text, default_sys)
     cnt = 0
     while True:
         if cnt == 999:
@@ -82,8 +86,8 @@ def gen(prompt_text, temperature, nsample):
             c = openai.ChatCompletion.create(
                 model=model_name,
                 messages=[
-                    {"role": "system", "content": f"{prompt.PROMPTS['system_decide']}" if 'claude' not in model_name else f"{prompt.PROMPTS['system_decide_cs']}"},
-                    {"role": "user", "content": f"{prompt_text}"},
+                    {"role": "system", "content": sys_prompt},
+                    {"role": "user", "content": usr_prompt},
                 ],
                 temperature=temperature,
                 max_tokens=1024,
@@ -207,6 +211,11 @@ def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path):
     if decision_exist:
         with open(decision_path, "r") as decision_file:
             decision_data = json.load(decision_file)
+
+    clf_model = os.environ.get("CLASSIFIER_MODEL", "none").strip().lower()
+    clf_top_k = int(os.environ.get("CLASSIFIER_TOP_K", "3"))
+    classifier = BugLanguageClassifier(model_type=clf_model) if clf_model in ("rf", "xgb", "ensemble") else None
+
     with concurrent.futures.ProcessPoolExecutor(
         max_workers=int(num_proc)
     ) as executor:
@@ -225,6 +234,18 @@ def run(base_dir, num_proc, dry_run, it, mode, hist_top_k, dataset_path):
                     bug_retrieval = retrieval.retrieve(base_dir, it, dt["bug_code_uid"], hist_top_k, bug_properties, cos, nohist=True)
                 else:
                     bug_retrieval = retrieval.retrieve(base_dir, it, dt["bug_code_uid"], hist_top_k, bug_properties, cos)
+                if classifier is not None:
+                    attempted = bug_retrieval.get("attempted", [])
+                    if isinstance(attempted, str):
+                        attempted = [x.strip() for x in attempted.strip("[]").split(",") if x.strip()]
+                    top_cands = classifier.predict_top_k(dt, k=clf_top_k, exclude_langs=attempted)
+                    cand_langs = [l for l, _ in top_cands]
+                    bug_retrieval["scope"] = "[" + ", ".join(cand_langs) + "]"
+                    clf_summary = ", ".join(f"{l} ({p:.2f})" for l, p in top_cands)
+                    if "bug_info" in bug_retrieval:
+                        bug_retrieval["bug_info"] += f"\n- Classifier ({clf_model.upper()}) Top-{clf_top_k} Candidates: {clf_summary}"
+                    dt["classifier_model"] = clf_model
+                    dt["classifier_predictions"] = [{"lang": l, "prob": round(p, 4)} for l, p in top_cands]
                 future = executor.submit(
                     process_prompt,
                     dt,

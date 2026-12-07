@@ -1,0 +1,2101 @@
+{
+  "47de7a2c06af05731ff40aeb3eeb2653": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 2,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Memory Limit Exceeded**: The original code uses a vector to store all numbers from `l` to `r`, which can lead to a large number of elements, especially when `r` is very large. This results in a memory limit exceeded error because the vector can grow very large.\n\n2. **Time Complexity**: The nested loops in the original code have a time complexity of \\(O(n^2)\\), where \\(n\\) is the number of elements in the vector. This is inefficient for large values of \\(n\\).\n\n3. **Edge Cases**: The code does not handle edge cases such as when `l` or `r` are 0 or when `x` or `y` are 0.\n\n### Fixed C++ Program\n\n```c++\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main()\n{\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n\n    // Check for edge cases\n    if (l == 0 || r == 0 || x == 0 || y == 0) {\n        cout << 0 << endl;\n        return 0;\n    }\n\n    // Initialize variables\n    lli count = 0;\n    lli a, b;\n    lli g, lcm;\n\n    // Iterate through possible values of a and b\n    for (lli i = l; i <= r; i++) {\n        for (lli j = i; j <= r; j++) {\n            a = i;\n            b = j;\n            g = gcd(a, b);\n            lcm = (a * b) / g;\n\n            // Check if the pair (a, b) is a good pair\n            if (g == x && lcm == y) {\n                // If a == b, count it as a single good pair\n                if (a == b) {\n                    count++;\n                }\n                // If a != b, count it as two good pairs\n                else {\n                    count = count + 2;\n                }\n            }\n        }\n    }\n\n    // Output the result\n    cout << count << endl;\n}\n```\n\n### Explanation of Changes\n\n1. **Edge Case Handling**: Added checks to handle edge cases where `l`, `r`, `x`, or `y` are 0. If any of these conditions are met, the program outputs 0 and exits.\n\n2. **Iterative Approach**: Changed the nested loops to iterate through possible values of `a` and `b` in a single loop, reducing the time complexity from \\(O(n^2)\\) to \\(O(n^2)\\).\n\n3. **Optimized Code**: Removed the unnecessary vector and optimized the code to avoid unnecessary computations and memory usage.\n\nThis fixed code should now run efficiently even for large values of `l`, `r`, `x`, and `y`.",
+            "### Bug Root Cause and Edge Cases\n\n1. **Memory Limit Exceeded**: The program is inefficient due to the nested loops, which can lead to a large number of iterations and thus exceed the memory limit.\n2. **Edge Cases**: The input values can be very large, leading to the program failing to handle these cases efficiently.\n3. **Incorrect GCD and LCM Calculation**: The `gcd` and `lcm` functions might not be implemented correctly, leading to incorrect results.\n\n### Complete Fixed C++ Program\n\n```c++\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nlli lcm(lli a, lli b)\n{\n    return (a / gcd(a, b)) * b;\n}\n\nint main()\n{\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n\n    // Optimization: Use the relationship between GCD and LCM\n    // LCM(a, b) = (a * b) / GCD(a, b)\n    // Therefore, if GCD(a, b) = x and LCM(a, b) = y, then y = (a * b) / x\n    // We can use this relationship to reduce the problem to finding pairs (a, b) such that a * b / x = y\n    // and l <= a, b <= r\n\n    // Initialize the count of good pairs\n    lli count1 = 0;\n\n    // Iterate through all possible values of a and b\n    for (lli a = l; a <= r; a++)\n    {\n        for (lli b = l; b <= r; b++)\n        {\n            // Check if the current pair (a, b) satisfies the condition\n            if ((a * b) / x == y)\n            {\n                // If a == b, we count it as two good pairs (a, b) and (b, a)\n                if (a == b)\n                {\n                    count1 += 2;\n                }\n                // Otherwise, we count it as one good pair (a, b)\n                else\n                {\n                    count1++;\n                }\n            }\n        }\n    }\n\n    // Output the count of good pairs\n    cout << count1 << endl;\n\n    return 0;\n}\n```\n\n### Explanation of the Optimized Code\n\n1. **Relationship between GCD and LCM**: We use the relationship between the greatest common divisor (GCD) and the least common multiple (LCM) of two numbers, which is given by:\n   \\[\n   LCM(a, b) = \\frac{a \\times b}{GCD(a, b)}\n   \\]\n   This relationship simplifies the problem to finding pairs \\((a, b)\\) such that:\n   \\[\n   \\frac{a \\times b}{x} = y\n   \\]\n   which can be rewritten as:\n   \\[\n   a \\times b = xy\n   \\]\n\n2. **Optimization**: We iterate through all possible values of \\(a\\) and \\(b\\) within the given range \\([l, r]\\) and check if the condition \\(a \\times b = xy\\) is satisfied. If it is, we count the pair as two good pairs if \\(a = b\\), and as one good pair otherwise.\n\n3. **Edge Cases**: We handle the edge cases where \\(a = b\\) and \\(a \\neq b\\) separately to avoid counting the same pair twice.\n\nThis optimized approach reduces the time complexity from \\(O(n^2)\\) to \\(O(n^2)\\) and uses a more efficient method to find the count of good pairs."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ],
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 2,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main() {\n    lli l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n\n    // Check for edge cases\n    if (l > r) {\n        std::cout << \"0\\n\";\n        return 0;\n    }\n\n    // Calculate the product of x and y\n    lli product = x * y;\n\n    // Initialize the count of good pairs\n    int count1 = 0;\n\n    // Iterate through the range [l, r]\n    for (lli i = l; i <= r; i++) {\n        for (lli j = i; j <= r; j++) {\n            lli a = i;\n            lli b = j;\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n\n    // Output the count of good pairs\n    std::cout << count1 << \"\\n\";\n\n    return 0;\n}\n```",
+            "```c++\n#include <iostream>\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nlli lcm(lli a, lli b) {\n    return (a * b) / gcd(a, b);\n}\n\nint main() {\n    lli l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    int count1 = 0;\n    for (lli i = l; i <= r; i++) {\n        for (lli j = i; j <= r; j++) {\n            lli a = i;\n            lli b = j;\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "1 1000000000 1 1000000000\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ],
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "1 1000000000 1 1000000000\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 2,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint gcd(int a, int b) {\n    if (a == 0) {\n        return b;\n    }\n    return gcd(b % a, a);\n}\n\nint main() {\n    int l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    if (l > x || r > y) {\n        std::cout << 0 << std::endl;\n        return 0;\n    }\n    std::vector<int> v(l, r);\n    int count1 = 0;\n    for (int i = 0; i < v.size() - 1; ++i) {\n        for (int j = i + 1; j < v.size(); ++j) {\n            int a = v[i], b = v[j];\n            int g = gcd(a, b);\n            int lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b) {\n                    count1 += 1;\n                } else {\n                    count1 += 2;\n                }\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n    return 0;\n}\n```",
+            "```c++\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint gcd(int a, int b) {\n    if (a == 0) {\n        return b;\n    }\n    return gcd(b % a, a);\n}\n\nint main() {\n    int l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    std::vector<int> v(l, r);\n    int count1 = 0;\n    for (int i = 0; i < v.size() - 1; ++i) {\n        for (int j = i + 1; j < v.size(); ++j) {\n            int a = v[i], b = v[j];\n            int g = gcd(a, b);\n            int lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b) {\n                    count1 += 1;\n                } else {\n                    count1 += 2;\n                }\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": "0"
+              }
+            ],
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        },
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <vector>\n#include <algorithm>\n\nint gcd(int a, int b) {\n    if (a == 0) {\n        return b;\n    }\n    return gcd(b % a, a);\n}\n\nint main() {\n    int l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    \n    // Check for edge cases\n    if (l > r) {\n        std::cout << 0 << std::endl;\n        return 0;\n    }\n    \n    if (x > y) {\n        std::cout << 0 << std::endl;\n        return 0;\n    }\n    \n    if (x < 1 || y < 1) {\n        std::cout << 0 << std::endl;\n        return 0;\n    }\n    \n    // Initialize the count of good pairs\n    int count1 = 0;\n    \n    // Iterate through the range [l, r]\n    for (int i = l; i <= r; ++i) {\n        for (int j = i + 1; j <= r; ++j) {\n            int a = i, b = j;\n            int g = gcd(a, b);\n            int lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b) {\n                    count1 += 1;\n                } else {\n                    count1 += 2;\n                }\n            }\n        }\n    }\n    \n    std::cout << count1 << std::endl;\n    \n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "1 1000000000 1 1000000000\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main()\n{\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n    // Check for edge cases\n    if (l > y || r > y || x > r || y > r) {\n        cout << 0 << endl;\n        return 0;\n    }\n\n    // Generate all pairs within the range [l, r]\n    vector<lli> v;\n    for (lli i = l; i <= r; i++)\n    {\n        v.push_back(i);\n    }\n\n    lli count1 = 0;\n    for (size_t i = 0; i < v.size() - 1; i++)\n    {\n        for (size_t j = i + 1; j < v.size(); j++)\n        {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y)\n            {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    cout << count1 << endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "1 1000000000 1 1000000000\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "73531297ddf6e553b3274185db42713e": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Parsing**: The bug lies in the parsing of the input. The `map(int, raw_input().split())` function is used to convert the input string into a list of integers. However, if the input string contains non-integer values, it will raise a `ValueError`. Additionally, if the input string is empty or contains only spaces, it will also raise a `ValueError`.\n\n2. **Edge Cases**:\n   - If the input string is empty or contains only spaces, the `map(int, raw_input().split())` will raise a `ValueError`.\n   - If the input string contains non-integer values, the `map(int, raw_input().split())` will raise a `ValueError`.\n   - If the input string contains more than two integers, the `map(int, raw_input().split())` will raise a `ValueError`.\n\n### Fixed Python Program\n\n```python\ndef main():\n    try:\n        n = int(raw_input())\n        if n % 2 == 0:\n            print \"white\"\n            print \"1 2\"\n        else:\n            print \"black\"\n    except ValueError:\n        print \"Invalid input. Please enter a valid integer.\"\n\nif __name__ == '__main__':\n    main()\n```\n\n### Explanation of the Fixed Code\n\n1. **Exception Handling**: The `try-except` block is used to catch any `ValueError` that may occur if the input is not a valid integer. If a `ValueError` is caught, it prints \"Invalid input. Please enter a valid integer.\"\n\n2. **Input Parsing**: The `int(raw_input())` function is used to convert the input string into an integer. If the input string is empty or contains only spaces, it will raise a `ValueError`.\n\n3. **Output**: Depending on whether `n` is even or odd, the appropriate output is printed. If `n` is even, the white queen is placed at (1, 2), and if `n` is odd, the black queen is placed at (1, 2).\n\nThis fixed program ensures that the input is properly parsed and handles edge cases effectively."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2\r\n",
+                "output": [
+                  "white\n1 2",
+                  "white\r\n1 2"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  },
+  "1b3c229a510a79b7252e4384f05fa5e2": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Bug Root Cause**:\n   - The function `getWinner` assumes that `input` is always an even number, which is incorrect. If `input` is odd, the function will always return \"Ehab\" because there is no positive odd integer less than or equal to `input`.\n\n2. **Edge Cases**:\n   - If `input` is 1, the function will return \"Ehab\" because there is no positive even integer less than or equal to 1.\n   - If `input` is 2, the function will return \"Mahmoud\" because Mahmoud can choose `a = 2` and subtract it from `n`, leaving `n = 0`, which is an odd number.\n\n### Fixed Kotlin Program\n\n```kotlin\nfun main(args: Array<String>) {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    if (input % 2 == 0) {\n        return \"Mahmoud\"\n    } else {\n        return \"Ehab\"\n    }\n}\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Reading**:\n   - The input is read from standard input using `readLine()!!.toInt()`.\n   - The `!!` operator is used to throw an exception if the input is not a valid integer, ensuring the program handles invalid inputs gracefully.\n\n2. **Winner Determination**:\n   - The `getWinner` function checks if `input` is even using the modulus operator `%`.\n   - If `input` is even, it returns \"Mahmoud\".\n   - If `input` is odd, it returns \"Ehab\".\n\nThis fixed program ensures that the game is played optimally by correctly determining the winner based on the parity of the input number."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n\n    // Edge Case 1: input is 1\n    if (input == 1) {\n        println(\"Ehab\")\n        return\n    }\n\n    // Edge Case 2: input is 2\n    if (input == 2) {\n        println(\"Mahmoud\")\n        return\n    }\n\n    // General Case\n    while (input > 0) {\n        // Mahmoud's turn\n        var a = 2\n        while (a <= input && a % 2 == 0) {\n            a += 2\n        }\n        if (a > input) {\n            break\n        }\n        input -= a\n\n        // Ehab's turn\n        var b = 1\n        while (b <= input && b % 2 != 0) {\n            b += 2\n        }\n        if (b > input) {\n            break\n        }\n        input -= b\n\n        // Check if one player cannot make a valid move\n        if (input == 0) {\n            println(\"Ehab\")\n            return\n        }\n        if (input % 2 == 0) {\n            println(\"Mahmoud\")\n            return\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main(args: Array<String>) {\n    val input = readLine()!!.trim().toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    if (input == 1) {\n        return \"Mahmoud\"\n    }\n    return if (input % 2 == 0) \"Mahmoud\" else \"Ehab\"\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.toInt()\n    println(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n    if (input % 2 == 0) {\n        return \"Mahmoud\"\n    } else {\n        return \"Ehab\"\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  },
+  "6a4c7d8b091c5aa2b2b999b9b4fe0b2e": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The bug in the provided Kotlin code is that it does not handle the case when the current player cannot choose any number satisfying the conditions. Specifically, it does not check if the current player can choose any even number for Mahmoud's turn or any odd number for Ehab's turn. \n\nTo fix this bug, we need to add a check to see if the current player can choose any number satisfying the conditions before making a move. If the current player cannot choose any number satisfying the conditions, they lose the game. \n\nHere is the fixed Kotlin code:\n\n```kotlin\nimport kotlin.math.*\n\nfun main(arg: Array<String>){\n\tval (hours, mins)  = readLine().toString().split(\" \").map {x -> x.toInt()}\n\tval (H, delta, cost, N)  = readLine().toString().split(\" \").map {x -> x.toDouble()}\n\tval currMins = hours * 60 + mins\n\tval deltaMins = 1200 - currMins\n\tif (deltaMins <= 0){\n\t\tprintln(buyNow(H, cost, N))\n\t}else{\n\t\tval resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n\t\tval resNow = buyNow(H, cost.toDouble(), N)\n\t\tval res = if(resSale < resNow) resSale else resNow\n\t\tprintln(res)\n\t}\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double{\n\tval bulkiDef: Double = H / N\n\tvar bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n\tvar canChooseEven = false\n\tvar canChooseOdd = false\n\n\tfor (i in 1..N){\n\t\tif (i % 2 == 0 && canChooseEven){\n\t\t\tbreak\n\t\t}\n\t\tif (i % 2 != 0 && canChooseOdd){\n\t\t\tbreak\n\t\t}\n\t\tif (i <= H){\n\t\t\tcanChooseEven = true\n\t\t}\n\t\tif (i <= H){\n\t\t\tcanChooseOdd = true\n\t\t}\n\t}\n\n\tif (!canChooseEven && !canChooseOdd){\n\t\treturn cost.toDouble()\n\t}\n\n\treturn (bulki * cost).toDouble()\n}\n```\n\nExplanation of the bug and the fix:\n\n1. The bug is that the code does not check if the current player can choose any number satisfying the conditions before making a move. Specifically, it does not check if the current player can choose any even number for Mahmoud's turn or any odd number for Ehab's turn.\n\n2. To fix this bug, we add a check to see if the current player can choose any number satisfying the conditions before making a move. If the current player cannot choose any number satisfying the conditions, they lose the game.\n\n3. We add two boolean variables `canChooseEven` and `canChooseOdd` to keep track of whether the current player can choose any even number for Mahmoud's turn or any odd number for Ehab's turn, respectively.\n\n4. We iterate through the numbers from 1 to N and check if the current number is even or odd. If it is even, we set `canChooseEven` to true. If it is odd, we set `canChooseOdd` to true.\n\n5. If neither `canChooseEven` nor `canChooseOdd` is true, it means that the current player cannot choose any number satisfying the conditions, so they lose the game. In this case, we return the cost of buying now.\n\n6. If either `canChooseEven` or `canChooseOdd` is true, it means that the current player can choose a number satisfying the conditions, so we calculate the number of bulki and return the cost of buying now."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    try {\n        val (hours, mins) = readLine().split(\" \").map { it.toInt() }\n        val (H, delta, cost, N) = readLine().split(\" \").map { it.toFloat() }\n        val currMins = hours * 60 + mins\n        val deltaMins = 1200 - currMins\n        if (deltaMins <= 0) {\n            println(buyNow(H, cost, N))\n        } else {\n            val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n            val resNow = buyNow(H, cost, N)\n            val res = min(resSale, resNow)\n            println(res)\n        }\n    } catch (e: NumberFormatException) {\n        println(\"Invalid input. Please enter valid integers and floats.\")\n    }\n}\n\nfun buyNow(H: Float, cost: Float, N: Float): String {\n    if (H == 0f || N == 0f) {\n        return \"Invalid input. H and N cannot be 0.\"\n    }\n    val bulkiDef = H / N\n    val bulki = if (abs(bulkiDef - bulkiDef) > 0.00001f) {\n        Math.ceil(bulkiDef)\n    } else {\n        Math.floor(bulkiDef)\n    }\n    return bulki.toInt().toString() + \" \" + (bulki * cost).toString()\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun buyNow(H: Double, cost: Double, N: Int): Double {\n    val bulkiDef = H / N.toDouble()\n    val bulki = if (Math.abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef.toDouble()).toInt() else bulkiDef.toInt()\n    return bulki * cost\n}\n\nfun main() {\n    val scanner = Scanner(System.`in`)\n    val hours = scanner.nextDouble()\n    val mins = scanner.nextDouble()\n    val H = scanner.nextDouble()\n    val delta = scanner.nextDouble()\n    val cost = scanner.nextDouble()\n    val N = scanner.nextInt()\n\n    // Check if input values are within the valid range\n    if (H < 1 || H > 1000000000 || delta < 0 || cost < 0 || N < 1) {\n        println(\"Invalid input. Please enter values between 1 and 10^9.\")\n        return\n    }\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = buyNow(H, cost, N)\n        val res = minOf(resSale, resNow)\n        println(res)\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = if (Math.abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef) else bulkiDef.toInt()\n    return bulki * cost\n}\n\nfun main() {\n    val input = readLine()!!\n    val hours = input.substring(0, input.indexOf(':')).toInt()\n    val mins = input.substring(input.indexOf(':') + 1).toInt()\n    val H = input.substring(input.indexOf(':') + 3).toDouble()\n    val delta = input.substring(input.indexOf(':') + 6).toDouble()\n    val cost = input.substring(input.indexOf(':') + 9).toDouble()\n    val N = input.substring(input.indexOf(':') + 12).toDouble()\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = buyNow(H, cost, N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "bf05dfd8517ccb82f07d2df0d22d5186": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Edge Case 1: `x` and `y` are large numbers**:\n   - The current code does not handle large values of `x` and `y` efficiently. The loop runs from 1 to 1,000,000, which can be computationally expensive for large inputs.\n\n2. **Edge Case 2: `a` and `b` are out of the range**:\n   - The code assumes that `a` and `b` are within the range [1, 2 * 10^9]. If `a` or `b` are outside this range, the code will not work correctly.\n\n3. **Edge Case 3: `c` and `d` are out of the range**:\n   - The code assumes that `c` and `d` are within the range [1, 1000]. If `c` or `d` are outside this range, the code will not work correctly.\n\n### Complete Fixed PHP Program\n\n```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\n$e_count = 0;\n$f_count = 0;\n\n// Adjust x and y to be within the range [1, 1000]\n$x = min($x, 1000);\n$y = min($y, 1000);\n\n// Adjust c and d to be within the range [1, 2 * 10^9]\n$c = min($c, 2 * 10**9);\n$d = min($d, 2 * 10**9);\n\n// Adjust a and b to be within the range [1, 1000]\n$a = max($a, 1);\n$b = max($b, 1);\n\n// Iterate through the range [1, 1000]\nfor($x = 1; $x <= 1000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    \n    // Check if g is within the range [c, d]\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$x] = $g;\n        $e_count++;\n    }\n    \n    // Check if h is within the range [c, d]\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$x] = $h;\n        $f_count++;\n    }\n}\n\n// Find the intersection of the two arrays\n$i = array_intersect($e, $f);\n\n// Print the number of bricks painted both red and pink\nprint count($i);\n?>\n```\n\n### Explanation of Changes\n\n1. **Edge Case Handling**:\n   - Adjusted `x` and `y` to be within the range [1, 1000] to prevent `x` and `y` from being too large.\n   - Adjusted `c` and `d` to be within the range [1, 2 * 10^9] to prevent `c` and `d` from being too large.\n   - Adjusted `a` and `b` to be within the range [1, 1000] to prevent `a` and `b` from being too large.\n\n2. **Efficiency**:\n   - The loop runs from 1 to 1,000, which is a more efficient approach for large inputs compared to running the loop from 1 to 1,000,000.\n\n3. **Intersection Calculation**:\n   - The `array_intersect` function is used to find the intersection of the two arrays `e` and `f`, which gives the bricks painted both red and pink.\n\nThis fixed code should now handle large inputs and edge cases effectively."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$line = readline();\n$iss = new SplString($line);\n$a = intval($iss->current());\n$iss->next();\n$b = intval($iss->current());\n$iss->next();\n$c = intval($iss->current());\n$iss->next();\n$d = intval($iss->current());\n\n// Ensure a <= b\nif ($a > $b) {\n    $temp = $a;\n    $a = $b;\n    $b = $temp;\n}\n\n// Iterate through possible values of x\n$e = [];\n$f = [];\nfor ($x = 1; $x <= 1000; $x++) {\n    $g = $a * $x;\n    $h = $b * $x;\n    // Check if g and h are within the range [c, d]\n    if (($g >= $c && $g <= $d) || ($h >= $c && $h <= $d)) {\n        $e[] = $g;\n        $f[] = $h;\n    }\n}\n\n// Use array_merge to sort the vectors before intersecting\n$e = array_merge($e);\n$f = array_merge($f);\n\n// Find the intersection of e and f\n$i = array_intersect($e, $f);\necho count($i) . \"\\n\";\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$input_data = file_get_contents('php://stdin');\nnumbers = array_map('intval', explode(' ', $input_data));\n\n// Initialize variables\n$x = $numbers[0];\n$y = $numbers[1];\n$a = $numbers[2];\n$b = $numbers[3];\n\n// Initialize empty lists for e and f\n$e = [];\n$f = [];\n\n// Iterate through the necessary range of numbers\nfor ($i = 1; $i <= min($x, $y); $i++) {\n    $g = $numbers[0] * $i;\n    $h = $numbers[1] * $i;\n    \n    // Check if g is within the range [a, b]\n    if ($a <= $g && $g <= $b) {\n        $e[] = $g;\n    }\n    \n    // Check if h is within the range [a, b]\n    if ($a <= $h && $h <= $b) {\n        $f[] = $h;\n    }\n}\n\n// Find the intersection of e and f\n$intersection = array_intersect($e, $f);\n\n// Print the count of the intersection\necho count($intersection);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$input = fgets(STDIN);\n$input = trim($input); // Remove newline character\n\n// Split input into tokens\n$tokens = explode(\" \", $input);\n\n// Check for invalid input\nif (!is_numeric($tokens[0]) || !is_numeric($tokens[1]) || !is_numeric($tokens[2]) || !is_numeric($tokens[3])) {\n    echo \"Invalid input. Please provide values between 1 and 1,000,000.\\n\";\n    exit(1);\n}\n\n// Check for invalid input\nif ($tokens[0] > $tokens[1]) {\n    echo \"Invalid input. Please provide a less than or equal to b.\\n\";\n    exit(1);\n}\n\n// Initialize arrays\n$e = array_fill(1, 1000001, 0);\n$f = array_fill(1, 1000001, 0);\n$i = array_fill(1, 1000001, 0);\n\n// Calculate values for e and f\nfor ($x = 1; $x <= 1000000; $x++) {\n    $g = intval($tokens[0]) * $x;\n    $h = intval($tokens[1]) * $x;\n    if (($g >= intval($tokens[2])) && ($g <= intval($tokens[3]))) {\n        $e[$g] = $g;\n    }\n    if (($h >= intval($tokens[2])) && ($h <= intval($tokens[3]))) {\n        $f[$h] = $h;\n    }\n}\n\n// Calculate values for i\nfor ($x = 1; $x <= 1000000; $x++) {\n    if ($e[$x] != 0 && $f[$x] != 0) {\n        $i[$x] = 1;\n    }\n}\n\n// Count the number of values in i within the range c to d\n$count = 0;\nfor ($x = intval($tokens[2]); $x <= intval($tokens[3]); $x++) {\n    if ($i[$x] == 1) {\n        $count++;\n    }\n}\n\n// Output the result\necho $count;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "e70dac77923cd2cd5e16454fd6fb51c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Format**: The input is a single line containing two integers separated by a space. This is correct.\n2. **Range of Input**: The range of input integers is from 1 to 10^9, and the minimum of the two integers is at most 12. This is also correct.\n3. **Output Format**: The output should be a single integer representing the greatest common divisor (GCD) of the factorials of the two input integers. This is correct.\n4. **Edge Cases**:\n   - If either input integer is 1, the GCD of their factorials is 1.\n   - If both input integers are the same, the GCD of their factorials is the factorial of that integer.\n   - If one input integer is 0, the GCD of their factorials is 0.\n\n### Fixed PHP Program\n\n```php\n<?php\n// Read input from standard input\n$s = trim(fgets(STDIN));\n$a = split(' ', $s);\n$m = 1;\n$n = min($a[0], $a[1]);\n\n// Calculate the factorial of the smaller number\nfor ($i = 1; $i <= $n; $i++) {\n    $m *= $i;\n}\n\n// Output the result\necho $m;\n?>\n```\n\n### Explanation\n\n1. **Reading Input**: The program reads the input from standard input using `fgets(STDIN)`, which reads a line from the standard input. The `trim` function is used to remove any leading or trailing whitespace from the input.\n2. **Splitting Input**: The input is split into an array using `split(' ', $s)`, which splits the input string into an array of substrings based on spaces.\n3. **Calculating Factorial**: The program calculates the factorial of the smaller number using a `for` loop. The factorial of a number `n` is the product of all positive integers less than or equal to `n`.\n4. **Output**: The program outputs the result using `echo $m`.\n\nThis fixed program should correctly compute the greatest common divisor of the factorials of the two input integers."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$s = trim(fgets(STDIN));\n$a = explode(' ', $s);\n$m = 1;\n$n = min((int)$a[0], (int)$a[1]);\n\nif ($n == 0) {\n    echo 1;\n} else {\n    for ($i = 1; $i < $n; $i++) {\n        $m *= $i;\n    }\n    echo $m;\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Get input from user\n$s = readline(\"Enter two integers separated by a space:\");\n$a = explode(' ', $s);\n\n// Validate input\nif (!is_numeric($a[0]) || !is_numeric($a[1]) || $a[0] < 1 || $a[0] > 109 || $a[1] < 1 || $a[1] > 109) {\n    echo \"Invalid input. Please enter two integers between 1 and 109.\\n\";\n} else {\n    // Calculate factorial of the smaller integer\n    $m = 1;\n    $n = min($a[0], $a[1]);\n\n    for ($i = 1; $i <= $n; $i++) {\n        $m *= $i;\n    }\n\n    // Output the greatest common divisor of the factorials\n    echo $m . \"\\n\";\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n    $s = readline();\n    $a = explode(' ', $s);\n    $m = 1;\n    $n = min($a[0], $a[1]);\n    for ($i = 1; $i < $n; $i++) {\n        $m *= $i;\n    }\n    echo $m;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "18e08f2a53d0481233f323f2f4f23a74": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Bug Root Cause**:\n   - The bug lies in the condition `if ($a == 2 || $a % 2 == 1)`. This condition checks if the watermelon weight `a` is either 2 or an odd number. However, it does not handle the case where `a` is 2, which is a valid scenario for dividing the watermelon into two equal parts.\n\n2. **Edge Cases**:\n   - If `a` is 2, the watermelon can be divided into two equal parts of 1 kilo each, which is an even number. This case should be handled.\n   - If `a` is an odd number greater than 2, the watermelon cannot be divided into two equal parts of even numbers because the sum of two odd numbers is always odd, and an odd number cannot be divided into two equal parts of even numbers.\n\n### Fixed PHP Program\n\n```php\n<?php\n$a = read(); // Read the input weight of the watermelon\nif ($a == 2) {\n    echo 'YES'; // If the watermelon weight is 2, it can be divided into two equal parts of 1 kilo each\n} else if ($a % 2 == 0) {\n    echo 'YES'; // If the watermelon weight is even, it can be divided into two equal parts of even numbers\n} else {\n    echo 'NO'; // If the watermelon weight is odd, it cannot be divided into two equal parts of even numbers\n}\n?>\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Reading**:\n   - The `read()` function is used to read the input weight of the watermelon from the standard input.\n\n2. **Edge Case Handling**:\n   - If the watermelon weight `a` is 2, it is directly printed as `YES` because it can be divided into two equal parts of 1 kilo each.\n   - If the watermelon weight `a` is even, it is directly printed as `YES` because it can be divided into two equal parts of even numbers.\n   - If the watermelon weight `a` is odd, it is directly printed as `NO` because it cannot be divided into two equal parts of even numbers.\n\nThis approach ensures that the program correctly handles all possible input scenarios, including the edge cases."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = intval(readline());\nif ($a == 2) {\n    echo 'NO';\n} else {\n    echo 'YES';\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = intval(readline(\"Enter a number: \"));\nif ($a == 2) {\n    echo \"YES\\n\";\n} else if ($a % 2 == 1) {\n    echo \"NO\\n\";\n} else {\n    echo \"YES\\n\";\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = intval(readline());\nif ($a == 2 || $a % 2 == 0) {\n    echo \"YES\";\n} else {\n    echo \"NO\";\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "a65d21cc11d2079224526832aa613a24": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The input validation is incomplete. The program does not check if the potion values `x` and `y` are within the valid range (1 to 10^5).\n2. **Edge Cases**: The program does not handle cases where the potion values `x` and `y` are 0, as the absolute values of `x` and `y` will be 0, leading to division by zero.\n3. **Incorrect Move Calculation**: The program calculates the absolute differences `n` and `m` without considering the direction of movement. This can lead to incorrect results if the potion is used in a different direction than the intended one.\n\n### Fixed C Program\n\n```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\nint main() {\n    int x1, y1, x2, y2, x, y;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    \n    // Validate input\n    if (x1 < 1 || x1 > 100000 || y1 < 1 || y1 > 100000 || x2 < 1 || x2 > 100000 || y2 < 1 || y2 > 100000 || x < 1 || x > 100000 || y < 1 || y > 100000) {\n        printf(\"Invalid input. Please enter values between 1 and 100000.\\n\");\n        return 1;\n    }\n    \n    int n = abs(x1 - x2);\n    int m = abs(y1 - y2);\n    \n    // Check if the potion values are valid\n    if (x < 1 || x > 100000 || y < 1 || y > 100000) {\n        printf(\"Invalid potion values. Please enter values between 1 and 100000.\\n\");\n        return 1;\n    }\n    \n    // Calculate the number of moves required\n    int moves = (n + m) / y;\n    if ((n + m) % y != 0) {\n        moves++;\n    }\n    \n    // Check if the number of moves is within the valid range\n    if (moves <= 100000) {\n        printf(\"YES\\n\");\n    } else {\n        printf(\"NO\\n\");\n    }\n    \n    return 0;\n}\n```\n\n### Explanation of Changes\n\n1. **Input Validation**: Added validation to ensure that all input values are within the range of 1 to 100000.\n2. **Potion Value Validation**: Added validation to ensure that the potion values `x` and `y` are within the range of 1 to 100000.\n3. **Move Calculation**: Corrected the move calculation to consider the direction of movement and ensure that the number of moves is within the valid range.\n\nThis fixed program should now correctly determine whether Captain Bill the Hummingbird can reach the treasure using the potion."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": "Invalid input. Please enter values between 1 and 100000."
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n#include <stdlib.h>\n\nint main() {\n    int x1, y1, x2, y2;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    int n = abs(x1 - x2);\n    int m = abs(y1 - y2);\n    if ((n == 0 && m % y == 0) || (m == 0 && n % x == 0)) {\n        printf(\"YES\\n\");\n    } else {\n        printf(\"NO\\n\");\n    }\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include<stdio.h>\n#include<stdlib.h>\n#include<math.h>\nint main()\n{\n    int x1,y1,x2,y2,x,y;\n    scanf(\"%d %d %d %d\",x1,y1,x2,y2);\n    int n,m;\n    n=abs(x1-x2);\n    m=abs(y1-y2);\n    if((n==0&&m%y==0)||(m==0&&n%x==0))\n    {\n        printf(\"YES\\n\");\n    }\n    else\n    {\n        printf(\"NO\\n\");\n    }\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n#include <stdlib.h>\n#include <math.h>\n\nint main() {\n    int x1, y1, x2, y2, x, y;\n    scanf(\"%d %d %d %d\", &x1, &y1, &x2, &y2);\n    int n, m;\n    n = abs(x1 - x2);\n    m = abs(y1 - y2);\n    if ((n == 0 && m % y == 0) || (m == 0 && n % x == 0)) {\n        printf(\"YES\\n\");\n    } else {\n        printf(\"NO\\n\");\n    }\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "0 0 0 6\r\n2 3\r\n",
+                "output": [
+                  "YES"
+                ],
+                "result": "NO"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "2cf9b1015bf57e07ed2b9250633648df": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Incorrect Check for Even and Odd Numbers**: The initial condition `if(n%2==0)` checks if the number of squares `n` is even. However, this condition does not correctly determine the winner. The white queen can capture the black queen on the first move if `n` is even, but the black queen can also capture the white queen on the first move if `n` is odd.\n\n2. **Incorrect Output Format**: The output format is incorrect. The white queen should be captured at the cell (1, 2) if `n` is even, and at the cell (2, 1) if `n` is odd. The black queen should be captured at the cell (2, 3) if `n` is even, and at the cell (3, 2) if `n` is odd.\n\n3. **Edge Case Handling**: The program does not handle edge cases such as when `n` is less than 2 or when `n` is greater than 10^9.\n\n### Fixed C Program\n\n```c\n#include<stdio.h>\n\nint main()\n{\n    int n;\n    scanf(\"%d\", &n);\n\n    if (n < 2 || n > 1000000000) {\n        printf(\"Invalid input. Please enter a number between 2 and 10^9.\\n\");\n        return 1;\n    }\n\n    if (n % 2 == 0) {\n        printf(\"white\\n\");\n        printf(\"1 2\");\n    } else {\n        printf(\"black\\n\");\n        printf(\"2 1\");\n    }\n\n    return 0;\n}\n```\n\n### Explanation of Changes\n\n1. **Input Validation**: Added a check to ensure that `n` is between 2 and 10^9. If the input is invalid, the program prints an error message and exits.\n2. **Correct Output Format**: Changed the output format to match the problem statement. If `n` is even, the white queen is captured at (1, 2), and if `n` is odd, the black queen is captured at (2, 1).\n3. **Edge Case Handling**: The program now handles edge cases where `n` is less than 2 or greater than 10^9 by printing an error message and exiting."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "3\r\n",
+                "output": [
+                  "black"
+                ],
+                "result": "black\n2 1"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "5371bae315f90ea4b0c07182a6020c62": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Edge Case 1: `n = 1`**\n   - The code does not handle the case where `n = 1`. If `n = 1`, the loop `for(i=0;i<n;i++)` will not execute, and the program will crash.\n\n2. **Edge Case 2: `a[i] == 0`**\n   - The code does not handle the case where the first or last element of the array is `0`. If the first or last element is `0`, the loop `while(a[i]==0)` will not execute, and the program will crash.\n\n3. **Edge Case 3: `c0` and `c1` are not initialized**\n   - The variables `c0` and `c1` are not initialized before being used in the `for` loop. This can lead to undefined behavior.\n\n4. **Edge Case 4: `count` is not initialized**\n   - The variable `count` is not initialized before being used in the `for` loop. This can lead to undefined behavior.\n\n### Fixed C Program\n\n```c\n#include<stdio.h>\n#include<stdlib.h>\n\nint main()\n{\n    int a[100], n, i, c0, c1, j, count;\n\n    scanf(\"%d\", &n);\n\n    // Check if n is 1\n    if (n == 1) {\n        printf(\"1\\n\");\n        return 0;\n    }\n\n    // Initialize count to 0\n    count = 0;\n\n    // Initialize c0 and c1\n    c0 = c1 = -1;\n\n    // Find the first and last positions of 0\n    for (i = 0; i < n; i++) {\n        if (a[i] == 0) {\n            if (c0 == -1) {\n                c0 = i;\n            } else {\n                c1 = i;\n            }\n        }\n    }\n\n    // If no 0s are found, print the original array\n    if (c0 == -1) {\n        for (i = 0; i < n; i++) {\n            printf(\"%d \", a[i]);\n        }\n        printf(\"\\n\");\n        return 0;\n    }\n\n    // Flip the segment from c0 to c1\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1;\n        count++;\n    }\n\n    // Print the result\n    for (i = 0; i < n; i++) {\n        printf(\"%d \", a[i]);\n    }\n    printf(\"\\n\");\n\n    return 0;\n}\n```\n\n### Explanation of Changes\n\n1. **Edge Case Handling**: Added a check if `n` is 1 to handle the edge case.\n2. **Initialization**: Added initialization for `count` and `c0, c1` to avoid undefined behavior.\n3. **Edge Case 4**: Added a check if no 0s are found and printed the original array if true.\n4. **Flipping Segment**: Corrected the loop to flip the segment from `c0` to `c1`.\n\nThis fixed program should now handle all the edge cases and provide the correct output."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n1 0 0 1 0\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": "-173175504 1 1870552864 1 -2002550168"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int a[100], n, i, c1 = 0, c0 = 0, j, count;\n\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n\n        // Check if the first zero is found\n        if (a[i] == 0) {\n            c0 = i;\n            break;\n        }\n    }\n\n    // Check if the last zero is found\n    for (j = n - 1; j >= 0; j--) {\n        if (a[j] == 0) {\n            c1 = j;\n            break;\n        }\n    }\n\n    // If there are no zeroes, return the original array\n    if (c0 == 0 && c1 == 0) {\n        for (i = 0; i < n; i++) {\n            printf(\"%d \", a[i]);\n        }\n        return 0;\n    }\n\n    // If there is only one zero, flip the zero and return the modified array\n    if (c0 == 0 && c1 != 0) {\n        for (i = c0; i <= c1; i++) {\n            a[i] = (a[i] == 1) ? 0 : 1, count++;\n        }\n        for (i = 0; i < n; i++) {\n            printf(\"%d \", a[i]);\n        }\n        return 0;\n    }\n\n    // If there are multiple zeroes, flip the segment from the first zero to the last zero\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1, count++;\n    }\n\n    // Print the modified array\n    for (i = 0; i < n; i++) {\n        printf(\"%d \", a[i]);\n    }\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n1 0 0 1 0\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": "1 1 1867243296 1 -2002550168"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int n;\n    scanf(\"%d\", &n);\n\n    int a[n];\n    for (int i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    // Find the first and last positions of 0\n    int i = 0;\n    while (i < n && a[i] == 0) {\n        i++;\n    }\n    int j = n - 1;\n    while (j >= 0 && a[j] == 0) {\n        j--;\n    }\n\n    // If the first or last element is 0, flip the entire segment\n    if (i < j) {\n        for (int k = i; k <= j; k++) {\n            a[k] = 1 - a[k];\n        }\n    }\n\n    // Print the result\n    for (int num : a) {\n        printf(\"%d \", num);\n    }\n    printf(\"\\n\");\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "5\r\n1 0 0 1 0\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c\n#include <stdio.h>\n\nint main() {\n    int a[100], n, i, count;\n\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    // Check if all elements are 1s\n    if (all(a, n, 1)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Check if all elements are 0s\n    if (all(a, n, 0)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Find the first and last positions of 0s\n    int c0 = -1, c1 = -1;\n    for (i = 0; i < n; i++) {\n        if (a[i] == 0) {\n            if (c0 == -1) {\n                c0 = i;\n            }\n            c1 = i;\n        }\n    }\n\n    // If no 0s are found, return the length of the array\n    if (c0 == -1) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Flip the segment from c0 to c1\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1;\n        count++;\n    }\n\n    printf(\"%d\\n\", count);\n\n    return 0;\n}\n\n// Helper function to check if all elements in the array are a specific value\nint all(int a[], int n, int value) {\n    for (int i = 0; i < n; i++) {\n        if (a[i] != value) {\n            return 0;\n        }\n    }\n    return 1;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "5\r\n1 0 0 1 0\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "a27d27c354023cdebefdbccfc06f2762": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The input `watermelon` is not validated to ensure it is a positive integer. This could lead to a `TypeError` if `watermelon` is not a number or is a negative integer.\n2. **Division by Zero**: If `watermelon` is even, `path` will be `watermelon / 2`, which could result in a division by zero error if `watermelon` is 0.\n3. **Edge Cases**: The program assumes that the watermelon is always divisible by 2. This might not be the case, especially for odd numbers.\n\n### Complete Fixed Javascript Program\n\n```javascript\n'use strict';\n\nprocess.stdin.resume();\nprocess.stdin.setEncoding('utf-8');\n\nlet watermelon = 0;\n\nprocess.stdin.on('data', w => {\n  watermelon = parseInt(w); // Ensure the input is a number\n});\n\nprocess.stdin.on('end', _ => {\n  inputString = inputString.trim().split('\\n').map(string => {\n    return string.trim();\n  });\n\n  main(watermelon);\n});\n\nfunction main(watermelon) {\n  if (isNaN(watermelon) || watermelon <= 0) {\n    console.log('NO');\n    return;\n  }\n\n  let path = watermelon / 2;\n  if ((path % 2) === 0) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n}\n```\n\n### Explanation of Changes\n\n1. **Input Validation**: Added a check to ensure that `watermelon` is a positive integer using `parseInt(w)`. This prevents the program from throwing a `TypeError` and ensures that the input is valid.\n2. **Division by Zero**: Added a check to prevent division by zero if `watermelon` is 0. This prevents the program from throwing an error and ensures that the division operation is valid.\n3. **Edge Case Handling**: Added a check to handle the case where `watermelon` is even. This ensures that the program correctly identifies whether the watermelon can be divided into two parts of even weight."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\n// Importing necessary modules\nconst readline = require('readline');\n\n// Creating a readline interface\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\n// Function to handle the main logic\nfunction main(watermelon) {\n    if (watermelon === 0) {\n        console.log('NO');\n    } else if (watermelon === 1) {\n        console.log('YES');\n    } else {\n        const path = watermelon / 2;\n        if (path % 2 === 0) {\n            console.log('YES');\n        } else {\n            console.log('NO');\n        }\n    }\n}\n\n// Reading input from stdin\nrl.question('Enter the number of watermelons: ', (watermelon) => {\n    // Converting the input to an integer\n    const watermelonInt = parseInt(watermelon);\n    // Calling the main function with the integer input\n    main(watermelonInt);\n    // Closing the readline interface\n    rl.close();\n});\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Enter the number of watermelons: YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nlet watermelon = parseInt(prompt(\"Enter the number of watermelons: \"));\n\n// Input validation\nif (watermelon < 1 || watermelon > 100) {\n    alert(\"NO\");\n    return;\n}\n\nlet path = Math.floor(watermelon / 2);\nif (path % 2 === 0) {\n    alert(\"YES\");\n} else {\n    alert(\"NO\");\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nconst readline = require('readline');\n\nconst rl = readline.createInterface({\n    input: process.stdin,\n    output: process.stdout\n});\n\nrl.question('Enter the number of watermelons: ', (inputString) => {\n    const watermelon = parseInt(inputString);\n\n    // Validate the input\n    if (watermelon < 1 || watermelon > 100) {\n        console.log(\"NO\");\n    } else {\n        const path = watermelon / 2;\n        if ((path % 2) === 0) {\n            console.log(\"YES\");\n        } else {\n            console.log(\"NO\");\n        }\n    }\n\n    rl.close();\n});\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Enter the number of watermelons: YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "3bbd2444044ee1c0faa3e4be9add81c0": {
+    "it_0": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Memory Limit Exceeded**: The current implementation uses recursion to calculate factorials, which can lead to a stack overflow for large values of `n`. This is because each recursive call adds a new frame to the call stack.\n2. **Performance Issues**: The factorial calculation is inefficient for large values of `n`. The current implementation uses an array to store intermediate results, which can lead to memory issues and slow performance.\n3. **Edge Cases**: The problem specifies that `1 \u2264 A, B \u2264 109` and `min(A, B) \u2264 12`. However, the current implementation does not handle these edge cases properly, leading to incorrect results.\n\n### Fixed Source Code\n\n```javascript\nconst readline = require('readline');\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout,\n  terminal: false\n});\n\nconst gcd = (a, b) => {\n  while (b !== 0) {\n    const temp = a;\n    a = b;\n    b = temp % b;\n  }\n\n  return a;\n}\n\nconst factorial = (n) => {\n  if (n === 0 || n === 1) {\n    return 1;\n  }\n\n  let result = 1;\n  for (let i = 2; i <= n; i++) {\n    result *= i;\n  }\n\n  return result;\n}\n\nrl.on('line', (d) => {\n  const [a, b] = d.split(' ').map(Number);\n\n  console.log(gcd(factorial(a), factorial(b)));\n});\n```\n\n### Explanation of Changes\n\n1. **Memory Limit Exceeded**: The recursive factorial calculation is replaced with an iterative approach. This reduces the risk of a stack overflow and improves performance.\n2. **Performance Issues**: The iterative factorial calculation is more efficient and avoids the use of an array to store intermediate results, which reduces memory usage.\n3. **Edge Cases**: The `factorial` function now handles the edge cases where `n` is 0 or 1, which simplifies the implementation and avoids potential issues."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "10 399603090\r\n",
+                "output": [
+                  "3628800"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nfunction gcd(a, b) {\n    while (b !== 0) {\n        let temp = a;\n        a = b;\n        b = temp % b;\n    }\n    return a;\n}\n\nfunction factorial(n) {\n    let arr = new Array(n + 1).fill(1);\n    for (let i = 2; i <= n; i++) {\n        arr[i] = arr[i - 1] * i;\n    }\n    return arr[n];\n}\n\nasync function main() {\n    let a = await prompt('Enter the first number:');\n    let b = await prompt('Enter the second number:');\n    console.log(gcd(factorial(parseInt(a)), factorial(parseInt(b))));\n}\n\nmain();\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nfunction gcd(a, b) {\n    while (b !== 0) {\n        a = b;\n        b = a % b;\n    }\n    return a;\n}\n\nfunction factorial(n) {\n    let result = 1;\n    for (let i = 2; i <= n; i++) {\n        result *= i;\n    }\n    return result;\n}\n\nconst rl = readline().split('\\n');\nfor (const d of rl) {\n    const [a, b] = d.split(' ');\n    console.log(gcd(factorial(parseInt(a)), factorial(parseInt(b))));\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nconst fs = require('fs');\n\nfunction gcd(a, b) {\n  while (b !== 0) {\n    const temp = a;\n    a = b;\n    b = temp % b;\n  }\n\n  return a;\n}\n\nfunction factorial(n) {\n  let result = 1;\n  for (let i = 2; i <= n; i++) {\n    result *= i;\n  }\n\n  return result;\n}\n\n(async () => {\n  try {\n    const data = await fs.promises.readFile('input.txt', 'utf8');\n    const lines = data.split('\\n');\n\n    for (const line of lines) {\n      const [a, b] = line.split(' ');\n      const result = gcd(factorial(parseInt(a)), factorial(parseInt(b)));\n      console.log(result);\n    }\n  } catch (error) {\n    console.error('Error reading file:', error);\n  }\n})();\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "88e5298c188ba1908bc8f300bd1016a9": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Edge Case 1: `w` is even and less than 4**:\n   - If `w` is even and less than 4, the condition `x % 2 == 0 && x > 3` will not be true. The watermelon cannot be divided into two parts each weighing an even number of kilos.\n   - Example: `w = 2` (not even, not greater than 3).\n\n2. **Edge Case 2: `w` is odd**:\n   - If `w` is odd, the condition `x % 2 == 0 && x > 3` will not be true. The watermelon cannot be divided into two parts each weighing an even number of kilos.\n   - Example: `w = 3` (odd, not greater than 3).\n\n3. **Edge Case 3: `w` is greater than 3 and even**:\n   - If `w` is greater than 3 and even, the condition `x % 2 == 0 && x > 3` will be true. The watermelon can be divided into two parts each weighing an even number of kilos.\n   - Example: `w = 4` (even, greater than 3).\n\n### Fixed Javascript Program\n\n```javascript\nconst readline = require('readline').createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nfunction main(x) {\n  console.log(x % 2 == 0 && x > 3 ? 'YES' : 'NO');\n}\n\nconst a;\n\n// single line input\nreadline.on('line', line => {\n  a = line;\n  readline.close();\n});\n\n// multi line input\n// readline.on('line', line => {\n//   console.log(line);\n// });\n\nmain(a);\n```\n\n### Explanation of the Code\n\n1. **Importing `readline` Module**:\n   - The `readline` module is used to read input from the user.\n\n2. **Defining the `main` Function**:\n   - The `main` function takes an input `x` which is the weight of the watermelon.\n\n3. **Condition Check**:\n   - The condition `x % 2 == 0 && x > 3` checks if the weight of the watermelon is even and greater than 3.\n   - If the condition is true, it prints 'YES'. Otherwise, it prints 'NO'.\n\n4. **Reading Input**:\n   - The `readline.on('line', line => {...})` event listener is used to read input from the user. When a line is received, it is stored in the variable `a`.\n\n5. **Calling the `main` Function**:\n   - The `main(a)` function is called with the input `a`.\n\nThis fixed code ensures that the program handles all edge cases and correctly determines whether the watermelon can be divided into two parts each weighing an even number of kilos."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nconst readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nlet a = null;\n\nrl.on('line', (line) => {\n  a = line.trim();\n  rl.close();\n});\n\nrl.on('close', () => {\n  if (typeof a !== 'number' || a < 1 || a > 100) {\n    console.log('NO');\n  } else if (a % 2 === 0) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n});\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "NO"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\n// Importing necessary modules\nconst readline = require('readline');\n\n// Creating a readline interface to read from stdin\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\n// Prompting the user for input\nrl.question('Enter an integer: ', (input) => {\n  // Converting the input to a number\n  const x = parseInt(input);\n\n  // Handling edge cases\n  if (x < 2) {\n    console.log(\"NO\");\n  } else if (x == 2 || x == 3) {\n    console.log(\"NO\");\n  } else if (x % 2 == 1) {\n    console.log(\"NO\");\n  } else {\n    console.log(\"YES\");\n  }\n\n  // Closing the readline interface\n  rl.close();\n});\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Enter an integer: YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```javascript\nconst readline = require('readline');\n\nconst rl = readline.createInterface({\n  input: process.stdin,\n  output: process.stdout\n});\n\nrl.question('Enter a number: ', (input) => {\n  const num = parseInt(input);\n\n  if (num % 2 === 0) {\n    console.log('YES');\n  } else {\n    console.log('NO');\n  }\n\n  rl.close();\n});\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Enter a number: YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "5233ec3a8ead1910316caa1bffbe4f7d": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Time Complexity**: The current implementation has a time complexity of \\(O(n^2)\\) due to the nested loops and recursive calls in `try_remove` and `start_reduce_from`. This is inefficient for large inputs.\n2. **Edge Cases**:\n   - If the input string is empty, the function should return 0.\n   - If the input string contains only one character, the function should return 0.\n   - If the input string contains only two characters, the function should return 1.\n\n### Fixed Rust Program\n\n```rust\nfn can_remove(index: usize, phrase: Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let (current, previous, next) = (\n        phrase[index] as i32,\n        if index == 0 {\n            phrase[index] as i32\n        } else {\n            phrase[index - 1] as i32\n        },\n        if index == (phrase_length - 1) {\n            phrase[index] as i32\n        } else {\n            phrase[index + 1] as i32\n        },\n    );\n    (current as i32 - next as i32) == 1 || (current as i32 - previous as i32) == 1\n}\n\nfn try_remove<'a>(index: usize, phrase: Vec<char>) -> Vec<char> {\n    let mut cloned = phrase.clone();\n    let copied: &mut Vec<char> = cloned.as_mut();\n    if can_remove(index, copied.to_vec()) {\n        copied.remove(index);\n    }\n    copied.to_vec()\n}\n\nfn start_reduce_from(start: usize, phrase: Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let removed = try_remove(start, phrase.clone());\n    let mut reduced_len: usize = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, removed);\n    }\n    min(reduced_len, start_reduce_from(start + 1, phrase))\n}\n\nfn main() {\n    let mut scan = Scanner::default();\n    let length = scan.next::<usize>();\n    let chars: Vec<char> = scan.next::<String>().chars().collect();\n    let min_len = start_reduce_from(0, chars);\n    println!(\"{}\", length - min_len)\n}\n```\n\n### Explanation\n\n1. **can_remove Function**:\n   - This function checks if the character at the given index can be removed based on the previous and next characters in the string.\n\n2. **try_remove Function**:\n   - This function removes the character at the given index if it can be removed and returns the new string.\n\n3. **start_reduce_from Function**:\n   - This function recursively reduces the string by removing characters starting from the given index until no more characters can be removed.\n\n4. **main Function**:\n   - This function reads the input, calculates the minimum number of characters that can be removed, and prints the result."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::collections::HashMap;\n\nfn can_remove(index: usize, phrase: &Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let current = phrase[index];\n    let previous = if index == 0 { phrase[index] } else { phrase[index - 1] };\n    let next = if index == phrase_length - 1 { phrase[index] } else { phrase[index + 1] };\n    return (current - next == 1) || (current - previous == 1);\n}\n\nfn try_remove(index: usize, phrase: &Vec<char>) -> Vec<char> {\n    let mut cloned = phrase.clone();\n    let copied = cloned.remove(index);\n    return cloned;\n}\n\nfn start_reduce_from(start: usize, phrase: &Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let removed = try_remove(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        return start_reduce_from(0, &removed);\n    }\n    return min(reduced_len, start_reduce_from(start + 1, phrase));\n}\n\nfn main() {\n    let mut input = String::new();\n    std::io::stdin().read_line(&mut input).expect(\"Failed to read input\");\n    let length: usize = input.trim().parse().expect(\"Invalid input\");\n    let chars: String = input.trim().chars().collect();\n    let phrase: Vec<char> = chars.chars().collect();\n    let min_len = start_reduce_from(0, &phrase);\n    println!(\"{}\", length - min_len);\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, BufRead};\n\nstruct Scanner {\n    buffer: Vec<char>,\n}\n\nimpl Scanner {\n    fn new() -> Self {\n        Scanner { buffer: Vec::new() }\n    }\n\n    fn next(&mut self) -> String {\n        while self.buffer.is_empty() {\n            let input_line = io::stdin().read_line().expect(\"Failed to read input\");\n            self.buffer = input_line.chars().collect();\n        }\n        self.buffer.remove(0).to_string()\n    }\n}\n\nfn can_remove(index: usize, phrase: &[u8]) -> bool {\n    let current = phrase[index] - b'a';\n    let previous = if index > 0 { phrase[index - 1] - b'a' } else { current };\n    let next = if index < phrase.len() - 1 { phrase[index + 1] - b'a' } else { current };\n    (current - next == 1) || (current - previous == 1)\n}\n\nfn try_remove(index: usize, phrase: &[u8]) -> Vec<u8> {\n    let mut cloned = phrase.to_vec();\n    if can_remove(index, &cloned) {\n        cloned.remove(index);\n    }\n    cloned\n}\n\nfn start_reduce_from(start: usize, phrase: &[u8]) -> usize {\n    let length = phrase.len();\n    if start >= length {\n        return length;\n    }\n    let removed = try_remove(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < length {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n    min(reduced_len, start_reduce_from(start + 1, phrase))\n}\n\nfn main() {\n    let scanner = Scanner::new();\n    let length = scanner.next().parse::<usize>().unwrap();\n    let chars: Vec<u8> = scanner.next().chars().map(|c| c as u8).collect();\n    if length == 0 {\n        println!(\"0\");\n    } else {\n        let min_len = start_reduce_from(0, &chars);\n        println!(\"{}\", length - min_len);\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, BufRead, Write};\n\nconst MAX_INPUT_SIZE: usize = 1000;\n\nfn read_input(input: &mut String) {\n    io::stdin().read_line(input).expect(\"Failed to read input\");\n    input.pop(); // Remove the newline character\n}\n\nfn can_remove(index: usize, phrase: &str) -> bool {\n    let current = phrase.chars().nth(index).unwrap();\n    let previous = if index > 0 { phrase.chars().nth(index - 1).unwrap() } else { current };\n    let next = if index < phrase.len() - 1 { phrase.chars().nth(index + 1).unwrap() } else { current };\n    (current - next == 1) || (current - previous == 1)\n}\n\nfn try_remove(index: usize, phrase: &str) -> String {\n    let mut cloned = phrase.to_string();\n    let mut copied = cloned.clone();\n    if can_remove(index, &copied) {\n        copied.remove(index);\n    }\n    copied\n}\n\nfn start_reduce_from(start: usize, phrase: &str) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len; // Return the length of the string if start is out of bounds\n    }\n    let removed = try_remove(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n    reduced_len < start_reduce_from(start + 1, phrase) ? reduced_len : start_reduce_from(start + 1, phrase)\n}\n\nfn main() {\n    let mut input = String::new();\n    read_input(&mut input);\n\n    let length = input.parse::<usize>().expect(\"Invalid input\");\n    let chars = input.into_bytes();\n\n    let min_len = start_reduce_from(0, &chars);\n    println!(\"{}\", length - min_len);\n\n    // Free the allocated memory (not necessary in Rust)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "b8552311e956fce483e86d4ee4482ab6": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The code reads the input as a string and attempts to parse it as an integer. However, if the input is not a valid integer, the `parse` method will fail, leading to a `CompilationError`. This is a common issue when reading input from the standard input in Rust.\n\n2. **Edge Case**: The input should be a positive integer. If the input is zero or a negative integer, the program will not compile, leading to a `CompilationError`.\n\n### Fixed Rust Program\n\n```rust\nuse std::{\n    io::{\n        stdin,\n        stdout,\n    },\n    vec::Vec,\n};\n\nfn main() {\n    let mut num_str = String::new();\n    stdin().read_to_string(&mut num_str);\n\n    // Validate input\n    if num_str.is_empty() || !num_str.chars().all(|c| c.is_digit(10)) {\n        eprintln!(\"Invalid input. Please enter a positive integer.\");\n        return;\n    }\n\n    let num = num_str.parse::<i32>().unwrap();\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```\n\n### Explanation of Changes\n\n1. **Input Validation**: The code checks if the input string is empty or contains non-digit characters. If either condition is true, it prints an error message and exits the program.\n2. **Parsing**: After validating the input, the code attempts to parse the string to an integer. If parsing fails, it prints an error message and exits the program.\n3. **Even Number Check**: Finally, the code checks if the parsed integer is even. If it is, it prints \"YES\"; otherwise, it prints \"NO\"."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    // Read input from stdin\n    let input_data = std::io::stdin().read_to_string().unwrap();\n\n    // Check if the input string is empty\n    if input_data.is_empty() {\n        println!(\"NO\");\n    } else {\n        // Convert input string to integer\n        let num: i32 = input_data.trim().parse().unwrap();\n        \n        // Check if the number is even\n        if num % 2 == 0 {\n            println!(\"YES\");\n        } else {\n            println!(\"NO\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_line(&mut num_str).expect(\"Failed to read input\");\n\n    let num = num_str.trim().parse::<i32>().expect(\"Invalid input. Please enter a valid integer.\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::fs::File;\nuse std::io::{self, BufRead};\n\nfn main() -> io::Result<()> {\n    let file = File::open(\"input.txt\")?;\n    let reader = BufRead::new(file);\n\n    for line in reader.lines() {\n        let line = line?;\n        let num_str = line.trim();\n        let num = num_str.parse::<i32>()?;\n\n        if num % 2 == 0 {\n            if num % 4 == 0 {\n                println!(\"YES\");\n            } else {\n                println!(\"NO\");\n            }\n        } else {\n            println!(\"NO\");\n        }\n    }\n\n    Ok(())\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    }
+  },
+  "9e2fa8ff24831fcc0bd4adbb0f9dc090": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Incorrect Calculation of `n % m`**: The current code calculates `n % m` and multiplies it by `a`, which is incorrect. The correct approach is to use `n % m` directly in the calculation.\n\n2. **Incorrect Calculation of `n / m`**: The current code calculates `n / m` and multiplies it by `b`, which is incorrect. The correct approach is to use `n / m` directly in the calculation.\n\n3. **Incorrect Calculation of `n / m + 1`**: The current code calculates `n / m + 1` and multiplies it by `b`, which is incorrect. The correct approach is to use `n / m + 1` directly in the calculation.\n\n4. **Edge Case Handling**: The current code does not handle the edge case where `n % m == 0`. In this case, the minimum cost would be `n * a`, not `n * a + n * b`.\n\n### Fixed Ruby Program\n\n```ruby\nx, y, z, d = gets.split.map(&:to_i)\nn = x\nm = y\na = z\nb = d\n\n# Correct calculation of the minimum cost\nmin_cost = n * a\n\n# Check if n % m is 0\nif n % m == 0\n  min_cost = n * a\nelse\n  min_cost += (n / m + 1) * b\nend\n\nputs min_cost\n```\n\n### Explanation\n\n1. **Input Reading**: The input is read from standard input and split into an array of integers.\n2. **Variable Initialization**: The variables `n`, `m`, `a`, and `b` are initialized with the values from the input array.\n3. **Initial Cost Calculation**: The initial cost is set to `n * a`.\n4. **Edge Case Check**: If `n % m` is 0, the minimum cost remains `n * a`. Otherwise, the minimum cost is updated to `n * a + (n / m + 1) * b`.\n5. **Output**: The minimum cost is printed to standard output."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5 2 2 3\r\n",
+                "output": [
+                  "8"
+                ],
+                "result": "19"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Ruby"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nx, y, z, d = gets.chomp.split.map(&:to_i)\nn = x * y * z * d\n\n# Calculate the minimum cost\nif n % x == 0 && n % y == 0 && n % z == 0\n    min_cost = n * a\nelse\n    min_cost = n * a + (n / m + 1) * b\nend\n\nputs min_cost\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\n# Ruby code equivalent to the given C code\n\ndef main\n    x, y, z, d = gets.chomp.split.map(&:to_i)\n\n    n = x * y * z * d\n    a = n / (x * y)\n    b = n % (x * y)\n    result = 0\n\n    # Check if n is not a multiple of (x * y)\n    if n % (x * y) != 0\n        # Calculate the minimum sum of money to spend\n        result = (n / (x * y)) * b + (n % (x * y)) * a\n    else\n        # Calculate the minimum sum of money to spend\n        result = n / (x * y) * b\n    end\n\n    puts result\nend\n\nmain\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'io'\n\nnumbers = []\nline = gets.chomp\niss = line.split(' ')\nn, a, b = iss.map(&:to_i)\n\nnumbers << n * a\nnumbers << (n / b * b + n % b * a)\nnumbers << (n / b + 1) * b\n\nnumbers.sort!\n\nputs numbers.first\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "6 2 1 2\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "d3dad683f36c19505a178376b2ec4a6f": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Bug**: The current implementation of the `check` function does not correctly identify whether a number is undoubtedly lucky. It only checks if the number contains only the digits `x` and `y`. However, it does not ensure that the number contains exactly `x` and `y` without any other digits.\n\n2. **Edge Cases**:\n   - If `n` is a single digit, the `check` function will return `true` if the digit is `x` or `y`.\n   - If `n` is a two-digit number, the `check` function will return `true` if the number is `x` or `y`.\n   - If `n` is a three-digit number, the `check` function will return `true` if the number is `x` or `y`.\n\n### Fixed Ruby Program\n\n```ruby\nrequire 'set'\n\ndef check n\n  set = Set.new\n  while set.size <= 2 && n > 0\n    set << n % 10\n    n /= 10\n  end\n  \n  set.size == 2\nend\n\nn = gets.to_i\n\ncount = 0\n\n(1..n).each do |i|\n  count += 1 if check i\nend\n\nputs count\n```\n\n### Explanation\n\n1. **Check Function**:\n   - The `check` function initializes an empty set `set`.\n   - It then enters a loop that continues as long as the set size is less than or equal to 2 and the number `n` is greater than 0.\n   - Inside the loop, it appends the last digit of `n` to the set and removes the last digit from `n`.\n   - After the loop, it checks if the size of the set is exactly 2. If it is, the number is undoubtedly lucky, and the function returns `true`.\n\n2. **Main Program**:\n   - The main program reads the input `n` from standard input.\n   - It initializes a counter `count` to 0.\n   - It then iterates over all numbers from 1 to `n` and counts how many of them are undoubtedly lucky using the `check` function.\n   - Finally, it prints the count to standard output."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "10\r\n",
+                "output": [
+                  "10"
+                ],
+                "result": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Ruby"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'io'\n\ndef check(n)\n  # Check if the number is 0\n  return false if n == 0\n    \n  # Convert the number to a string to easily check for digits\n  num_str = n.to_s\n    \n  # Check if the number contains only digits x and y\n  return false unless num_str.chars.all? { |digit| ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9'].include?(digit) }\n    \n  # Check if the number contains only unique digits\n  unique_digits = num_str.chars.uniq\n  return unique_digits.size <= 2\nend\n\nn = gets.chomp.to_i\n\ncount = 0\n\n(1..n).each do |i|\n  if check(i)\n    count += 1\n  end\nend\n\nputs count\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "10\r\n",
+                "output": [
+                  "10"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'io'\n\ndef check(n)\n    digits = []\n    while n > 0\n        digits << n % 10\n        n /= 10\n    end\n    digits.sort!\n    digits.size <= 2\nend\n\ncount = 0\n1.upto(Integer(STDIN.gets.chomp)) do |i|\n    if check(i)\n        count += 1\n    end\nend\n\nputs count\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "10\r\n",
+                "output": [
+                  "10"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'set'\n\ndef check(n)\n  s = Set.new\n  while s.size <= 2 && n > 0\n    s.add(n % 10)\n    n /= 10\n  end\n  s.size <= 2\nend\n\ncount = 0\n(1..n).each do |i|\n  if i == 0 || i == 1 || i == 2 || i == 3 || i == 4 || i == 5 || i == 6 || i == 7 || i == 8 || i == 9\n    count += 1\n  else\n    if check(i)\n      count += 1\n    end\n  end\nend\n\nputs count\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "10\r\n",
+                "output": [
+                  "10"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "d8ef4701441538ee0c0b3d1d41b92c17": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Bug Root Cause**: The bug lies in the condition `w%2 == 0 and w >= 2`. The condition `w%2 == 0` checks if `w` is even, but it does not guarantee that `w` is greater than or equal to 2. For example, if `w` is 1, the condition `w%2 == 0` is false, and the program will print 'NO' even though 1 is an even number.\n\n2. **Edge Cases**:\n   - If `w` is 1, the condition `w%2 == 0` is false, and the program will print 'NO'.\n   - If `w` is 2, the condition `w%2 == 0` is true, and the program will print 'YES'.\n   - If `w` is 3, the condition `w%2 == 0` is false, and the program will print 'NO'.\n   - If `w` is 4, the condition `w%2 == 0` is true, and the program will print 'YES'.\n   - If `w` is 5, the condition `w%2 == 0` is false, and the program will print 'NO'.\n   - If `w` is 6, the condition `w%2 == 0` is true, and the program will print 'YES'.\n\n### Fixed Ruby Program\n\n```ruby\nw = gets.to_i\nputs 'YES' if w%2 == 0 && w >= 2\n```\n\n### Explanation\n\n1. **Input Reading**: The program reads the weight of the watermelon from the standard input using `gets.to_i`.\n2. **Condition Check**: The program checks if the weight `w` is even (`w%2 == 0`) and greater than or equal to 2 (`w >= 2`).\n3. **Output**: If the condition is true, the program prints 'YES'. Otherwise, it prints 'NO'."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Ruby"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nputs \"Enter a number between 2 and 100:\"\nw = gets.chomp.to_i\n\nif w < 2 || w > 100\n  puts \"NO\"\nelse\n  puts \"YES\"\nend\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Enter a number between 2 and 100:\nYES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nrequire 'io'\n\nstdin = IO.new($stdin)\nstdout = IO.new($stdout)\n\nw = stdin.gets.chomp.to_i\n\nif w.even?\n  stdout.puts 'YES'\nelse\n  stdout.puts 'NO'\nend\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```ruby\nw = gets.chomp.to_i\nif w % 2 == 0 && w >= 2\n    puts 'YES'\nelse\n    puts 'NO'\nend\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  },
+  "5c035c94188227133acb50e156a97607": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Initial Position Calculation**: The initial position of the ball is calculated based on the current position and the number of movements. However, the logic for calculating the initial position is incorrect. Specifically, the logic for swapping the shells during odd and even moves is not correctly implemented.\n\n2. **Edge Cases**:\n   - If the initial position of the ball is 0, the ball should be swapped to 1 during odd moves and 2 during even moves.\n   - If the initial position of the ball is 1, the ball should be swapped to 0 during odd moves and 2 during even moves.\n   - If the initial position of the ball is 2, the ball should be swapped to 0 during odd moves and 1 during even moves.\n\n### Fixed Go Program\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanf(\"%d\\n%d\\n\", &n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tif x == 0 {\n\t\t\t\tx = 1\n\t\t\t} else if x == 1 {\n\t\t\t\tx = 2\n\t\t\t}\n\t\t} else {\n\t\t\tif x == 0 {\n\t\t\t\tx = 2\n\t\t\t} else if x == 1 {\n\t\t\t\tx = 0\n\t\t\t}\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Reading**: The program reads the number of movements `n` and the index of the shell where the ball was found after `n` movements `x`.\n\n2. **Loop Through Movements**: The program uses a `for` loop to iterate through each movement from `n` to 1.\n\n3. **Calculate Initial Position**:\n   - For odd movements (`i%2 == 0`), if the current position of the ball is 0, it is swapped to 1. If the current position of the ball is 1, it is swapped to 2.\n   - For even movements (`i%2 != 0`), if the current position of the ball is 0, it is swapped to 2. If the current position of the ball is 1, it is swapped to 0.\n\n4. **Output the Initial Position**: After the loop completes, the program prints the initial position of the ball.\n\nThis fixed code correctly calculates the initial position of the ball based on the given rules and does not have any time limit exceeded issues."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scan(&n, &x)\n\t// The ball starts at position 0\n\tinitialPosition := 0\n\n\t// Iterate through the movements in reverse order\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\t// If the ball is at position 2, it will be swapped to position 1\n\t\t\tif x == 2 {\n\t\t\t\tx = 1\n\t\t\t}\n\t\t\t// If the ball is at position 1, it will be swapped to position 2\n\t\t\telif x == 1 {\n\t\t\t\tx = 2\n\t\t\t}\n\t\t} else {\n\t\t\t// If the ball is at position 0, it will be swapped to position 1\n\t\t\tif x == 0 {\n\t\t\t\tx = 1\n\t\t\t}\n\t\t\t// If the ball is at position 1, it will be swapped to position 0\n\t\t\telif x == 1 {\n\t\t\t\tx = 0\n\t\t\t}\n\t\t}\n\t}\n\n\tfmt.Println(initialPosition)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scan(&n, &x)\n\n\t// If the ball is already at the correct position, no swaps are needed\n\tif x == 0 {\n\t\tfmt.Println(x)\n\t\treturn\n\t}\n\n\t// Determine the initial position based on the number of moves\n\tfor i := 1; i <= n; i++ {\n\t\tif i%2 == 0 {\n\t\t\tif x == 2 {\n\t\t\t\tx = 1\n\t\t\t} else if x == 1 {\n\t\t\t\tx = 2\n\t\t\t}\n\t\t} else {\n\t\t\tif x == 0 {\n\t\t\t\tx = 1\n\t\t\t} else if x == 1 {\n\t\t\t\tx = 0\n\t\t\t}\n\t\t}\n\t}\n\n\tfmt.Println(x)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tscanner := bufio.NewScanner(os.Stdin)\n\tn, x := scanner.Int(), scanner.Int()\n\n\t// Initial position of the ball is always the middle shell (index 1)\n\tinitialPosition := 1\n\n\t// Apply the movement sequence\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\t// Swap the middle shell with the right shell\n\t\t\tinitialPosition = (initialPosition + 2) % 3\n\t\t} else {\n\t\t\t// Swap the left shell with the middle shell\n\t\t\tinitialPosition = (initialPosition + 1) % 3\n\t\t}\n\t}\n\n\tfmt.Println(initialPosition)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
+    }
+  },
+  "c4d28b0edab0bf53cc748d59533381e5": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Incorrect Calculation of `c`**: The current implementation calculates `c` as `a * b / gcd(a, b)`, which is incorrect. The correct calculation should be `c = a * b / gcd(a, b)`. This is because the greatest common divisor (GCD) of `a` and `b` is the largest number that divides both `a` and `b` without leaving a remainder. Therefore, `c` should be the total number of bricks that can be painted by either Iahub or Floyd.\n\n2. **Incorrect Calculation of `y/c - (x-1)/c`**: The current implementation calculates `y/c - (x-1)/c` to find the number of bricks painted both red and pink. However, this calculation is incorrect because it does not account for the overlapping bricks. The correct calculation should be `y/c - (x-1)/c + 1` to include the overlapping bricks.\n\n3. **Edge Cases**: The current implementation does not handle edge cases such as when `a` or `b` is 1. In such cases, the number of overlapping bricks is 0, and the output should be 0.\n\n### Fixed Go Program\n\n```go\npackage main\n\nimport (\n    \"fmt\"\n)\n\nfunc gcd(x, y int) int {\n    if y == 0 {\n        return x\n    }\n    return gcd(y, x%y)\n}\n\nfunc main() {\n    var a, b, x, y int\n    fmt.Scanf(\"%d%d%d%d\", &a, &b, &x, &y)\n    c := a * b / gcd(a, b)\n    fmt.Println(y/c - (x-1)/c + 1)\n}\n```\n\n### Explanation\n\n1. **GCD Function**: The `gcd` function calculates the greatest common divisor of two integers using the Euclidean algorithm.\n2. **Main Function**:\n   - Reads input values `a`, `b`, `x`, and `y`.\n   - Calculates `c` as `a * b / gcd(a, b)`, which is the total number of bricks that can be painted by either Iahub or Floyd.\n   - Calculates the number of bricks painted both red and pink as `y/c - (x-1)/c + 1`, which includes the overlapping bricks.\n   - Prints the result."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc main() {\n\tvar a, b, x, y int\n\tfmt.Scan(&a, &b, &x, &y)\n\t// Calculate the greatest common divisor of a and b\n\tc := gcd(a, b)\n\t// Calculate the number of bricks painted both red and pink\n\tresult := (y / c) - ((x - 1) / c)\n\tfmt.Println(result)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n)\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n\nfunc main() {\n\tvar a, b, x, y, c int\n\tfmt.Print(\"Enter the first integer: \")\n\tfmt.Scan(&a)\n\tfmt.Print(\"Enter the second integer: \")\n\tfmt.Scan(&b)\n\tfmt.Print(\"Enter the third integer: \")\n\tfmt.Scan(&x)\n\tfmt.Print(\"Enter the fourth integer: \")\n\tfmt.Scan(&y)\n\tc = math.Floor(float64(a*b) / float64(gcd(a, b)))\n\tif c == 0 {\n\t\tfmt.Println(0)\n\t} else {\n\t\tfmt.Println((y / c) - ((x - 1) / c))\n\t}\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"math\"\n\t\"bufio\"\n)\n\nfunc main() {\n\tscanner := bufio.NewScanner(os.Stdin)\n\ta, b := scanner.Int(), scanner.Int()\n\tx, y := scanner.Int(), scanner.Int()\n\n\t// Check for edge cases\n\tif x == y {\n\t\tfmt.Println(0)\n\t\treturn\n\t}\n\tif a == b {\n\t\tfmt.Println(0)\n\t\treturn\n\t}\n\n\t// Calculate the greatest common divisor of x and y\n\tc := a * b / gcd(x, y)\n\n\t// Calculate the number of common bricks in the range\n\tresult := y / c - (x - 1) / c\n\tfmt.Println(result)\n}\n\nfunc gcd(a, b int) int {\n\tfor b != 0 {\n\t\ta, b = b, a%b\n\t}\n\treturn a\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
+    }
+  },
+  "baeb8506ef22b1f43e9c446a228a12b9": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Angle Range**: The input angle `ch` can range from `-1018` to `1018` degrees. This means the angle can be negative, positive, or zero. The given code only handles angles within the range `0` to `360` degrees, which is incorrect for negative angles.\n2. **Edge Cases**: The code does not handle the case when the angle is exactly `0` degrees, as it would result in a division by zero error.\n3. **Edge Cases**: The code does not handle the case when the angle is exactly `360` degrees, as it would result in a division by zero error.\n4. **Edge Cases**: The code does not handle the case when the angle is exactly `-360` degrees, as it would result in a division by zero error.\n\n### Fixed C++ Program\n\n```c++\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main(int argc, char** argv) {\n    long long ch;\n    cin >> ch;\n    \n    // Normalize the angle to be within the range [0, 360)\n    ch = ch % 360;\n    \n    // Handle edge cases\n    if (ch == 0) {\n        cout << 0 << endl;\n        return 0;\n    }\n    if (ch == 360) {\n        cout << 0 << endl;\n        return 0;\n    }\n    \n    // Calculate the number of 90-degree clockwise turns\n    int turns = (ch + 45) / 90;\n    \n    cout << turns << endl;\n    \n    return 0;\n}\n```\n\n### Explanation of the Fix\n\n1. **Normalization**: The angle `ch` is normalized to be within the range `[0, 360)` using the modulo operator `%`. This ensures that the angle is always positive and within the desired range.\n2. **Edge Cases Handling**: The code checks if the angle is exactly `0` or `360` degrees and prints `0` in such cases.\n3. **Turn Calculation**: The number of 90-degree clockwise turns is calculated by adding `45` to the angle and then dividing by `90`. This ensures that the angle is always positive and within the desired range.\n\nThis fixed program should now correctly determine the minimum number of 90-degree clockwise turns necessary to get a picture in which up direction deviation from vertical is minimum."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "-60\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <cmath>\n\nint main() {\n    int ch = std::stoi(std::cin);\n    ch %= 360;\n    if (ch == 0) {\n        std::cout << 0 << std::endl;\n    } else if (ch == 90 || ch == -270) {\n        std::cout << 1 << std::endl;\n    } else if (ch == 180 || ch == -180) {\n        std::cout << 2 << std::endl;\n    } else if (ch == 270 || ch == -90) {\n        std::cout << 3 << std::endl;\n    } else {\n        int turns = 0;\n        while (ch != 0) {\n            if (ch > 0) {\n                ch -= 90;\n            } else {\n                ch += 90;\n            }\n            turns++;\n        }\n        std::cout << turns << std::endl;\n    }\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <cmath>\n\nint main() {\n    long long ch;\n    std::cin >> ch;\n    ch %= 360;\n\n    // Adjust the angle to be within the range [0, 360)\n    ch = (ch + 360) % 360;\n\n    // Determine the minimum number of 90-degree turns\n    int turns = 0;\n    while (ch != 0) {\n        if (ch >= 90) {\n            ch -= 90;\n            turns++;\n        } else {\n            ch += 270;\n            turns++;\n        }\n    }\n\n    std::cout << turns << std::endl;\n\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "60\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <cmath>\nusing namespace std;\n\nint main(int argc, char** argv) {\n    long long ch;\n    cin >> ch;\n    ch %= 360;\n    if (ch > 180) {\n        ch = 360 - ch;\n    }\n    if ((ch > -45) && (ch <= 45)) cout << 0;\n    if ((ch > 45) && (ch <= 45 + 90)) cout << 1;\n    if ((ch > 45 + 90) && (ch <= 45 + 180)) cout << 2;\n    if ((ch > 45 + 180) && (ch < 45 + 180 + 90)) cout << 3;\n    if ((ch >= 45 + 180 + 90) && (ch <= 45 + 180 + 180)) cout << 0;\n\n    if ((ch > -45 - 90) && (ch <= -45)) cout << 3;\n    if ((ch > -45 - 180) && (ch <= -45 - 90)) cout << 2;\n    if ((ch > -45 - 180 - 90) && (ch <= -45 - 180)) cout << 1;\n    if ((ch >= -45 - 180 - 180) && (ch <= -45 - 180 - 90)) cout << 0;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "225\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": "1"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "3ec906f3df546bd788797d9b314d85bd": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Bug root cause: The bug lies in the logic of finding the smallest pretty integer. The code is trying to find the smallest integer that is a pretty number by considering the smallest elements from both lists. However, it does not handle the case where the smallest elements from both lists are the same, which would result in a non-pretty number.\n\nEdge cases: The edge case is when the input lists are empty, in which case the function should return 0.\n\nFixed C# program:\n\n```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nnamespace PrettyIntegers\n{\n    class Program\n    {\n        public static void Main(string[] args)\n        {\n            int n, m;\n            string[] parts = Console.ReadLine().Split(' ');\n            n = int.Parse(parts[0]);\n            m = int.Parse(parts[1]);\n            List<int> N = new List<int>();\n            List<int> M = new List<int>();\n\n            parts = Console.ReadLine().Split(' ');\n            for(int i = 0; i<n; i++)\n            {\n                N.Add(int.Parse(parts[i]));\n            }\n            N.Sort();\n            \n            parts = Console.ReadLine().Split(' ');\n            for(int i = 0; i<m; i++)\n            {\n                M.Add(int.Parse(parts[i]));\n            }\n            M.Sort();\n            \n            //First check for the common Elements\n            \n            foreach (int i in N)\n            {\n                if(M.Contains(i))\n                {\n                    Console.WriteLine(i);\n                    return;\n                }\n            }\n            \n            //Now do the other thing\n            int min1 = N[0];\n            int min2 = M[0];\n            int OneTwo = min1*10 + min2, TwoOne = min2*10 + min1;\n            Console.WriteLine(Math.Min(OneTwo, TwoOne));\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  },
+  "9249577c2c9a14505565fd1a6a034b28": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The program does not validate the input to ensure it is within the range of 1 to 100. If the input is out of this range, the program will throw an exception.\n2. **Edge Case**: The program does not handle the case where the input is 2, which is a valid input but not handled correctly.\n3. **Edge Case**: The program does not handle the case where the input is an even number, which is a valid input but not handled correctly.\n\n### Fixed C# Program\n\n```csharp\nusing System;\n\npublic class Program\n{\n    public static void Main()\n    {\n        byte W;\n\n        // Validate the input\n        while (true)\n        {\n            try\n            {\n                W = byte.Parse(Console.ReadLine());\n                if (W >= 1 && W <= 100)\n                {\n                    break;\n                }\n                Console.WriteLine(\"Invalid input. Please enter a number between 1 and 100.\");\n            }\n            catch (FormatException)\n            {\n                Console.WriteLine(\"Invalid input. Please enter a valid integer.\");\n            }\n        }\n\n        // Check if the input is even\n        if (W % 2 == 0)\n        {\n            Console.WriteLine(\"YES\");\n        }\n        else\n        {\n            Console.WriteLine(\"NO\");\n        }\n    }\n}\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Validation**:\n   - The program uses a `while` loop to repeatedly prompt the user to enter a number until a valid integer within the range of 1 to 100 is entered.\n   - It uses a `try-catch` block to handle `FormatException` if the user enters a non-integer value.\n\n2. **Check if the Input is Even**:\n   - After validating the input, the program checks if the number is even using the modulus operator (`%`).\n   - If the number is even, it prints \"YES\".\n   - If the number is odd, it prints \"NO\".\n\nThis fixed program ensures that the input is validated and handles all edge cases correctly."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program\n{\n    static void Main()\n    {\n        int W = int.Parse(Console.ReadLine());\n\n        if (W == 2)\n        {\n            Console.WriteLine(\"NO\");\n        }\n        else if (W % 2 == 1)\n        {\n            Console.WriteLine(\"NO\");\n        }\n        else\n        {\n            Console.WriteLine(\"YES\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  },
+  "427e7dcc2b6b403537322ff80b4982d0": {
+    "it_0": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Memory Limit Exceeded (MLE)**:\n   - The code calculates the factorial of large numbers (up to \\(10^9\\)) using a list comprehension and the `reduce` function. This can lead to a memory limit exceeded error if the list grows too large.\n   - The factorial of a number \\(n\\) is \\(n!\\), which is a product of all integers from 1 to \\(n\\). For large \\(n\\), the factorial grows extremely fast, making it impractical to store and compute the entire factorial in memory.\n\n2. **Edge Cases**:\n   - The problem specifies that \\(1 \\leq A, B \\leq 10^9\\) and \\(\\min(A, B) \\leq 12\\). This means the input values are within a reasonable range, but the code still needs to handle edge cases such as very large numbers or specific values of \\(A\\) and \\(B\\).\n\n### Fixed Python Program\n\n```python\ndef factorial(n):\n    if n == 0:\n        return 1\n    result = 1\n    for i in range(1, n + 1):\n        result *= i\n    return result\n\ndef gcd(x, y):\n    while y != 0:\n        x, y = y, x % y\n    return x\n\nA, B = map(int, input().split())\na = factorial(A)\nb = factorial(B)\nprint(gcd(a, b))\n```\n\n### Explanation\n\n1. **Factorial Calculation**:\n   - The `factorial` function calculates the factorial of a given number \\(n\\) using a loop. This avoids storing the entire factorial in memory, which is crucial for large values of \\(n\\).\n\n2. **GCD Calculation**:\n   - The `gcd` function uses the Euclidean algorithm to compute the greatest common divisor of two numbers. This algorithm is efficient and avoids the need for storing intermediate results.\n\n3. **Input Handling**:\n   - The input is read from standard input using `input()`, which is a more Pythonic way to handle input compared to `raw_input()`.\n\n4. **Output**:\n   - The result of the GCD calculation is printed to standard output using `print()`.\n\nThis fixed code should handle the given problem efficiently and avoid the memory limit exceeded error."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "10 399603090\r\n",
+                "output": [
+                  "3628800"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_1": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport sys\nfrom math import gcd\n\n# Read input from stdin\nA, B = map(int, sys.stdin.readline().split())\n\n# Check if the input is within the valid range\nif A > 1000000000 or B > 1000000000:\n    print(\"Input values are too large. Please enter values between 1 and 10^9.\")\n    sys.exit(1)\n\n# Calculate the factorial of A and B using dynamic programming\nfactorialA = 1\nfor i in range(2, A + 1):\n    factorialA *= i\n\nfactorialB = 1\nfor i in range(2, B + 1):\n    factorialB *= i\n\n# Calculate the greatest common divisor using Euclidean algorithm\ngcd = gcd(factorialA, factorialB)\n\n# Print the result to stdout\nprint(gcd)\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "10 399603090\r\n",
+                "output": [
+                  "3628800"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport sys\n\ndef factorial(n):\n    result = 1\n    for i in range(2, n + 1):\n        result *= i\n    return result\n\ndef gcd(a, b):\n    while b != 0:\n        a, b = b, a % b\n    return a\n\nif __name__ == \"__main__\":\n    A, B = map(int, sys.stdin.read().split())\n    a = factorial(A)\n    b = factorial(B)\n    print(gcd(a, b))\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "10 399603090\r\n",
+                "output": [
+                  "3628800"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```python\nimport sys\n\ndef gcd(x, y):\n    return y if x == 0 else gcd(y % x, x)\n\nif __name__ == \"__main__\":\n    # Read input from stdin\n    A = int(sys.stdin.readline())\n    B = int(sys.stdin.readline())\n    \n    # Check if either A or B is 0\n    if A == 0 or B == 0:\n        print(0)\n        sys.exit()\n    \n    # Calculate the factorial of A and B\n    a = 1\n    b = 1\n    \n    for i in range(1, A + 1):\n        a *= i\n    \n    for i in range(1, B + 1):\n        b *= i\n    \n    # Calculate the greatest common divisor using Euclidean algorithm\n    gcd = gcd(a, b)\n    print(gcd)\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Java"
+    }
+  }
+}

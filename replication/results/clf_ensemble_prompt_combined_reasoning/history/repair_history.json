@@ -1,0 +1,96 @@
+{
+  "47de7a2c06af05731ff40aeb3eeb2653": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a,lli b)\n{\n\tif(a==0)\n\t\treturn b;\n\treturn gcd(b%a,a);\n}\n\nint main()\n{\n\tlli l,r,x,y;\n\tcin>>l>>r>>x>>y;\n\tvector<lli> v;\n\tfor(lli i=l;i<=r;i++)\n\t{\n\t\tv.push_back(i);\n\t}\n\tlli count1=0;\n\tfor(size_t i=0;i<v.size()-1;i++)\n\t{\n\t\tfor(size_t j=i;j<v.size();j++)\n\t\t{\n\t\t\tlli a,b;\n\t\t\ta=v[i];\n\t\t\tb=v[j];\n\t\t\tlli g=gcd(a,b);\n\t\t\tlli lcm=(a*b)/g;\n\t\t\tif(g==x&&lcm==y)\n\t\t\t{\n\t\t\t\tif(a==b)\n\t\t\t\t\tcount1++;\n\t\t\t\telse\n\t\t\t\t\tcount1=count1+2;\n\t\t\t}\n\t\t}\n\t}\n\tcout<<count1<<endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <vector>\n#include <numeric>\n\nlong long gcd(long long a, long long b) {\n    while (a != 0) {\n        a %= b;\n        b = a;\n    }\n    return b;\n}\n\nint main() {\n    long long l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    std::vector<long long> v(l, r);\n    long long count1 = 0;\n    for (long long i = 0; i < v.size() - 1; ++i) {\n        for (long long j = i + 1; j < v.size(); ++j) {\n            long long a = v[i], b = v[j];\n            long long g = gcd(a, b);\n            long long lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b) {\n                    count1 += 1;\n                } else {\n                    count1 += 2;\n                }\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n    return 0;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('TIME_LIMIT_EXCEEDED', 'False', 'False', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <iostream>\n#include <vector>\n#include <algorithm>\n#include <cmath>\n\ntypedef long long lli;\n\nlli gcd(lli a, lli b)\n{\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main()\n{\n    lli l, r, x, y;\n    std::cin >> l >> r >> x >> y;\n    int count1 = 0;\n    for (lli i = l; i <= r; i++)\n    {\n        for (lli j = i; j <= r; j++)\n        {\n            lli a = i;\n            lli b = j;\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y)\n            {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    std::cout << count1 << std::endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "TIME_LIMIT_EXCEEDED",
+                "input": "1 1000000000 1 1000000000\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```c++\n#include <bits/stdc++.h>\nusing namespace std;\n\ntypedef unsigned long long int lli;\n\nlli gcd(lli a, lli b) {\n    if (a == 0)\n        return b;\n    return gcd(b % a, a);\n}\n\nint main() {\n    lli l, r, x, y;\n    cin >> l >> r >> x >> y;\n    vector<lli> v;\n    for (lli i = l; i <= r; i++) {\n        v.push_back(i);\n    }\n    lli count1 = 0;\n    for (size_t i = 0; i < v.size() - 1; i++) {\n        for (size_t j = i; j < v.size(); j++) {\n            lli a, b;\n            a = v[i];\n            b = v[j];\n            lli g = gcd(a, b);\n            lli lcm = (a * b) / g;\n            if (g == x && lcm == y) {\n                if (a == b)\n                    count1++;\n                else\n                    count1 = count1 + 2;\n            }\n        }\n    }\n    cout << count1 << endl;\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1 2 1 2\r\n",
+                "output": [
+                  "2"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  }
+}

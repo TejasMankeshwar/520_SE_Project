@@ -14,6 +14,7 @@ from analyzer.decision import TransDecision
 from middleware.retrieval import build_target_db
 from middleware.history import get_last_incorrect_samples, cp_last_incorrect_samples
 from middleware import prompt
+from middleware import prompt_strategies
 import shutil
 
 SHORT_LANG_MAP = {
@@ -71,17 +72,18 @@ model_name = os.environ["MODEL_NAME"]
 
 
 
-def gen(prompt, temperature, nsample):
+def gen(prompt, temperature, nsample, system_prompt=""):
     cnt = 0
+    msgs = [{"role": "user", "content": f"{prompt}"}]
+    if system_prompt:
+        msgs.insert(0, {"role": "system", "content": system_prompt})
     while True:
         if cnt == 999:
             return None
         try:
             c = openai.ChatCompletion.create(
                 model=model_name,
-                messages=[
-                    {"role": "user", "content": f"{prompt}"},
-                ],
+                messages=msgs,
                 temperature=temperature,
                 max_tokens=2048,
                 top_p=1,
@@ -168,7 +170,8 @@ def process_prompt(dt, temperature, trans_dir, target_lang, index, r_mode, dry_r
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
         else:
-            out = gen(lm_io[0], temperature, 1)
+            sys_p, usr_p = prompt_strategies.apply_translate_prompt(lm_io[0], dt["source_lang"], dt["target_lang"])
+            out = gen(usr_p, temperature, 1, system_prompt=sys_p)
             # out = gen_request(lm_io[0], temperature, 1)
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")

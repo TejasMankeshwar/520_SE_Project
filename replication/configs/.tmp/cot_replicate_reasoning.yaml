@@ -1,0 +1,37 @@
+base_dir: replication/results/prompt_cot_reasoning
+dataset_path: replication/data/apr_subset_22
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 0.3
+hist_top_k: 5
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: reasoning_cot
+num_proc: 1
+prompt:
+  strategy: cot
+repair:
+  mode: vanilla
+result:
+  k: 10
+state:
+  action: save_history
+  it: 3
+termination:
+  max_it: 3
+translate:
+  mode: reasoning
+unfixed_k: 0

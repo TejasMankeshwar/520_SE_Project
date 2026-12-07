@@ -1,0 +1,23 @@
+{
+  "dataset_size": 5068,
+  "observed_fixes_used": 3,
+  "classes": [
+    "C",
+    "C#",
+    "C++",
+    "Java",
+    "Javascript",
+    "PHP",
+    "Python"
+  ],
+  "random_forest": {
+    "accuracy": 0.997,
+    "f1_macro": 0.9307,
+    "top3_accuracy": 1.0
+  },
+  "xgboost": {
+    "accuracy": 0.999,
+    "f1_macro": 0.9983,
+    "top3_accuracy": 1.0
+  }
+}

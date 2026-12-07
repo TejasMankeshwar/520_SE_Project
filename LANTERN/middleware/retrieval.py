@@ -175,38 +175,7 @@ def init_cos_similarity(base_dir):
 #                 break
 #     return code
 
-def sanitize_code(code):
-    prefixes = ["csharp", "cpp", "go", "javascript", "kotlin", "php", "python", "ruby", "rust", "c", "java", "json"]
-    
-    # Find the first occurrence of ```
-    start_idx = code.find("```")
-    if start_idx == -1:
-        return code  # No code block found
-    
-    # Extract everything from the first ``` onwards
-    code_block = code[start_idx:]
-    
-    # Remove the opening ```
-    code_block = code_block[3:]
-    
-    # Check if it starts with a language prefix and remove it
-    for prefix in prefixes:
-        if code_block.startswith(prefix):
-            code_block = code_block[len(prefix):]
-            break
-    
-    # Find the closing ```
-    end_idx = code_block.find("```")
-    if end_idx != -1:
-        code_block = code_block[:end_idx]
-    
-    code_block = code_block.strip()
-
-
-    # if not code_block.endswith('}'):
-    #     code_block += '}'
-    
-    return code_block
+from middleware.code_utils import sanitize_code
 
 
 def build_target_db(base_dir, it):
@@ -254,6 +223,11 @@ def build_target_db(base_dir, it):
                         code_json = json.loads(fixed_code)
                         print(f"Successfully fixed JSON for {code_id}")
                     except json.JSONDecodeError:
+                        clf_preds = data.get("source_data", {}).get("classifier_predictions")
+                        if clf_preds and isinstance(clf_preds, list):
+                            target_db[code_id] = clf_preds[0]["lang"]
+                            print(f"JSON parsing failed for {code_id}; using classifier top-1: {target_db[code_id]}")
+                            continue
                         with open(os.path.join(base_dir, 'output.txt'), 'a') as op:
                             op.write(code)
                             op.write('-' * 30 + '\n')
@@ -261,7 +235,12 @@ def build_target_db(base_dir, it):
                         continue
                 
                 # Get target language and code ID
-                target_lang = code_json["Target Language"]
+                target_lang = code_json.get("Target Language", "")
+                clf_preds = data.get("source_data", {}).get("classifier_predictions")
+                if clf_preds and isinstance(clf_preds, list):
+                    allowed = [c["lang"] for c in clf_preds]
+                    if target_lang not in allowed:
+                        target_lang = allowed[0]
                 
                 
                 # Store in target_db

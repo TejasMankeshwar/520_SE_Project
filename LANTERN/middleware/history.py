@@ -10,24 +10,7 @@ record the history of the current iteration after it is done.
 '''
 TRANS_PROPERTIES = ["target_lang"]
 
-def sanitize_code(code):
-    prefixes = ["csharp", "cpp", "go", "javascript", "kotlin", "php", "python", "ruby", "rust", "c", "java", "json"]
-    FLAG = True
-    while FLAG == True:
-        FLAG = False
-        if code.startswith("```"):
-            FLAG = True
-            code = code.replace("```", "", 1)
-        last_index = code.rfind("```")
-        if last_index != -1:
-            FLAG = True
-            code = code[:last_index] + "" + code[last_index + len("```") :]
-        for prefix in prefixes:
-            if code.startswith(prefix):
-                FLAG = True
-                code = code.replace(prefix, "", 1)
-                break
-    return code
+from middleware.code_utils import sanitize_code
 
 def init_history(data, id, it):
     if id not in data:

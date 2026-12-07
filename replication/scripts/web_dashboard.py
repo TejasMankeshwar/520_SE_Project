@@ -55,9 +55,9 @@ def check_service(url, timeout=1.5):
     except Exception as e:
         return False, str(e)
 
-def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_path):
+def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_path, prompt_strategy="baseline", classifier="none", top_k=3):
     global pipeline_state
-    append_log(f"[{time.strftime('%H:%M:%S')}] Launching pipeline for strategy: {strategy.upper()}...")
+    append_log(f"[{time.strftime('%H:%M:%S')}] Launching pipeline: {strategy.upper()} | Prompt: {prompt_strategy.upper()} | Classifier: {classifier.upper()} (Top-{top_k})...")
     append_log(f"[{time.strftime('%H:%M:%S')}] Model: {model} | API Base: {api_base}")
     append_log(f"[{time.strftime('%H:%M:%S')}] Dataset: {dataset_path} | ExecEval: {execl_url}\n")
 
@@ -66,6 +66,9 @@ def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_p
     env["API_BASE"] = api_base
     env["MODEL_NAME"] = model
     env["EXECL_URL"] = execl_url
+    env["PROMPT_STRATEGY"] = prompt_strategy
+    env["CLASSIFIER_MODEL"] = classifier
+    env["CLASSIFIER_TOP_K"] = str(top_k)
     env["NO_PROXY"] = "localhost,127.0.0.1"
     env["no_proxy"] = "localhost,127.0.0.1"
     env["PYTHONPATH"] = os.path.join(PROJECT_ROOT, "LANTERN") + ":" + env.get("PYTHONPATH", "")
@@ -77,6 +80,10 @@ def run_pipeline_worker(strategy, model, api_base, api_key, execl_url, dataset_p
         python_bin,
         os.path.join(REPLICATION_DIR, "scripts", "run_replication.py"),
         "--strategy", strategy,
+        "--prompt_strategy", prompt_strategy,
+        "--classifier", classifier,
+        "--top_k", str(top_k),
+        "--restart",
         "--model", model,
         "--api_base", api_base,
         "--api_key", api_key,
@@ -403,7 +410,9 @@ def get_bug_trace(strategy, bug_uid):
                     "present": dec_data is not None or target_lang is not None,
                     "target_lang": target_lang or "Same Language",
                     "justification": dec_justification or (f"Selected by {strategy} strategy" if target_lang else "Direct repair (no translation)"),
-                    "prompt": (dec_data or {}).get("oai_response", {}).get("prompt", "")
+                    "prompt": (dec_data or {}).get("oai_response", {}).get("prompt", ""),
+                    "classifier_model": (dec_data or {}).get("source_data", {}).get("classifier_model"),
+                    "classifier_predictions": (dec_data or {}).get("source_data", {}).get("classifier_predictions")
                 },
                 "translate": {
                     "present": tr_data is not None,
@@ -979,6 +988,34 @@ HTML_PAGE = """<!DOCTYPE html>
             </select>
           </div>
           <div class="form-group">
+            <label for="prompt_strategy">Prompting Technique (RQ5)</label>
+            <select id="prompt_strategy">
+              <option value="baseline">Baseline (Original LANTERN Prompts)</option>
+              <option value="cot">Chain-of-Thought (CoT)</option>
+              <option value="few_shot">Few-Shot Prompting</option>
+              <option value="role">Role / Persona Prompting</option>
+              <option value="decomposition">Decomposition Prompting</option>
+              <option value="combined">Combined (Role + Decomposition + Few-Shot)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="classifier">Bug Classifier (RQ4: Candidate Narrowing)</label>
+            <select id="classifier">
+              <option value="none">None (All 11 Languages)</option>
+              <option value="rf">Random Forest (RF Top-K)</option>
+              <option value="xgb">XGBoost (XGB Top-K)</option>
+              <option value="ensemble">RF + XGBoost Ensemble (Top-K)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="top_k">Classifier Top-K Candidates</label>
+            <select id="top_k">
+              <option value="3" selected>Top 3 Languages</option>
+              <option value="2">Top 2 Languages</option>
+              <option value="5">Top 5 Languages</option>
+            </select>
+          </div>
+          <div class="form-group">
             <label for="dataset_path">Benchmark Dataset Subset</label>
             <select id="dataset_path">
               <option value="replication/data/apr_subset_3">apr_subset_3 (3 bugs: C++, C, Python - ~1 min)</option>
@@ -1230,8 +1267,14 @@ HTML_PAGE = """<!DOCTYPE html>
 
     async function openFlowchartForSelectedStrategy() {
       const strat = document.getElementById('strategy').value;
+      const pStrat = document.getElementById('prompt_strategy').value;
+      const clf = document.getElementById('classifier').value;
+      const parts = [];
+      if (clf !== 'none') parts.push('clf_' + clf);
+      if (pStrat !== 'baseline') parts.push('prompt_' + pStrat);
+      const runLabel = parts.length ? parts.join('_') + '_' + strat : strat;
       showTab('flowchart');
-      await initFlowchartTab(true, strat);
+      await initFlowchartTab(true, runLabel);
     }
 
     async function initFlowchartTab(forceReload, preferredStrategy) {
@@ -1642,8 +1685,16 @@ HTML_PAGE = """<!DOCTYPE html>
         if (itObj) {
           const st = itObj.stages;
           if (stName === 'decide') {
+            const clfPreds = st.decide.classifier_predictions;
+            const clfHtml = clfPreds && clfPreds.length
+              ? '<div style="margin-bottom:10px;"><div class="code-box-label">Classifier (' + escapeHtml((st.decide.classifier_model || '').toUpperCase()) + ') Narrowed Candidates</div>' +
+                '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px;">' +
+                clfPreds.map(c => '<span class="pill pill-info">' + escapeHtml(c.lang) + ' (' + Math.round(c.prob * 100) + '%)</span>').join('') +
+                '</div></div>'
+              : '';
             html = '<h2>Iteration ' + itNum + ' &mdash; Stage 1: Decision Agent</h2>' +
               '<p style="font-size:13px;margin-bottom:8px;">Chosen Target Language: <span class="pill pill-info">' + escapeHtml(st.decide.target_lang) + '</span></p>' +
+              clfHtml +
               '<div class="code-box-label">Agent Justification</div>' +
               '<pre class="code-block" role="region" aria-label="Decision justification" tabindex="0" style="white-space:pre-wrap;"><code>' + escapeHtml(st.decide.justification) + '</code></pre>' +
               (st.decide.prompt ? '<details class="prompt-details"><summary>View Decision Prompt &amp; Historical Context</summary><pre class="code-block" style="white-space:pre-wrap;margin-top:8px;"><code>' + escapeHtml(st.decide.prompt) + '</code></pre></details>' : '');
@@ -1764,7 +1815,10 @@ HTML_PAGE = """<!DOCTYPE html>
         model: document.getElementById('model').value,
         api_base: document.getElementById('api_base').value,
         api_key: document.getElementById('api_key').value,
-        execl_url: document.getElementById('execl_url').value
+        execl_url: document.getElementById('execl_url').value,
+        prompt_strategy: document.getElementById('prompt_strategy').value,
+        classifier: document.getElementById('classifier').value,
+        top_k: parseInt(document.getElementById('top_k').value, 10)
       };
       document.getElementById('terminal').textContent = 'Starting pipeline execution...\\n';
       await fetch('/api/run', {
@@ -1967,24 +2021,37 @@ class DashboardHandler(BaseHTTPRequestHandler):
             body = self.rfile.read(length).decode("utf-8")
             data = json.loads(body) if body else {}
 
+            p_strat = data.get("prompt_strategy", "baseline")
+            clf = data.get("classifier", "none")
+            top_k = int(data.get("top_k", 3))
+            strat = data.get("strategy", "reasoning")
+            parts = []
+            if clf != "none":
+                parts.append(f"clf_{clf}")
+            if p_strat != "baseline":
+                parts.append(f"prompt_{p_strat}")
+            run_label = f"{'_'.join(parts)}_{strat}" if parts else strat
             with pipeline_lock:
                 if pipeline_state["running"]:
                     self.send_json({"error": "Pipeline already running"}, 400)
                     return
                 pipeline_state["running"] = True
-                pipeline_state["strategy"] = data.get("strategy", "reasoning")
+                pipeline_state["strategy"] = run_label
                 pipeline_state["logs"] = []
                 pipeline_state["exit_code"] = None
 
             t = threading.Thread(
                 target=run_pipeline_worker,
                 args=(
-                    data.get("strategy", "reasoning"),
+                    strat,
                     data.get("model", "qwen2.5-coder:1.5b"),
                     data.get("api_base", "http://localhost:11434/v1"),
                     data.get("api_key", "ollama"),
                     data.get("execl_url", "http://localhost:5005"),
-                    data.get("dataset_path", "replication/data/apr_subset_22")
+                    data.get("dataset_path", "replication/data/apr_subset_22"),
+                    p_strat,
+                    clf,
+                    top_k
                 ),
                 daemon=True
             )

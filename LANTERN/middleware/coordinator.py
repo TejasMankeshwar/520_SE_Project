@@ -13,6 +13,19 @@ class Coordinator:
         with open(config_path, "r") as file:
             self.config = yaml.safe_load(file)
 
+        if "PROMPT_STRATEGY" not in os.environ and isinstance(self.config.get("prompt"), dict):
+            p_strat = self.config["prompt"].get("strategy")
+            if p_strat:
+                os.environ["PROMPT_STRATEGY"] = str(p_strat)
+
+        if "CLASSIFIER_MODEL" not in os.environ and isinstance(self.config.get("classifier"), dict):
+            clf_model = self.config["classifier"].get("model")
+            if clf_model:
+                os.environ["CLASSIFIER_MODEL"] = str(clf_model)
+            clf_k = self.config["classifier"].get("top_k")
+            if clf_k is not None:
+                os.environ["CLASSIFIER_TOP_K"] = str(clf_k)
+
         if restart:
             self.config["state"]["it"] = 0
             self.config["state"]["action"] = "start"

@@ -15,6 +15,7 @@ import numpy as np
 from promptsource.templates import Template
 import requests
 from middleware import prompt
+from middleware import prompt_strategies
 
 SHORT_LANG_MAP = {
     "GNU C++": "C++",
@@ -71,7 +72,8 @@ model_name = os.environ["MODEL_NAME"]
 
 
 
-def gen(prompt_text, temperature, nsample):
+def gen(prompt_text, temperature, nsample, system_prompt=None):
+    sys_p = system_prompt if system_prompt is not None else f"{prompt.PROMPTS['system']}"
     cnt = 0
     while True:
         if cnt == 999:
@@ -80,7 +82,7 @@ def gen(prompt_text, temperature, nsample):
             c = openai.ChatCompletion.create(
                 model=model_name,
                 messages=[
-                    {"role": "system", "content": f"{prompt.PROMPTS['system']}"},
+                    {"role": "system", "content": sys_p},
                     {"role": "user", "content": f"{prompt_text}"},
                 ],
                 temperature=temperature,
@@ -165,7 +167,8 @@ def process_prompt(dt, temperature, nsample, output_dir, index, attempt, dry_run
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")
         else:
-            out = gen(lm_io[0], temperature, nsample)
+            sys_p, usr_p = prompt_strategies.apply_repair_prompt(lm_io[0], prompt.PROMPTS['system'], language)
+            out = gen(usr_p, temperature, nsample, system_prompt=sys_p)
             # out = gen_request(lm_io[0], temperature, nsample)
             export_data = {"oai_response": out, "source_data": dt}
             open(file_path, "w").write(f"{json.dumps(export_data, indent=4)}")

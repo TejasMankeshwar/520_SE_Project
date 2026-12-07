@@ -1,0 +1,37 @@
+base_dir: replication/results/prompt_few_shot_direct
+dataset_path: replication/data/apr_subset_3
+dry_run: 0
+gen:
+  nattempt: 1
+  nsample: 1
+  temperature: 1.0
+hist_top_k: 5
+langs:
+- C
+- C#
+- C++
+- Go
+- Java
+- Javascript
+- Kotlin
+- PHP
+- Python
+- Ruby
+- Rust
+log_dir: replication/results/logs
+name: direct_few_shot
+num_proc: 1
+prompt:
+  strategy: few_shot
+repair:
+  mode: cmp
+result:
+  k: 10
+state:
+  action: re_cal
+  it: 3
+termination:
+  max_it: 3
+translate:
+  mode: notrans
+unfixed_k: 0

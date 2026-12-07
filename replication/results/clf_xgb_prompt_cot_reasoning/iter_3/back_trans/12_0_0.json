@@ -1,0 +1,75 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-426",
+        "object": "chat.completion",
+        "created": 1796599329,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "```c\n#include <stdio.h>\n\nint main() {\n    int a[100], n, i, count;\n\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    // Check if all elements are 1s\n    if (all(a, n, 1)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Check if all elements are 0s\n    if (all(a, n, 0)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Find the first and last positions of 0s\n    int c0 = -1, c1 = -1;\n    for (i = 0; i < n; i++) {\n        if (a[i] == 0) {\n            if (c0 == -1) {\n                c0 = i;\n            }\n            c1 = i;\n        }\n    }\n\n    // If no 0s are found, return the length of the array\n    if (c0 == -1) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Flip the segment from c0 to c1\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1;\n        count++;\n    }\n\n    printf(\"%d\\n\", count);\n\n    return 0;\n}\n\n// Helper function to check if all elements in the array are a specific value\nint all(int a[], int n, int value) {\n    for (int i = 0; i < n; i++) {\n        if (a[i] != value) {\n            return 0;\n        }\n    }\n    return 1;\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 493,
+            "prompt_tokens_details": {
+                "cached_tokens": 28
+            },
+            "completion_tokens": 397,
+            "total_tokens": 890
+        },
+        "prompt": "Here is code in C programming lanaguge. Translate the following code from C to C programming lanaguge. Do not output any extra description or tokens other than the translated code. \n\n#include <stdio.h>\n\nint main() {\n    int a[100], n, i, count;\n\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    // Check if all elements are 1s\n    if (all(a, n, 1)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Check if all elements are 0s\n    if (all(a, n, 0)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Find the first and last positions of 0s\n    int c0 = -1, c1 = -1;\n    for (i = 0; i < n; i++) {\n        if (a[i] == 0) {\n            if (c0 == -1) {\n                c0 = i;\n            }\n            c1 = i;\n        }\n    }\n\n    // If no 0s are found, return the length of the array\n    if (c0 == -1) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Flip the segment from c0 to c1\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1;\n        count++;\n    }\n\n    printf(\"%d\\n\", count);\n\n    return 0;\n}\n\n// Helper function to check if all elements in the array are a specific value\nint all(int a[], int n, int value) {\n    for (int i = 0; i < n; i++) {\n        if (a[i] != value) {\n            return 0;\n        }\n    }\n    return 1;\n}\n\nBriefly verify how stdin/stdout, integer types, and loops map from C to C, then output the complete C code inside a ```c ... ``` code block."
+    },
+    "source_data": {
+        "delete_cnt": 2,
+        "fix_code_uid": "",
+        "difficulty": 1200,
+        "replace_cnt": 7,
+        "fix_ops_cnt": 15,
+        "prob_desc_output_spec": "Print an integer \u2014 the maximal number of 1s that can be obtained after exactly one move. ",
+        "apr_id": "bc2fa36e4b780063499675fe311eafcb",
+        "bug_source_code": "#include <stdio.h>\n\nint main() {\n    int a[100], n, i, count;\n\n    scanf(\"%d\", &n);\n\n    for (i = 0; i < n; i++) {\n        scanf(\"%d\", &a[i]);\n    }\n\n    // Check if all elements are 1s\n    if (all(a, n, 1)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Check if all elements are 0s\n    if (all(a, n, 0)) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Find the first and last positions of 0s\n    int c0 = -1, c1 = -1;\n    for (i = 0; i < n; i++) {\n        if (a[i] == 0) {\n            if (c0 == -1) {\n                c0 = i;\n            }\n            c1 = i;\n        }\n    }\n\n    // If no 0s are found, return the length of the array\n    if (c0 == -1) {\n        printf(\"%d\\n\", n);\n        return 0;\n    }\n\n    // Flip the segment from c0 to c1\n    for (i = c0; i <= c1; i++) {\n        a[i] = (a[i] == 1) ? 0 : 1;\n        count++;\n    }\n\n    printf(\"%d\\n\", count);\n\n    return 0;\n}\n\n// Helper function to check if all elements in the array are a specific value\nint all(int a[], int n, int value) {\n    for (int i = 0; i < n; i++) {\n        if (a[i] != value) {\n            return 0;\n        }\n    }\n    return 1;\n}",
+        "prob_desc_input_spec": "The first line of the input contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009100). In the second line of the input there are n integers: a1,\u2009a2,\u2009...,\u2009an. It is guaranteed that each of those n values is either 0 or 1.",
+        "src_uid": "9b543e07e805fe1dd8fa869d5d7c8b99",
+        "bug_code_uid": "5371bae315f90ea4b0c07182a6020c62",
+        "equal_cnt": 15,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.15843023359775543,
+        "bug_exec_outcome": "TIME_LIMIT_EXCEEDED",
+        "lang_cluster": "C",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "5\n1 0 0 1 0",
+            "4\n1 0 0 1"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Iahub got bored, so he invented a game to be played on paper. He writes n integers a1,\u2009a2,\u2009...,\u2009an. Each of those integers can be either 0 or 1. He's allowed to do exactly one move: he chooses two indices i and j (1\u2009\u2264\u2009i\u2009\u2264\u2009j\u2009\u2264\u2009n) and flips all values ak for which their positions are in range [i,\u2009j] (that is i\u2009\u2264\u2009k\u2009\u2264\u2009j). Flip the value of x means to apply operation x\u2009=\u20091 - x.The goal of the game is that after exactly one move to obtain the maximum number of ones. Write a program to solve the little game of Iahub.",
+        "lang": "GNU C11",
+        "fix_exec_outcome": "",
+        "insert_cnt": 6,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first case, flip the segment from 2 to 5 (i\u2009=\u20092,\u2009j\u2009=\u20095). That flip changes the sequence, it becomes: [1 1 1 0 1]. So, it contains four ones. There is no way to make the whole sequence equal to [1 1 1 1 1].In the second case, flipping only the second and the third element (i\u2009=\u20092,\u2009j\u2009=\u20093) will turn all numbers into 1.",
+        "file_name": "C.jsonl",
+        "tags": [
+            "dp",
+            "brute force",
+            "implementation"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1372941000",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "4",
+            "4"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"5\\r\\n1 0 0 1 0\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"4\\r\\n1 0 0 1\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"1\\r\\n1\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1\\r\\n0\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"8\\r\\n1 0 0 0 1 0 0 0\\r\\n\", \"output\": [\"7\"]}, {\"input\": \"18\\r\\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\\r\\n\", \"output\": [\"18\"]}, {\"input\": \"23\\r\\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\\r\\n\", \"output\": [\"22\"]}, {\"input\": \"100\\r\\n0 1 0 1 1 1 0 1 0 1 0 0 1 1 1 1 0 0 1 1 1 1 1 1 1 0 0 1 1 1 0 1 1 0 0 0 1 1 1 1 0 0 1 1 1 0 0 1 1 0 1 1 1 0 0 0 1 0 0 0 0 0 1 1 0 0 1 1 1 1 1 1 1 1 0 1 1 1 0 1 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 1 0 1\\r\\n\", \"output\": [\"70\"]}, {\"input\": \"100\\r\\n0 1 1 0 1 0 0 1 0 0 0 1 1 0 0 0 1 1 1 0 1 0 0 0 0 0 1 0 1 0 1 0 1 0 1 0 0 0 1 0 0 0 0 0 1 1 0 1 0 1 0 1 1 1 0 1 0 1 1 0 0 1 1 0 0 1 1 1 0 0 1 0 0 1 1 0 1 0 0 1 1 0 1 0 0 1 1 0 0 0 0 1 0 0 0 0 1 1 1 1\\r\\n\", \"output\": [\"60\"]}, {\"input\": \"18\\r\\n0 1 0 1 0 1 0 1 0 1 1 0 1 1 0 1 1 0\\r\\n\", \"output\": [\"11\"]}, {\"input\": \"25\\r\\n0 1 0 0 0 0 0 1 0 1 0 1 0 0 0 0 1 1 1 0 0 1 1 0 1\\r\\n\", \"output\": [\"18\"]}, {\"input\": \"55\\r\\n0 0 1 1 0 0 0 1 0 1 1 0 1 1 1 0 1 1 1 1 1 0 0 1 0 0 1 0 1 1 0 0 1 0 1 1 0 1 1 1 1 0 1 1 0 0 0 0 1 1 0 1 1 1 1\\r\\n\", \"output\": [\"36\"]}, {\"input\": \"75\\r\\n1 1 0 1 0 1 1 0 0 0 0 0 1 1 1 1 1 0 1 0 1 0 0 0 0 1 1 1 0 1 0 0 1 1 0 1 0 0 1 1 0 1 0 1 0 1 0 0 0 0 1 0 0 1 1 1 0 0 1 0 1 1 0 0 0 0 1 1 0 0 0 1 0 0 0\\r\\n\", \"output\": [\"44\"]}, {\"input\": \"100\\r\\n0 0 1 0 1 0 0 1 1 0 1 1 0 1 0 1 1 0 0 0 0 0 1 0 0 1 1 0 0 0 1 0 0 1 1 0 0 1 1 1 0 0 0 0 1 0 1 1 1 0 0 1 0 1 1 1 1 1 1 1 0 1 0 1 0 0 1 0 1 1 1 0 0 0 0 1 0 1 1 0 0 1 1 0 1 1 1 1 0 1 1 1 0 0 1 1 0 1 0 1\\r\\n\", \"output\": [\"61\"]}, {\"input\": \"100\\r\\n0 0 0 1 0 0 0 1 0 1 1 0 1 1 1 1 1 0 1 0 1 1 0 0 1 1 0 1 0 1 0 1 0 1 1 0 1 1 0 0 0 1 1 1 1 0 1 1 0 1 1 1 1 0 1 0 0 1 0 1 0 0 0 0 1 1 0 0 1 0 0 1 1 0 1 1 0 1 0 0 1 1 0 1 1 1 1 0 1 0 0 1 0 1 1 1 0 1 1 0\\r\\n\", \"output\": [\"61\"]}, {\"input\": \"100\\r\\n0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0\\r\\n\", \"output\": [\"100\"]}, {\"input\": \"100\\r\\n1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1 1\\r\\n\", \"output\": [\"99\"]}, {\"input\": \"100\\r\\n0 0 1 1 1 0 1 1 0 0 1 0 1 0 1 0 0 1 0 1 1 0 0 1 1 1 1 1 1 0 1 0 0 1 0 0 0 0 1 1 1 0 1 1 1 0 1 1 1 0 0 1 0 0 1 1 0 0 0 1 1 1 0 1 1 0 0 0 0 1 0 0 1 0 1 0 0 0 0 0 0 1 1 1 0 1 1 1 0 1 1 1 1 1 0 0 0 0 1 0\\r\\n\", \"output\": [\"61\"]}, {\"input\": \"100\\r\\n0 1 1 1 1 1 1 0 0 0 1 1 0 0 0 1 0 0 0 0 0 0 1 1 1 0 0 0 1 1 1 0 1 0 0 1 1 0 0 0 1 1 1 1 1 1 1 1 1 1 0 0 1 0 1 0 0 0 0 1 0 1 0 1 0 0 1 0 1 0 1 1 0 0 0 0 0 1 1 1 0 1 1 0 1 1 0 0 0 1 0 1 1 0 0 0 0 0 0 1\\r\\n\", \"output\": [\"59\"]}, {\"input\": \"99\\r\\n1 1 0 0 0 1 0 0 0 0 0 0 0 0 0 1 1 1 1 1 1 1 1 1 1 1 1 0 1 1 0 0 0 0 0 0 1 1 0 0 1 0 1 1 1 0 0 0 0 0 1 0 0 0 0 0 0 1 0 1 1 0 1 0 0 1 1 0 1 0 0 0 1 1 1 1 0 1 1 1 0 0 1 1 0 0 0 0 1 0 0 0 0 0 1 0 1 1 1\\r\\n\", \"output\": [\"61\"]}, {\"input\": \"2\\r\\n1 1\\r\\n\", \"output\": [\"1\"]}]",
+        "source_lang": "C",
+        "target_lang": "C",
+        "transed_file": "12_0_0"
+    }
+}
