@@ -97,3 +97,18 @@ Print the summary table across all completed runs in `replication/results/`:
 .venv/bin/python replication/scripts/evaluate_metrics.py --results_dir replication/results --k 3
 ```
 See [`replication/METRICS_ANALYSIS.md`](METRICS_ANALYSIS.md) for metric definitions and hardware/model benchmark expectations.
+
+
+---
+
+## Reproducing the Final Project Report (Tables, Stats, and Figures)
+
+All metrics, Mann–Whitney U / Cliff's $\delta$ significance tests, and Figures in `report/CS520_Final_Report.tex` are generated directly from the saved artifacts in `replication/results/`:
+
+```bash
+python3 replication/scripts/generate_report_artifacts.py
+cd report
+pdflatex CS520_Final_Report.tex && bibtex CS520_Final_Report && pdflatex CS520_Final_Report.tex && pdflatex CS520_Final_Report.tex
+```
+
+Outputs are written to `report/metrics_summary.json`, `report/figures/`, and `report/CS520_Final_Report.pdf`.

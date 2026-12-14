@@ -1,0 +1,686 @@
+{
+  "6a4c7d8b091c5aa2b2b999b9b4fe0b2e": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The provided Kotlin code has a bug in the `buyNow` function. Specifically, it calculates the number of bulki items by dividing `H` by `N` and then rounding up to the nearest integer. However, this approach does not account for the fact that the cost of each bulki item is reduced by 20% when the number of bulki items is increased. Therefore, the `buyNow` function should calculate the number of bulki items by dividing `H` by `N` and then multiplying by the cost of each bulki item after reducing it by 20%.\n\nHere's the fixed `buyNow` function:\n\n```kotlin\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef: Double = H / N\n    var bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n    val bulkiCost = cost * 0.8\n    return (bulki * bulkiCost).toDouble()\n}\n```\n\nThis fixed `buyNow` function should correctly calculate the number of bulki items and the total cost of the bulki items after reducing the cost by 20%."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    }
+  },
+  "e70dac77923cd2cd5e16454fd6fb51c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The provided PHP code has a bug in the calculation of the factorial. The factorial of a number is calculated by multiplying all positive integers less than or equal to that number. However, the code multiplies all integers from 1 to `n-1` instead of `n`. This results in incorrect factorial values for large numbers.\n\nHere's the fixed PHP code:\n\n```php\n<?php\n$s=trim(fgets(STDIN));\n$a=split(' ',$s);\n$m=1;\n$n=min($a[0],$a[1]);\nfor ($i=1;$i<=$n;$i++){\n    $m*=$i;\n}\necho $m;\n?>\n```\n\nThis code will correctly calculate the factorial of the smaller number between `A` and `B`."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function split() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_vfocok0i/solution.php:3\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_vfocok0i/solution.php on line 3"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$s = fgets(STDIN);\n$s = rtrim($s, \"\\n\"); // Remove newline character\n\n$a = explode(\" \", $s);\n$m = 1;\n$n = intval($a[0]);\n\nwhile ($a !== null) {\n    $m *= intval($a[0]);\n    $a = explode(\" \", $a);\n}\n\necho $m;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught TypeError: explode(): Argument #2 ($string) must be of type string, array given in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_ralifohf/solution.php:11\nStack trace:\n#0 /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_ralifohf/solution.php(11): explode(' ', Array)\n#1 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_ralifohf/solution.php on line 11"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\n<?php\n$s = trim(fgets(STDIN));\n$a = explode(' ', $s);\n$m = 1;\n$n = min($a[0], $a[1]);\nfor ($i = 1; $i < $n; $i++) {\n    $m *= $i;\n}\necho factorial($m);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function factorial() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_i_n_agmu/solution.php:9\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_i_n_agmu/solution.php on line 9"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "bf05dfd8517ccb82f07d2df0d22d5186": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed PHP code without any description or extra tokens:\n\n```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$x] = $g;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$x] = $h;\n    }\n}\n$i = array_intersect($e, $f);\nprint count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$g] = $g;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$h] = $h;\n    }\n}\n$i = array_intersect($e, $f);\nprint count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$g] = $g;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$h] = $h;\n    }\n}\n$i = array_intersect($e, $f);\nprint count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$x] = $g;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$x] = $h;\n    }\n}\n$i = array_intersect($e, $f);\nprint count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "18e08f2a53d0481233f323f2f4f23a74": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed PHP code:\n\n```php\n<?php\n$a = read();\nif ($a % 2 == 0) echo 'YES'; else echo 'NO';\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function read() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_3ohoiqtg/solution.php:2\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_3ohoiqtg/solution.php on line 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$a = file_get_contents(\"input.txt\"); // Read the input from a file\n$a = trim($a); // Remove any leading/trailing whitespace\n$a = intval($a); // Convert the string to an integer\n\nif ($a % 2 == 0) {\n    echo \"YES\";\n} else {\n    echo \"NO\";\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Warning: file_get_contents(): Failed to open stream: No such file or directory in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_eepmfhlt/solution.php on line 2\nYES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "<?php\n$a = read();\nif ($a % 2 == 0) echo 'YES';\nelse echo 'NO';\n?>"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function read() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_07l6o074/solution.php:2\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_07l6o074/solution.php on line 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "<?php\n$a = read();\nif ($a % 2 == 0) echo 'YES';\nelse echo 'NO';\n?>"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function read() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_4jn_v0vo/solution.php:2\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_4jn_v0vo/solution.php on line 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "b8552311e956fce483e86d4ee4482ab6": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_to_string(&mut num_str).unwrap();\n\n    let num = num_str.parse::<i32>().unwrap();\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_line(&mut num_str).expect(\"Failed to read input\");\n\n    let mut num = 0;\n    if let Ok(num_str) = num_str.trim().parse::<i32>() {\n        if num % 2 == 0 {\n            println!(\"YES\");\n        } else {\n            println!(\"NO\");\n        }\n    } else {\n        println!(\"Invalid input\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_line(&mut num_str).expect(\"Failed to read line\");\n\n    let num: i32 = num_str.trim().parse().expect(\"Failed to parse integer\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_line(&mut num_str).expect(\"Failed to read line\");\n\n    let num = num_str.trim().parse::<i32>().expect(\"Failed to parse number\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "5233ec3a8ead1910316caa1bffbe4f7d": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn can_remove(index: usize, phrase: Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let (current, previous, next) = (\n        phrase[index] as i32,\n        if index == 0 {\n            phrase[index] as i32\n        } else {\n            phrase[index - 1] as i32\n        },\n        if index == (phrase_length - 1) {\n            phrase[index] as i32\n        } else {\n            phrase[index + 1] as i32\n        },\n    );\n    (current as i32 - next as i32) == 1 || (current as i32 - previous as i32) == 1\n}\n\nfn try_remove<'a>(index: usize, phrase: Vec<char>) -> Vec<char> {\n    let mut cloned = phrase.clone();\n    let copied: &mut Vec<char> = cloned.as_mut();\n    if can_remove(index, copied.to_vec()) {\n        copied.remove(index);\n    }\n    copied.to_vec()\n}\n\nfn start_reduce_from(start: usize, phrase: Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let removed = try_remove(start, phrase.clone());\n    let mut reduced_len: usize = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, removed);\n    }\n    min(reduced_len, start_reduce_from(start + 1, phrase))\n}\n\nfn main() {\n    let mut scan = Scanner::default();\n    let length = scan.next::<usize>();\n    let chars: Vec<char> = scan.next::<String>().chars().collect();\n    let min_len = start_reduce_from(0, chars);\n    println!(\"{}\", length - min_len)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, BufRead};\n\nstruct Scanner {\n    buffer: Vec<String>,\n}\n\nimpl Scanner {\n    fn new() -> Self {\n        Self { buffer: Vec::new() }\n    }\n\n    fn next(&mut self) -> char {\n        while self.buffer.is_empty() {\n            let input = io::stdin().read_line().expect(\"Failed to read input\");\n            self.buffer = input.trim().split_whitespace().rev().collect();\n        }\n\n        self.buffer.pop()[0]\n    }\n}\n\nfn main() {\n    let mut scanner = Scanner::new();\n    let length = scanner.next().parse::<usize>().unwrap();\n    let input = scanner.next();\n    let chars: Vec<char> = input.chars().collect();\n\n    let min_len = start_reduce_from(0, &chars);\n    println!(\"{}\", length - min_len);\n}\n\nfn start_reduce_from(start: usize, phrase: &[char]) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n\n    let removed = remove_char(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n\n    let reduced_len = reduced_len.min(start_reduce_from(start + 1, phrase));\n    reduced_len\n}\n\nfn remove_char(index: usize, phrase: &[char]) -> Vec<char> {\n    let mut cloned = phrase.to_vec();\n    cloned.remove(index);\n    cloned\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn can_remove(index: usize, phrase: &Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let current = phrase[index];\n    let previous = if index == 0 { phrase[index] } else { phrase[index - 1] };\n    let next = if index == phrase_length - 1 { phrase[index] } else { phrase[index + 1] };\n    return (current - next == 1) || (current - previous == 1);\n}\n\nfn try_remove(index: usize, phrase: &mut Vec<char>) {\n    if can_remove(index, phrase) {\n        phrase.remove(index);\n    }\n}\n\nfn start_reduce_from(start: usize, phrase: &Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let mut removed = phrase.clone();\n    let mut copied = &mut removed;\n    if can_remove(start, copied) {\n        copied.remove(start);\n    }\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n    if reduced_len < len {\n        reduced_len = start_reduce_from(start + 1, phrase);\n    }\n    return reduced_len;\n}\n\nfn main() {\n    let mut length = 0;\n    let mut chars = String::new();\n    std::io::stdin().read_line(&mut chars).expect(\"Failed to read input\");\n    chars.pop(); // Remove the newline character\n    let phrase: Vec<char> = chars.chars().collect();\n    let min_len = start_reduce_from(0, &phrase);\n    println!(\"{}\", length - min_len);\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::collections::VecDeque;\n\nfn can_remove(index: usize, phrase: &Vec<char>) -> bool {\n    let phrase_len = phrase.len();\n    let current = phrase[index];\n    let previous = if index == 0 { current } else { phrase[index - 1] };\n    let next = if index == phrase_len - 1 { current } else { phrase[index + 1] };\n    return (current - next == 1) || (current - previous == 1);\n}\n\nfn try_remove(index: usize, phrase: &mut Vec<char>) {\n    if can_remove(index, phrase) {\n        phrase.remove(index);\n    }\n}\n\nfn start_reduce_from(start: usize, phrase: &Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let mut removed = phrase.clone();\n    let mut copied = removed.clone();\n    if can_remove(start, &mut copied) {\n        copied.remove(start);\n    }\n    let reduced_len = copied.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &mut removed);\n    }\n    let min_len = reduced_len.min(start_reduce_from(start + 1, &mut removed));\n    min_len\n}\n\nfn main() {\n    let mut length = read!();\n    let mut chars = read!();\n    let char_vector: Vec<char> = chars.chars().collect();\n    let min_len = start_reduce_from(0, &char_vector);\n    println!(\"{}\", length - min_len);\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "5c035c94188227133acb50e156a97607": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanf(\"%d\\n%d\\n\", &n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tx = 1 - x\n\t\t} else {\n\t\t\tx = 2 - x\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "4"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanln(&n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tx = 1 - x\n\t\t} else {\n\t\t\tx = 2 - x\n\t\t}\n\t}\n\n\tfmt.Println(x)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_2": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scan(&n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tx = (x + 1) % 3\n\t\t} else {\n\t\t\tx = (x + 2) % 3\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scan(&n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tx = 1 - x\n\t\t} else {\n\t\t\tx = 1 - x\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    }
+  },
+  "9249577c2c9a14505565fd1a6a034b28": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C# code:\n\n```csharp\nusing System;\npublic class Program\n{\n    public static void Main()\n    {\n        byte W;\n\n        W = byte.Parse(Console.ReadLine());\n\n        if (W % 2 == 0)\n        {\n            Console.WriteLine(\"YES\");\n        }\n        else\n        {\n            Console.WriteLine(\"NO\");\n        }\n\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program\n{\n    static void Main()\n    {\n        byte W;\n\n        Console.ReadLine();\n\n        if (W % 2 == 0)\n        {\n            Console.WriteLine(\"YES\");\n        }\n        else\n        {\n            Console.WriteLine(\"NO\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program {\n    static void Main() {\n        int W; // Assuming the input is a single digit\n\n        Console.ReadLine(); // Read the input as a string, then convert it to an integer\n        W = int.Parse(Console.ReadLine());\n\n        if (W % 2 == 0) {\n            Console.WriteLine(\"YES\");\n        } else {\n            Console.WriteLine(\"NO\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program\n{\n    static void Main()\n    {\n        int W;\n\n        Console.ReadLine(); // Read input from console\n\n        W = int.Parse(Console.ReadLine()); // Convert string input to integer\n\n        if (W == 2)\n        {\n            Console.WriteLine(\"NO\");\n        }\n        else\n        {\n            if (W % 2 == 0)\n            {\n                Console.WriteLine(\"YES\");\n            }\n            else\n            {\n                Console.WriteLine(\"NO\");\n            }\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  }
+}

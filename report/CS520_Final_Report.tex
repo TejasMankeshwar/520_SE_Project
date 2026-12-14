@@ -1,0 +1,291 @@
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,shapes.geometric,fit,backgrounds}
+\usepackage[hidelinks]{hyperref}
+\usepackage{url}
+
+\setlength{\parskip}{0.32em}
+\setlength{\parindent}{0pt}
+
+\title{\textbf{Replicating and Extending Cross-Language Multi-Agent Program Repair on Lightweight Local LLMs}}
+\author{
+Tejas Mankeshwar \quad Mitali Sarnaik \quad Riya Palesha \quad Utsav Avaiya \\
+\small CS 520: Software Engineering --- Final Project Report (REPL Track) \\
+\small Repository: \url{https://github.com/TejasMankeshwar/520_SE_Project}
+}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Large language models (LLMs) have advanced automated program repair (APR), yet strong performance concentrates in high-resource languages such as Python and Java while degrading on less-represented languages like Rust, Kotlin, and C. Luo et al.~(ICSE~2026) introduced \textsc{LANTERN}, an iterative cross-language translation and multi-agent refinement framework evaluated on 5,068 xCodeEval defects using 671B-parameter cloud models (DeepSeek-V3). In this project, we first replicate \textsc{LANTERN} under resource-constrained local deployment (\texttt{qwen2.5-coder:1.5b} via Ollama on Apple M2 hardware with a lightweight native \texttt{local\_exec\_eval} server supporting all 11 benchmark languages) and uncover five portability and parsing defects in the original artifact that block execution on small models. Even with a $447\times$ smaller model and $n{=}1$ greedy sampling, \textsc{LANTERN}'s core relative thesis holds: cross-language translation raises \texttt{Pass@1} from $0.00\%$ (Direct) and $11.76\%$ (Random) to $32.00\%$ (Reasoning) across all 11 languages (Mann--Whitney $p{=}0.0110$, Cliff's $\delta{=}0.3200$). Second, we extend \textsc{LANTERN} along three dimensions: (i) supervised Random Forest ($99.70\%$ acc., $100.0\%$ Top-3) and XGBoost ($99.90\%$ acc., $100.0\%$ Top-3) bug-to-language classifiers that prune irrelevant translation targets, (ii) structured prompting strategies (CoT, Few-Shot, Decomposition, Combined), and (iii) an interactive browser Flowchart Dashboard for stage-level inspection. Integrating XGBoost+CoT preserves peak $32.00\%$ \texttt{Pass@1} ($8/25$, solving defects in 7 of 11 languages), cuts mean first-fix convergence latency by $71.6\%$ ($0.25$ vs.\ $0.88$ iterations), achieves the highest early-fix ranking (\texttt{MAP@3} $=0.2800$, \texttt{NDCG@3} $=0.2905$), and reduces token consumption by $16.5\%$ vs.\ unconstrained CoT. On a controlled 3-bug ablation, prompting and ensemble routing double \texttt{Pass@1} from $33.33\%$ to $66.67\%$ while cutting tokens up to $31.7\%$.
+\end{abstract}
+
+\section{Introduction}
+Automated Program Repair (APR) aims to synthesize functional patches for software defects without human intervention \cite{gazzola2018survey,zhang2023survey}. Although LLM-based APR achieves competitive repair rates on popular languages such as Python and Java \cite{xia2023aprllm,xia2024chatrepair}, multilingual benchmarks expose sharp disparities on systems and statically typed languages such as C, Rust, Go, and Kotlin \cite{khan2024xcodeeval}. Luo et al.~\cite{luo2026lantern} address this imbalance in \textsc{LANTERN} by translating a bug from a weak source language into a stronger pivot language, repairing it there, and back-translating the patch. However, \textsc{LANTERN} relies on cloud-scale models (DeepSeek-V3 \cite{liu2024deepseekv3}, Claude 3.5 Sonnet, Qwen2.5-72B) generating $n{=}20$ samples over up to 11 full-language iterations per bug, plus heavyweight Docker evaluation sandboxes.
+
+In practical university, CI/CD, and privacy-sensitive environments, teams frequently deploy compact 1.5B--7B open-weight models locally \cite{hui2024qwen25coder} with strict latency and token budgets. This dual context motivates our replication and extension around six explicit Research Questions (RQs):
+\begin{itemize}
+    \item \textbf{RQ1-R (Cross-Language Effectiveness):} Does cross-language translation improve repair effectiveness over direct in-language repair when scaling down to a local 1.5B model?
+    \item \textbf{RQ2-R (Decision Strategy Efficiency):} How do \textsc{LANTERN}'s \textit{Direct}, \textit{Greedy}, \textit{Random}, \textit{NoHist}, and \textit{Reasoning} decision policies compare in \texttt{Pass@1}, \texttt{MAP@3}, and \texttt{NDCG@3}?
+    \item \textbf{RQ3-R (Reproducibility \& Deviations):} Which engineering defects prevent out-of-the-box execution of \textsc{LANTERN}, and how do absolute metrics deviate under constrained compute?
+    \item \textbf{RQ4 (Supervised Classifier Pruning):} Can Random Forest \cite{breiman2001randomforests} and XGBoost \cite{chen2016xgboost} bug classifiers accurately narrow target-language candidates to reduce token waste and stabilize routing?
+    \item \textbf{RQ5 (Prompt Engineering Impact):} How do structured prompting strategies (Chain-of-Thought \cite{wei2022cot}, Few-Shot, Problem Decomposition, Combined) affect patch accuracy and token efficiency?
+    \item \textbf{RQ6 (Joint ML+Prompt Pipeline \& Observability):} Does combining classifier-pruned routing with structured prompting yield faster convergence, higher early-fix ranking, and lower cost?
+\end{itemize}
+
+\textbf{Summary of Main Findings.} Across 13 evaluated configurations spanning all 11 xCodeEval languages, our results establish: (1) \textbf{RQ1-R/RQ2-R}: Direct repair solves $0/17$ bugs ($0.00\%$), whereas cross-language \textit{Random} ($11.76\%$) and \textit{Reasoning} ($32.00\%$, $8/25$, $p{=}0.0110$, Cliff's $\delta{=}0.32$) recover defects across 7 of 11 languages via cross-language pivots (e.g., C$\rightarrow$Python, Java$\rightarrow$C\#, Kotlin$\rightarrow$Java, PHP$\rightarrow$C++). (2) \textbf{RQ3-R}: Five artifact defects---destructive \texttt{sanitize\_code()} stripping, unbounded generation tokens, Docker lock-in, brittle Java class naming, and JSON parser crashes---blocked reliable local execution until fixed. (3) \textbf{RQ4}: XGBoost ($99.90\%$ accuracy, $99.83\%$ macro-F1) and Random Forest ($99.70\%$ accuracy, $93.07\%$ macro-F1) achieve $100.0\%$ Top-3 coverage across 5,068 bugs. (4) \textbf{RQ5/RQ6}: Unconstrained CoT alone drops \texttt{Pass@1} ($32.00\% \rightarrow 24.00\%$) and slows convergence ($1.00$ avg iter) due to 1.5B budget exhaustion; pairing CoT with XGBoost Top-$K$ pruning restores peak $32.00\%$ \texttt{Pass@1} ($8/25$), cuts convergence latency to $0.25$ iterations ($-71.6\%$ vs.\ Base \textit{Reasoning}), achieves peak \texttt{MAP@3} $=0.2800$ (\texttt{NDCG@3} $=0.2905$), reduces tokens by $16.5\%$ vs.\ CoT ($225{,}596$ vs.\ $270{,}122$), and doubles \texttt{Pass@1} ($33.33\% \rightarrow 66.67\%$) on \texttt{apr\_subset\_3}.
+
+\section{Background and Related Work}
+Classical APR spans search-based, constraint-based, and template-based techniques evaluated on benchmarks such as Defects4J \cite{just2014defects4j,gazzola2018survey}. Learning-based APR reframed repair as neural sequence-to-sequence translation \cite{zhang2023survey}, while recent zero-shot and few-shot LLM methods eliminate task-specific fine-tuning \cite{xia2022less,xia2023aprllm}. Iterative feedback loops substantially boost patch quality: ChatRepair \cite{xia2024chatrepair} conditions follow-up repair turns on prior failing test outputs, RepairAgent \cite{bouzenia2024repairagent} equips an LLM with autonomous debugging tools, and SWE-agent \cite{yang2025sweagent} optimizes agent-computer interfaces for repository-level editing \cite{liu2024agentsurvey}.
+
+Cross-lingual transfer in APR was pioneered by CIRCLE \cite{yuan2022circle} via continual learning across programming languages, and systematically benchmarked at execution level by xCodeEval \cite{khan2024xcodeeval} across 11 languages. Building on xCodeEval and ranking evaluation metrics from recommender systems \cite{jadon2024recsys}, \textsc{LANTERN} \cite{luo2026lantern} avoids fine-tuning by orchestrating four specialized LLM agents---\textit{Decision}, \textit{Translation}, \textit{Repair}, and \textit{Back-Translation}---with historical patch retrieval. However, \textsc{LANTERN} relies heavily on frontier 671B-parameter models like DeepSeek-V3 \cite{liu2024deepseekv3}. Our extension bridges \textsc{LANTERN} to lightweight 1.5B local models (\texttt{Qwen2.5-Coder} \cite{hui2024qwen25coder}) by pairing classical ensemble feature classification (Random Forest \cite{breiman2001randomforests} and XGBoost \cite{chen2016xgboost}) with structured reasoning prompts \cite{wei2022cot} to bound the language search space and stabilize generation quality.
+
+\section{Replication}
+
+\subsection{Replication Methodology}
+We replicate Luo et al.~\cite{luo2026lantern} using their published multi-agent pipeline codebase and the xCodeEval Compact Set ($5{,}068$ defects spanning 11 languages: C, C\#, C++, Go, Java, JavaScript, Kotlin, PHP, Python, Ruby, and Rust) \cite{khan2024xcodeeval}. All LLM inference runs locally on an Apple Silicon MacBook Air (M2, 8\,GB RAM / 5.3\,GiB Metal GPU ceiling) via Ollama serving \texttt{qwen2.5-coder:1.5b} over its OpenAI-compatible HTTP endpoint (\texttt{http://localhost:11434/v1}).
+
+\textbf{Stratified Subsets and Evaluation Protocol.} Because executing 5,068 problems over 11 iterations with $n{=}20$ samples requires datacenter compute unavailable locally, we constructed stratified subsets via \texttt{replication/scripts/create\_subset.py} across all 11 languages, backed by local native toolchains in \texttt{local\_exec\_eval.py} (\texttt{gcc}, \texttt{g++}, \texttt{python3}, \texttt{node}, \texttt{ruby}, \texttt{javac}, \texttt{go}, \texttt{rustc}, \texttt{kotlinc}, \texttt{php}, and \texttt{mcs}/\texttt{mono}):
+\begin{itemize}
+    \item \textbf{\texttt{apr\_subset\_22} (Batch A, $n{=}17$ validated; Batch B, $n{=}25$ validated):} Initialized first at 2 bugs/language (22 sampled; 17 non-empty bugs entered \texttt{eval\_apr\_val\_execeval} for \textit{Direct}, \textit{Greedy}, \textit{NoHist}, and \textit{Random}) and expanded to 3 bugs/language (33 sampled; 25 non-empty bugs validated across all 11 languages after \texttt{eval\_apr} filtered 8 empty/\texttt{None} source records) for \textit{Reasoning} and all extensions.
+    \item \textbf{\texttt{apr\_subset\_3} ($n{=}3$):} A compact 3-bug diagnostic subset containing one bug each in C, C++, and Python to isolate prompting and classifier gains at low turnaround cost.
+\end{itemize}
+Matching \textsc{LANTERN}, we evaluate \texttt{Pass@1} ($n{=}1$, temperature $0.2$) across Iteration~0 (direct initial repair) plus up to $T{=}3$ cross-language refinement iterations, alongside Information Retrieval ranking metrics (\texttt{MAP@3}, \texttt{NDCG@3}, \texttt{F1@3}) \cite{jadon2024recsys} over both pure translation cycles (Iter~1--3) and end-to-end early resolution (Iter~0--2).
+
+\textbf{Defect Fixes Required for Artifact Execution.} Running the original \textsc{LANTERN} repository locally exposed five blocking issues that we fixed without altering its core multi-agent logic:
+\begin{enumerate}
+    \item \textit{Docker Sandbox Replacement:} Replaced external Docker ExecEval dependencies with a native Flask execution server (\texttt{local\_exec\_eval.py} on port \texttt{5005}) enforcing a 5-second timeout and supporting dynamic Java \texttt{public class} filename extraction and C math linking (\texttt{-lm}).
+    \item \textit{Destructive Markdown Sanitization Bug:} The original parser applied \texttt{.lstrip("c")} and similar prefix strips on extracted markdown blocks, corrupting valid C code (turning \texttt{\#include} or \texttt{char} into syntax errors). We centralized regex-only fence extraction in \texttt{LANTERN/middleware/\allowbreak code\_utils.py}.
+    \item \textit{Unbounded Token Generation:} Local Ollama inference stalled on degenerate repetition loops. We enforced explicit bounds (\texttt{max\_tokens=1024} in \texttt{decide.py}; \texttt{2048} in \texttt{gen\_apr.py}, \texttt{translate.py}, and \texttt{back\_translate.py}).
+    \item \textit{Decision JSON Fragility \& Stale \texttt{vec\_db}:} When the 1.5B model failed to emit valid JSON in \texttt{decide.py}, the coordinator crashed with \texttt{KeyError}; similarly, cached \texttt{vec\_db} embeddings lacked UIDs on new subsets. We added automatic \texttt{vec\_db} index rebuilds on cache misses and deterministic fallback language selection.
+    \item \textit{Python Environment Pinning:} Configured \texttt{run\_replication.py} to explicitly pin and invoke the project virtual environment (\texttt{.venv}) Python interpreter consistently across strategies.
+\end{enumerate}
+
+\subsection{Replication Results}
+Table~\ref{tab:replication_results} summarizes the replicated baseline strategies alongside the original DeepSeek-V3 reference findings from Luo et al.~\cite{luo2026lantern}.
+
+\begin{table}[t]
+\centering
+\caption{Replicated \textsc{LANTERN} baselines on \texttt{qwen2.5-coder:1.5b} ($n{=}1$, 3 iterations) vs.\ original paper context \cite{luo2026lantern}. Iter~0--2 metrics reflect early resolution speed; Iter~1--3 matches post-translation ranking.}
+\label{tab:replication_results}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+\textbf{Strategy (Subset)} & \textbf{$n$} & \textbf{Fixed} & \textbf{Pass@1} & \textbf{MAP@3 (0--2)} & \textbf{MAP@3 (1--3)} & \textbf{Avg Iter} \\
+\midrule
+\textit{Direct} (\texttt{apr\_subset\_22} A) & 17 & 0 & 0.00\% & 0.0000 & 0.0000 & --- \\
+\textit{Greedy} (\texttt{apr\_subset\_22} A) & 17 & 1 & 5.88\% & 0.0000 & 0.0196 & 3.00 \\
+\textit{NoHist} (\texttt{apr\_subset\_22} A) & 17 & 1 & 5.88\% & 0.0294 & 0.0588 & 1.00 \\
+\textit{Random} (\texttt{apr\_subset\_22} A) & 17 & 2 & 11.76\% & 0.0490 & 0.0882 & 1.50 \\
+\textit{Reasoning} (\texttt{apr\_subset\_22} B) & 25 & \textbf{8} & \textbf{32.00\%} & \textbf{0.2133} & \textbf{0.1167} & \textbf{0.88} \\
+\textit{Base} (\texttt{short\_3}) & 3 & 1 & 33.33\% & 0.3333 & 0.0000 & 0.00 \\
+\midrule
+\multicolumn{7}{@{}p{0.97\textwidth}@{}}{\footnotesize \textit{Original Paper Reference (DeepSeek-V3 671B, $N{=}5{,}068$, Pass@10, $n{=}20$, 11 iters):} Rust $+22.09\%$, Go $+11.31\%$, MAP@k $1.00 \rightarrow 0.938$, NDCG@k $1.00$, Reasoning avg path $2.52$ vs.\ Greedy $2.98$ (MWW $p{=}0.0126$, Cliff's $\delta{=}0.64$).} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\textbf{Comparison and Interpretation of Deviations.} Every baseline exhibits lower absolute \texttt{Pass@1} ($0\%$--$32.00\%$) than Luo et al.'s DeepSeek-V3 \texttt{Pass@10} benchmarks ($65\%$--$95\%+$). Three factors explain why this deviation is both expected and informative rather than an artifact error:
+\begin{enumerate}
+    \item \textit{Model Capacity ($447\times$ Gap) and Sampling Budget ($n{=}1$ vs.\ $n{=}20$):} \texttt{qwen2.5-coder:1.5b} has limited multi-hop algorithmic synthesis capacity compared to 671B DeepSeek-V3 and generates a single candidate patch rather than 20 independent trials per iteration.
+    \item \textit{Reduced Iteration Horizon ($T{=}3$ vs.\ $T{=}11$):} Limiting cross-language refinement to 3 iterations keeps local compute tractable while restricting the total number of pivot attempts per unsolved defect.
+    \item \textit{Confirmation of Core Relative Thesis:} Crucially, despite absolute compression, \textbf{\textsc{LANTERN}'s central hypothesis transfers cleanly to 1.5B local models}. \textit{Direct} repair solves $0/17$ bugs ($0.00\%$), whereas iterative cross-language translation unlocks genuine defect repairs across every iterative policy: \textit{Greedy} fixes C bug \texttt{2cf9b101} at Iter~3 via \texttt{C\#$\rightarrow$C++}, \textit{Random} fixes Python \texttt{427e7dcc} via \texttt{C} and C via \texttt{PHP}, and \textit{Reasoning} achieves \textbf{32.00\% Pass@1} ($8/25$, solving defects in 7 of 11 languages, $p{=}0.0110$ vs.\ \textit{Direct}), including cross-language rescues \texttt{Java$\rightarrow$C\#}, \texttt{C$\rightarrow$Python}, \texttt{Kotlin$\rightarrow$Java} (\texttt{6a4c7d8b}, Iter~1), and \texttt{PHP$\rightarrow$C++} (\texttt{e70dac77}, Iter~3). Note also that \textit{Random} outperforming \textit{Greedy} ($11.76\%$ vs.\ $5.88\%$) aligns directly with Luo et al.'s RQ1.1 finding.
+\end{enumerate}
+
+\section{Extension}
+
+\subsection{Extension Methodology}
+To overcome the 1.5B decision bottleneck---specifically slow convergence, malformed JSON reasoning, and wasted translations into weak languages---we designed and integrated three complementary extensions on top of \textsc{LANTERN} (illustrated in Figure~\ref{fig:architecture}):
+
+\begin{figure}[t]
+\centering
+\resizebox{\textwidth}{!}{%
+\begin{tikzpicture}[
+    node distance=0.45cm and 0.65cm,
+    box/.style={rectangle,rounded corners=3pt,draw=black!80,thick,minimum height=1.0cm,minimum width=2.45cm,align=center,font=\small\sffamily},
+    ext/.style={box,fill=green!12,draw=green!50!black},
+    base/.style={box,fill=blue!10,draw=blue!50!black},
+    ui/.style={box,fill=orange!12,draw=orange!60!black},
+    arr/.style={-{Stealth[length=2.3mm]},thick,draw=black!75}
+]
+\node[base] (bug) {\textbf{Bug Input}\\xCodeEval Defect\\+ Test Trace};
+\node[ext,right=of bug] (feat) {\textbf{14-D Featurizer}\\AST/Token Cues\\+ Problem Tags};
+\node[ext,right=of feat] (clf) {\textbf{ML Bug Classifier}\\Random Forest / XGBoost\\Top-$K$ Pruning ($K{=}3$)};
+\node[ext,right=of clf] (prompt) {\textbf{Prompt Engine}\\6 Strategies\\(CoT / Few-Shot / Comb.)};
+\node[base,right=of prompt] (agent) {\textbf{Repair \& Trans Agents}\\Ollama 1.5B ($T{=}3$)\\Regex \texttt{sanitize\_code}};
+\node[ui,below=0.65cm of agent] (eval) {\textbf{Local ExecEval}\\11 Languages (:5005)\\5s Timeout Sandbox};
+\node[ui,below=0.65cm of clf] (dash) {\textbf{Flowchart Web UI}\\Stage Inspector (:8080)\\Line-by-Line \texttt{+}/\texttt{-} Diffs};
+
+\draw[arr] (bug) -- (feat);
+\draw[arr] (feat) -- (clf);
+\draw[arr] (clf) -- (prompt);
+\draw[arr] (prompt) -- (agent);
+\draw[arr] (agent) -- (eval);
+\draw[arr] (eval.west) -| node[pos=0.22,above,font=\scriptsize\sffamily]{Fail feedback (Iter $+1$)} (prompt.south);
+\draw[arr,dashed] (eval) -- (dash);
+\draw[arr,dashed] (clf.south) -- (dash.north);
+\end{tikzpicture}
+}
+\caption{Extended \textsc{LANTERN} architecture combining supervised ML Top-$K$ target pruning, structured prompting strategies, native \texttt{local\_exec\_eval} validation, and our interactive Pipeline Flowchart Web UI.}
+\label{fig:architecture}
+\end{figure}
+
+\textbf{1. Supervised Bug-to-Language Classifiers (RQ4).} In \texttt{LANTERN/analyzer/\allowbreak bug\_classifier.py} and \texttt{replication/scripts/\allowbreak train\_classifier.py}, we extract a 14-dimensional feature representation for each defect: character length, line count, syntactic structural indicators (loops, conditionals, arrays/pointers, recursion, memory/pointer ops), source \texttt{lang\_cluster}, problem difficulty, and semantic Codeforces tags (numerical, string, dynamic programming, graph, math/geometry). Using an 80/20 stratified train/test split across all $5{,}068$ xCodeEval bugs augmented with observed repair traces across 7 target clusters (C, C\#, C++, Java, JavaScript, PHP, Python), we train 300-tree \textbf{Random Forest} \cite{breiman2001randomforests} and \textbf{XGBoost} \cite{chen2016xgboost} classifiers. At inference time in \texttt{decide.py}, the classifier predicts Top-$K$ ($K{=}3$) candidate target languages and injects their calibrated probability ranking directly into the Decision prompt, while supplying a deterministic Top-1 fallback whenever the 1.5B model fails JSON parsing.
+
+\textbf{2. Structured Prompting Framework (RQ5).} In \texttt{LANTERN/middleware/\allowbreak prompt\_strategies.py}, we implement six modular prompting strategies selectable at runtime: \texttt{baseline}, \texttt{cot} (step-by-step root-cause and edge-case reasoning \cite{wei2022cot}), \texttt{few\_shot} (paired defect/fix exemplars), \texttt{role} (domain-expert persona), \texttt{decomposition} (explicit sub-task breakdown), and \texttt{combined} (role + CoT + edge-case verification). To investigate \textbf{RQ6}, we compose classifier pruning with CoT (\texttt{clf\_xgb\_prompt\_cot\_reasoning}, \texttt{clf\_rf\_prompt\_cot\_reasoning}) and ensemble voting with Combined prompting (\texttt{clf\_ensemble\_prompt\_combined\_reasoning}).
+
+\textbf{3. Interactive Pipeline Flowchart Dashboard.} To turn opaque multi-agent JSON logs into actionable debugging insight, we built \texttt{replication/scripts/web\_dashboard.py} (port \texttt{8080}), rendering each bug's execution trace as an interactive stage-by-stage flowchart (Initial Eval $\rightarrow$ Classifier Ranking $\rightarrow$ Decision $\rightarrow$ Translation $\rightarrow$ Repair $\rightarrow$ Back-Translation $\rightarrow$ Re-Eval) with unified line-by-line \texttt{+}/\texttt{-} code diffs.
+
+\subsection{Extension Results}
+
+\textbf{Offline Classifier Validation (RQ4).} Evaluated on the held-out $20\%$ stratified xCodeEval split ($N{=}5{,}068$), both models achieve near-ceiling ranking coverage across all 7 target clusters (Figure~\ref{fig:clf_sub3}a): \textbf{XGBoost} attains \textbf{99.90\% accuracy}, \textbf{99.83\% macro-F1}, and \textbf{100.00\% Top-3 accuracy}, outperforming \textbf{Random Forest} (\textbf{99.70\% accuracy}, \textbf{93.07\% macro-F1}, \textbf{100.00\% Top-3 accuracy}) primarily on minority language clusters. Crucially, $100.0\%$ Top-3 accuracy guarantees that pruning candidate sets from 11 languages down to $K{=}3$ never eliminates the true structural language class while preventing the LLM Decision agent from guessing weak or unrelated pivots.
+
+\begin{table}[t]
+\centering
+\caption{End-to-end comparison across \texttt{apr\_subset\_22} Batch B ($n{=}25$, all 11 languages) and \texttt{apr\_subset\_3} ($n{=}3$). Clean single-run token totals enable direct efficiency comparison.}
+\label{tab:extension_results}
+\footnotesize
+\setlength{\tabcolsep}{4.0pt}
+\begin{tabular}{@{}lccccccc@{}}
+\toprule
+\textbf{Configuration} & \textbf{Fixed} & \textbf{Pass@1} & \textbf{MAP@3} & \textbf{NDCG@3} & \textbf{MAP@3} & \textbf{Avg} & \textbf{Total} \\
+ & \textbf{($n$)} & & \textbf{(0--2)} & \textbf{(0--2)} & \textbf{(1--3)} & \textbf{Iter} & \textbf{Tokens} \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel A: Full 11-Language Evaluation (\texttt{apr\_subset\_22} Batch B, $n{=}25$)}} \\
+Base \textit{Reasoning} & \textbf{8} (25) & \textbf{32.00\%} & 0.2133 & 0.2305 & 0.1167 & 0.88 & 254,755$^\dagger$ \\
+\textit{CoT + Reasoning} & 6 (25) & 24.00\% & 0.1533 & 0.1652 & 0.0733 & 1.00 & 270,122 \\
+\textit{RF + CoT + Reasoning} & 7 (25) & 28.00\% & 0.2000 & 0.2209 & \textbf{0.1600} & 0.57 & 228,735 \\
+\textit{XGB + CoT + Reasoning} & \textbf{8} (25) & \textbf{32.00\%} & \textbf{0.2800} & \textbf{0.2905} & 0.0800 & \textbf{0.25} & \textbf{225,596}$^\ddagger$ \\
+\midrule
+\multicolumn{8}{l}{\textit{Panel B: Controlled 3-Bug Ablation (\texttt{apr\_subset\_3}, $n{=}3$)}} \\
+Base (\texttt{short\_3}) & 1 (3) & 33.33\% & 0.3333 & 0.3333 & 0.0000 & 0.00 & 12,543 \\
+\textit{Few-Shot + Direct} & \textbf{2} (3) & \textbf{66.67\%} & 0.5000 & 0.5436 & \textbf{0.3333} & 0.50 & \textbf{8,567} \\
+\textit{Decomposition + Greedy} & \textbf{2} (3) & \textbf{66.67\%} & 0.3333 & 0.3333 & 0.1111 & 1.50 & 17,047 \\
+\textit{Combined + Reasoning} & \textbf{2} (3) & \textbf{66.67\%} & 0.4444 & 0.5000 & 0.1667 & 1.00 & 20,273 \\
+\textit{Ensemble + Combined + Reas.} & \textbf{2} (3) & \textbf{66.67\%} & \textbf{0.6667} & \textbf{0.6667} & 0.0000 & \textbf{0.00} & 14,843 \\
+\bottomrule
+\multicolumn{8}{@{}l@{}}{\scriptsize $^\dagger$Aggregated over the 25 Batch B bugs. $^\ddagger$Lowest CoT-family cost ($-16.5\%$ vs.\ CoT alone).}
+\end{tabular}
+\end{table}
+
+\textbf{Prompting Without vs.\ With Classifier Guidance (RQ5 \& RQ6).} Table~\ref{tab:extension_results} and Figures~\ref{fig:apr22_pass}--\ref{fig:lang_heat} reveal a critical interaction on \texttt{qwen2.5-coder:1.5b}:
+\begin{itemize}
+    \item \textit{CoT Alone Over-Consumes 1.5B Budget:} Adding free-form CoT prompting without classifier constraints (\textit{CoT+Reasoning}) drops \texttt{Pass@1} from $32.00\%$ ($8/25$) to $24.00\%$ ($6/25$, losing C bug \texttt{2cf9b101} and one Kotlin fix), degrades \texttt{MAP@3 (0--2)} to $0.1533$, slows mean convergence to $1.00$ iterations, and inflates cost to $270{,}122$ tokens. Because 1.5B models expend completion capacity on verbose intermediate explanations, unguided translation choices drift toward unhelpful languages.
+    \item \textit{Classifier Pruning Restores Accuracy While Accelerating Convergence:} Integrating Top-3 classifier constraints (\textit{XGB+CoT} and \textit{RF+CoT}) restores repair coverage ($8/25 = 32.00\%$ for \textit{XGB+CoT}; $7/25 = 28.00\%$ for \textit{RF+CoT}) while dramatically speeding up resolution. \textbf{XGBoost+CoT} solves 6 defects immediately at Iteration~0 (C, C\#, Go, Java, Kotlin, PHP) and pivots Python (\texttt{73531297}) via \textbf{C++} and PHP (\texttt{18e08f2a}) via \textbf{Python} at Iteration~1, lowering mean convergence latency from $0.88$ iterations (Base \textit{Reasoning}) to \textbf{0.25 iterations} ($-71.6\%$ latency) and peaking at \textbf{\texttt{MAP@3} $=0.2800$}, \textbf{\texttt{NDCG@3} $=0.2905$}, and \textbf{\texttt{F1@3} $=0.1600$}. \textbf{Random Forest+CoT} achieves the highest post-translation ranking (\textbf{\texttt{MAP@3 (Iter 1--3)} $=0.1600$} vs.\ $0.1167$ in Base \textit{Reasoning}), resolving Python, Kotlin, C, and PHP via cross-language pivots in Iter~1 with mean convergence at $0.57$ iterations.
+    \item \textit{Token Cost Savings:} Compared against unconstrained \textit{CoT+Reasoning} ($270{,}122$ tokens across $289$ calls), \textit{RF+CoT} consumes \textbf{228,735 tokens ($-15.3\%$)} across $257$ calls and \textit{XGB+CoT} consumes \textbf{225,596 tokens ($-16.5\%$)} across $251$ calls because early resolution terminates iterative loops sooner.
+\end{itemize}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig1_apr22_pass_and_convergence.pdf}
+\caption{(a) Replicated and extended \texttt{Pass@1} across all 11 xCodeEval languages ($n{=}17$ and $n{=}25$); (b) Mean first-fix iteration on solved bugs in Batch B showing $71.6\%$ faster convergence under XGBoost+CoT.}
+\label{fig:apr22_pass}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig2_ranking_and_tokens.pdf}
+\caption{(a) Early-fix ranking quality (\texttt{MAP@3}, \texttt{NDCG@3}, \texttt{F1@3} over Iter~0--2); (b) Exact token breakdown on identical 25-bug runs showing up to $16.5\%$ token savings when pairing RF/XGBoost pruning with CoT.}
+\label{fig:ranking_tokens}
+\end{figure}
+
+\textbf{Controlled Subset Ablation (\texttt{apr\_subset\_3}).} On the focused 3-bug ablation (Table~\ref{tab:extension_results}, Panel~B; Figure~\ref{fig:clf_sub3}b), Base \textsc{LANTERN} (\texttt{short\_3}) solves $1/3$ bugs ($33.33\%$, Python only, $12{,}543$ tokens). Every prompting upgrade doubles \texttt{Pass@1} to \textbf{66.67\% ($2/3$)} by resolving C bug \texttt{2cf9b101} via distinct strategies: \textit{Few-Shot Direct} repairs it natively in Iter~1 using only \textbf{8,567 tokens ($-31.7\%$ vs.\ Base)}; \textit{Decomposition+Greedy} repairs via \texttt{C\# $\rightarrow$ C++} in Iter~3; \textit{Combined+Reasoning} repairs via \texttt{JavaScript $\rightarrow$ Java} in Iter~2; and \textbf{\textit{Ensemble+Combined+Reasoning}} fixes both C and Python immediately in \textbf{Iteration~0} (\texttt{MAP@3} $=0.6667$, \texttt{NDCG@3} $=0.6667$, \texttt{Avg Iter} $=0.00$) while reducing tokens by \textbf{26.8\%} relative to \textit{Combined+Reasoning} alone ($14{,}843$ vs.\ $20{,}273$ tokens).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_classifier_and_subset3.pdf}
+\caption{(a) Held-out $20\%$ validation metrics for 300-tree RF and XGBoost classifiers ($N{=}5{,}068$); (b) Controlled 100\%-compilable \texttt{apr\_subset\_3} ablation demonstrating doubled \texttt{Pass@1} ($33.3\% \rightarrow 66.7\%$) and peak ranking under Ensemble+Combined routing.}
+\label{fig:clf_sub3}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.94\textwidth]{figures/fig4_language_heatmap.pdf}
+\caption{Per-language repair matrix across all 11 xCodeEval clusters ($n{=}25$), showing solved defects in 7 of 11 languages under \textit{Base Reasoning} and \textit{XGB+CoT}.}
+\label{fig:lang_heat}
+\end{figure}
+
+\textbf{Non-Parametric Significance Testing.} Using two-sided Mann--Whitney $U$ tests \cite{mann1947mwu} and Cliff's $\delta$ \cite{cliff1993dominance} (Table~\ref{tab:stats}), \textit{Reasoning} and \textit{XGB+CoT} significantly outperform \textit{Direct} ($p{=}0.0110 < 0.05$, Cliff's $\delta{=}+0.3200$, one-sided early-fix speed $p{=}0.0057$). On $n{=}25$ within-batch comparisons, \textit{XGB+CoT} shows positive speed and accuracy effect sizes over \textit{CoT} alone ($\delta{=}+0.1056$ speed, $\delta{=}+0.0800$ pass), while \textit{Ensemble+Combined} yields a medium effect ($\delta{=}+0.3333$) on \texttt{apr\_subset\_3}; sub-group $p$-values remain $>0.05$ due to modest $n \in \{3, 17, 25\}$.
+
+\begin{table}[t]
+\centering
+\caption{Non-parametric Mann--Whitney $U$ and Cliff's $\delta$ comparisons across \texttt{Pass@1} and Early-Fix Speed Score ($4 - \text{fix\_iter}$ if fixed else $0$).}
+\label{tab:stats}
+\small
+\setlength{\tabcolsep}{4.5pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+\textbf{Comparison Pair} & \textbf{Pass} & \textbf{Pass $p$} & \textbf{Speed $p$} & \textbf{Cliff's} & \textbf{Interpretation} \\
+ & \textbf{$U$} & \textbf{(2-sided)} & \textbf{(1-sided)} & \textbf{$\delta$} & \\
+\midrule
+\textit{Random} ($n{=}17$) vs.\ \textit{Direct} ($n{=}17$) & 161.5 & 0.1633 & 0.0818 & $+0.1176$ & Translation $>$ Direct \\
+\textit{Reasoning} ($n{=}25$) vs.\ \textit{Direct} ($n{=}17$) & 280.5 & \textbf{0.0110} & \textbf{0.0058} & $+0.3200$ & Significant gain \\
+\textit{XGB+CoT} ($n{=}25$) vs.\ \textit{Direct} ($n{=}17$) & 280.5 & \textbf{0.0110} & \textbf{0.0057} & $+0.3200$ & Significant + fastest \\
+\textit{XGB+CoT} vs.\ \textit{CoT} ($n{=}25$) & 337.5 & 0.5411 & 0.2118 & $+0.0800$ & Speedup + $-16.5\%$ tok \\
+\textit{Ensemble+Comb.} vs.\ \textit{short\_3} ($n{=}3$) & 6.0 & 0.6193 & 0.3096 & $+0.3333$ & Medium effect, $2\times$ pass \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Discussion, Threats to Validity, and Lessons Learned}
+
+\textbf{Implications for Resource-Constrained APR.} Our findings demonstrate that architectural modularity---pruning candidate choices via cheap supervised models ($<1$\,ms inference) before calling an LLM---offers a strong alternative to brute-force model scaling. While unconstrained Chain-of-Thought helps on larger models \cite{wei2022cot}, on a 1.5B model it can dilute decision precision unless paired with explicit candidate narrowing from RF/XGBoost.
+
+\textbf{Threats to Validity.}
+\begin{itemize}
+    \item \textit{Internal Validity:} Subsets \texttt{apr\_subset\_22} Batch~A ($n{=}17$) and Batch~B ($n{=}25$) were sampled across two snapshots (2 vs.\ 3 bugs/language, with 8 empty records filtered during \texttt{eval\_apr}); furthermore, \texttt{reasoning/} accumulated earlier logs prior to isolated token accounting. We mitigated this by evaluating Batch~A baselines against Batch~A, comparing Batch~B extensions against Batch~B over matched bug UIDs, and providing the controlled \texttt{apr\_subset\_3} ablation.
+    \item \textit{External Validity:} Running a 1.5B parameter model at $n{=}1$ on competitive programming tasks (xCodeEval) does not guarantee identical effect sizes on multi-file repository benchmarks (e.g., SWE-bench \cite{yang2025sweagent}) or frontier models.
+    \item \textit{Construct Validity:} Our supervised classifiers were trained to predict ground-truth language characteristics rather than direct per-language empirical repair probability matrices; training on empirical fix-success matrices across all 11 languages is an immediate next step. Also, single-sample \texttt{Pass@1} ($n{=}1$) understates ceiling repair potential compared to multi-sample \texttt{Pass@10} ($n{=}20$).
+\end{itemize}
+
+\textbf{Lessons Learned from Replication.}
+(1) \textit{What Worked Well:} \textsc{LANTERN}'s decoupled coordinator/evaluator JSONL pipeline made it straightforward to swap OpenAI endpoints for local Ollama and inject custom classifier/prompt hooks cleanly.
+(2) \textit{What Was Difficult:} Environment portability (missing Docker ExecEval binaries on Apple Silicon), silent data quality edge cases (8 empty/None source bugs causing downstream crashes), and destructive string sanitization (\texttt{lstrip("c")}) cost significant debugging effort before baseline numbers stabilized.
+(3) \textit{Recommendations for Artifact Authors:} Publish lightweight Docker-free execution shims, strictly avoid prefix-based string stripping for code fence parsing, specify explicit \texttt{max\_tokens} defaults, guard retrieval lookups against empty/unindexed UIDs, and separate cumulative run folders by timestamped run IDs rather than appending onto shared strategy directories.
+
+\section{Replication Package}
+Every experiment, table, statistical test, and figure in this report is reproducible from our public repository:
+\begin{center}
+\url{https://github.com/TejasMankeshwar/520_SE_Project}
+\end{center}
+Branch \texttt{main} contains the base paper replication; branch \texttt{promptingTechniques} contains the Random Forest/XGBoost classifiers, six prompting strategies, interactive Flowchart Dashboard, and report generation pipeline.
+
+\textbf{Setup and Reproduction Steps:}
+\begin{enumerate}\raggedright
+    \item \textit{Dependencies \& Model:} Create a Python 3.11 virtual environment, install dependencies (\texttt{pip install -r replication/\allowbreak requirements.txt} plus \texttt{scikit-learn}, \texttt{xgboost}, \texttt{matplotlib}, \texttt{scipy}), install Ollama, and pull \texttt{qwen2.5-coder:1.5b}.
+    \item \textit{Train Classifiers:} Run \texttt{python replication/\allowbreak scripts/\allowbreak train\_\allowbreak classifier.py} to produce \texttt{bug\_\allowbreak classifier\_\allowbreak rf.joblib}, \texttt{bug\_\allowbreak classifier\_\allowbreak xgb.joblib}, \texttt{featurizer.joblib}, and \texttt{classifier\_\allowbreak metrics.json} under \texttt{replication/models/}.
+    \item \textit{Start Native Sandbox \& UI:} Launch \texttt{python replication/\allowbreak scripts/\allowbreak local\_\allowbreak exec\_\allowbreak eval.py} (port \texttt{5005}) and optionally \texttt{python replication/\allowbreak scripts/\allowbreak web\_\allowbreak dashboard.py} (port \texttt{8080}).
+    \item \textit{Run Pipelines:} Execute baseline or extended runs (\texttt{apr\_\allowbreak subset\_\allowbreak 22}, \texttt{apr\_\allowbreak subset\_\allowbreak 3}) via \texttt{python replication/\allowbreak scripts/\allowbreak run\_\allowbreak replication.py} with \texttt{-{-}strategy}, \texttt{-{-}prompt\_strategy}, and \texttt{-{-}classifier} flags (artifacts saved in \texttt{replication/results/}).
+    \item \textit{Regenerate Report Artifacts:} Run \texttt{python3 replication/\allowbreak scripts/\allowbreak generate\_\allowbreak report\_\allowbreak artifacts.py} to update \texttt{report/\allowbreak metrics\_\allowbreak summary.json} and Figures~\ref{fig:apr22_pass}--\ref{fig:lang_heat}, then compile \texttt{report/\allowbreak CS520\_\allowbreak Final\_\allowbreak Report.tex} with \texttt{pdflatex} and \texttt{bibtex}.
+\end{enumerate}
+
+\clearpage
+\bibliographystyle{plain}
+\bibliography{references}
+
+\clearpage
+\appendix
+\section{Team Contributions Statement}
+All four team members contributed substantively to the replication, extension, evaluation, and reporting phases of this project:
+
+\begin{itemize}\raggedright
+    \item \textbf{Tejas Mankeshwar:} Designed and implemented the structured prompting framework (\texttt{LANTERN/middleware/\allowbreak prompt\_strategies.py}: \texttt{baseline}, \texttt{cot}, \texttt{few\_shot}, \texttt{role}, \texttt{decomposition}, \texttt{combined}), tuned local Ollama LLM configuration and bounded \texttt{max\_tokens} limits across generation modules, resolved regex code sanitization defects (\texttt{code\_utils.py}), built the interactive Pipeline Flowchart \& Diff Inspector Web UI (\texttt{web\_dashboard.py}), executed the integrated prompting+classifier evaluation pipelines, and compiled the final report artifacts and figures.
+    \item \textbf{Mitali Sarnaik:} Designed the 14-dimensional static bug and problem-tag feature extractor (\texttt{LANTERN/analyzer/bug\_classifier.py}) and collaborated on training, cross-validating, and integrating the Random Forest and XGBoost target-language classifiers into \texttt{decide.py} alongside fallback JSON recovery logic and the \texttt{RQ4/RQ6} classifier methodology.
+    \item \textbf{Riya Palesha:} Collaborated with Mitali Sarnaik on designing, training, and benchmarking the Random Forest and XGBoost classifiers (\texttt{replication/\allowbreak scripts/\allowbreak train\_\allowbreak classifier.py}, \texttt{classifier\_\allowbreak metrics.json}: $99.70\%$ / $99.90\%$ accuracy, $100.0\%$ Top-3 coverage), validating candidate-pruning behavior across \texttt{apr\_subset\_22} and \texttt{apr\_subset\_3}, and analyzing token/convergence efficiency gains.
+    \item \textbf{Utsav Avaiya:} Led the replication of the base \textsc{LANTERN} research paper prototype on the \texttt{main} branch, including stratified xCodeEval subset generation (\texttt{create\_subset.py}), local execution sandbox setup (\texttt{local\_exec\_eval.py}), baseline strategy orchestration (\textit{Direct}, \textit{Greedy}, \textit{Random}, \textit{NoHist}, \textit{Reasoning}), and baseline vs.\ DeepSeek-V3 deviation analysis.
+\end{itemize}
+
+\end{document}

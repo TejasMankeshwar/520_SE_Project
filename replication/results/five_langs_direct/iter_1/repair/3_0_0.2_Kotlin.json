@@ -1,0 +1,65 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-854",
+        "object": "chat.completion",
+        "created": 1797211841,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "Here is the fixed Kotlin code without any description or extra tokens:\n\n```kotlin\nimport kotlin.math.*\n\nfun main(arg: Array<String>) {\n    val (hours, mins) = readLine().split(\" \").map { x -> x.toInt() }\n    val (H, delta, cost, N) = readLine().split(\" \").map { x -> x.toDouble() }\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n        val resNow = buyNow(H, cost.toDouble(), N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef: Double = H / N\n    var bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n    return (bulki * cost).toDouble()\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 699,
+            "prompt_tokens_details": {
+                "cached_tokens": 22
+            },
+            "completion_tokens": 285,
+            "total_tokens": 984
+        },
+        "prompt": "Fix a buggy program written in Kotlin language to solve the following programming problem:\nDescription: Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?\nInput Specification: The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.\nOutput Specification: Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.\n\nSample Input:\n[\nSample Output:\n[\n\nSample Input:\n\"\nSample Output:\n\"\n\nSample Input:\n1\nSample Output:\nE\n\nSample Input:\n\"\nSample Output:\nh\n\nSample Input:\n,\nSample Output:\na\n\nSample Input:\n \nSample Output:\nb\n\nSample Input:\n\"\nSample Output:\n\"\n\nSample Input:\n2\nSample Output:\n,\n\nSample Input:\n\"\nSample Output:\n \n\nSample Input:\n]\nSample Output:\n\"\n\nNotes: NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.\nTake input from standard input and output to standard output\n\nHere is the code with a bug of RUNTIME_ERROR:\n\nimport kotlin.math.*\nfun main(arg: Array<String>){\n\tval (hours, mins)  = readLine().toString().split(\" \").map {x -> x.toInt()}\n\tval (H, delta, cost, N)  = readLine().toString().split(\" \").map {x -> x.toDouble()}\n\tval currMins = hours * 60 + mins\n\tval deltaMins = 1200 - currMins\n\tif (deltaMins <= 0){\n\t\tprintln(buyNow(H, cost, N))\n\t}else{\n\t\tval resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n\t\tval resNow = buyNow(H, cost.toDouble(), N)\n\t\tval res = if(resSale < resNow) resSale else resNow\n\t\tprintln(res)\n\t}\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double{\n\tval bulkiDef: Double = H / N\n\tvar bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n\treturn (bulki * cost).toDouble()\n}\n\nProvide the fixed Kotlin code without any description or extra tokens.\n\nFixed source code:"
+    },
+    "source_data": {
+        "delete_cnt": 8,
+        "fix_code_uid": "",
+        "difficulty": 800,
+        "replace_cnt": 9,
+        "fix_ops_cnt": 19,
+        "prob_desc_output_spec": "Output \"Mahmoud\" (without quotes) if Mahmoud wins and \"Ehab\" (without quotes) otherwise.",
+        "apr_id": "ac2dc4be2d05d709722ae9aadce585e1",
+        "bug_source_code": "import kotlin.math.*\nfun main(arg: Array<String>){\n\tval (hours, mins)  = readLine().toString().split(\" \").map {x -> x.toInt()}\n\tval (H, delta, cost, N)  = readLine().toString().split(\" \").map {x -> x.toDouble()}\n\tval currMins = hours * 60 + mins\n\tval deltaMins = 1200 - currMins\n\tif (deltaMins <= 0){\n\t\tprintln(buyNow(H, cost, N))\n\t}else{\n\t\tval resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n\t\tval resNow = buyNow(H, cost.toDouble(), N)\n\t\tval res = if(resSale < resNow) resSale else resNow\n\t\tprintln(res)\n\t}\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double{\n\tval bulkiDef: Double = H / N\n\tvar bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n\treturn (bulki * cost).toDouble()\n}",
+        "prob_desc_input_spec": "The only line contains an integer n (1\u2009\u2264\u2009n\u2009\u2264\u2009109), the number at the beginning of the game.",
+        "src_uid": "5e74750f44142624e6da41d4b35beb9a",
+        "bug_code_uid": "6a4c7d8b091c5aa2b2b999b9b4fe0b2e",
+        "equal_cnt": 19,
+        "prob_desc_time_limit": "1 second",
+        "similarity_score": 0.20666666328907013,
+        "bug_exec_outcome": "RUNTIME_ERROR",
+        "lang_cluster": "Kotlin",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": "[\"1\", \"2\"]",
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "Mahmoud and Ehab play a game called the even-odd game. Ehab chooses his favorite integer n and then they take turns, starting from Mahmoud. In each player's turn, he has to choose an integer a and subtract it from n such that:  1\u2009\u2264\u2009a\u2009\u2264\u2009n.  If it's Mahmoud's turn, a has to be even, but if it's Ehab's turn, a has to be odd. If the current player can't choose any number satisfying the conditions, he loses. Can you determine the winner if they both play optimally?",
+        "lang": "Kotlin",
+        "fix_exec_outcome": "",
+        "insert_cnt": 2,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteIn the first sample, Mahmoud can't choose any integer a initially because there is no positive even integer less than or equal to 1 so Ehab wins.In the second sample, Mahmoud has to choose a\u2009=\u20092 and subtract it from n. It's Ehab's turn and n\u2009=\u20090. There is no positive odd integer less than or equal to 0 so Mahmoud wins.",
+        "file_name": "Kotlin.jsonl",
+        "tags": [
+            "math",
+            "games"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1522771500",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": "[\"Ehab\", \"Mahmoud\"]",
+        "hidden_unit_tests": "[{\"input\": \"1\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"2\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"10000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"33333\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"5\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"1000000000\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"999999999\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"123123123\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222221\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"22222220\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"3\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"4\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"6\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"7\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"8\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"9\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"10\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870912\\r\\n\", \"output\": [\"Mahmoud\"]}, {\"input\": \"536870913\\r\\n\", \"output\": [\"Ehab\"]}, {\"input\": \"536870911\\r\\n\", \"output\": [\"Ehab\"]}]"
+    }
+}

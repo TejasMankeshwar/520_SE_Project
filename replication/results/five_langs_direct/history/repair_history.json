@@ -1,0 +1,233 @@
+{
+  "6a4c7d8b091c5aa2b2b999b9b4fe0b2e": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed Kotlin code without any description or extra tokens:\n\n```kotlin\nimport kotlin.math.*\n\nfun main(arg: Array<String>) {\n    val (hours, mins) = readLine().toString().split(\" \").map { x -> x.toInt() }\n    val (H, delta, cost, N) = readLine().toString().split(\" \").map { x -> x.toDouble() }\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n        val resNow = buyNow(H, cost.toDouble(), N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef: Double = H / N\n    var bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n    return (bulki * cost).toDouble()\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    }
+  },
+  "bf05dfd8517ccb82f07d2df0d22d5186": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed PHP code without any description or extra tokens:\n\n```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$g] = 1;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$h] = 1;\n    }\n}\n$i = array_intersect_key($e, $f);\nprint count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "e70dac77923cd2cd5e16454fd6fb51c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed PHP code:\n\n```php\n<?php\n$s=trim(fgets(STDIN));\n$a=split(' ',$s);\n$m=1;\n$n=min($a[0],$a[1]);\nfor ($i=1;$i<$n;$i++){\n    $m*=$i;\n}\necho $m;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function split() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_c37jbsqf/solution.php:3\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_c37jbsqf/solution.php on line 3"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "18e08f2a53d0481233f323f2f4f23a74": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "The bug in the given PHP code is that it does not handle the case where the input is 2. When the input is 2, the code checks if it is equal to 2 or if it is odd, and prints 'NO'. However, if the input is 2, it should print 'YES' because 2 is an even number.\n\nHere is the fixed PHP code:\n\n```php\n<?php\n$a = read();\nif ($a == 2) echo 'YES'; else if ($a % 2 == 0) echo 'YES'; else echo 'NO';\n?>\n```\n\nThis code checks if the input is 2 and prints 'YES' if it is. If the input is not 2, it checks if it is even and prints 'YES' if it is. If the input is neither 2 nor even, it prints 'NO'."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function read() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_k2bw3zhy/solution.php:2\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_k2bw3zhy/solution.php on line 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "b8552311e956fce483e86d4ee4482ab6": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::{\n    io::{\n        stdin,\n        stdout,\n    },\n    vec::Vec,\n};\n\nfn main() {\n    let mut num_str = String::new();\n    stdin().read_to_string(&mut num_str);\n\n    let num = num_str.parse::<i32>().unwrap();\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    }
+  },
+  "5233ec3a8ead1910316caa1bffbe4f7d": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn can_remove(index: usize, phrase: Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let (current, previous, next) = (\n        phrase[index] as i32,\n        if index == 0 {\n            phrase[index] as i32\n        } else {\n            phrase[index - 1] as i32\n        },\n        if index == (phrase_length - 1) {\n            phrase[index] as i32\n        } else {\n            phrase[index + 1] as i32\n        },\n    );\n    (current as i32 - next as i32) == 1 || (current as i32 - previous as i32) == 1\n}\n\nfn try_remove<'a>(index: usize, phrase: Vec<char>) -> Vec<char> {\n    let mut cloned = phrase.clone();\n    let copied: &mut Vec<char> = cloned.as_mut();\n    if can_remove(index, copied.to_vec()) {\n        copied.remove(index);\n    }\n    copied.to_vec()\n}\n\nfn start_reduce_from(start: usize, phrase: Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let removed = try_remove(start, phrase.clone());\n    let mut reduced_len: usize = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, removed);\n    }\n    min(reduced_len, start_reduce_from(start + 1, phrase))\n}\n\nfn main() {\n    let mut scan = Scanner::default();\n    let length = scan.next::<usize>();\n    let chars: Vec<char> = scan.next::<String>().chars().collect();\n    let min_len = start_reduce_from(0, chars);\n    println!(\"{}\", length - min_len)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    }
+  },
+  "c4d28b0edab0bf53cc748d59533381e5": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n    \"fmt\"\n)\n\nfunc gcd(x, y int) int {\n    if y == 0 {\n        return x\n    }\n    return gcd(y, x%y)\n}\n\nfunc main() {\n    var a, b, x, y int\n    fmt.Scanf(\"%d%d%d%d\", &a, &b, &x, &y)\n    c := a*b/gcd(a, b)\n    fmt.Println((y-x+1)/c)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    }
+  },
+  "5c035c94188227133acb50e156a97607": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed Go code:\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanf(\"%d\\n%d\\n\", &n, &x)\n\n\tfor i := n; i > 0; i-- {\n\t\tif i%2 == 0 {\n\t\t\tx = (x + 1) % 3\n\t\t} else {\n\t\t\tx = (x + 2) % 3\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```\n\nThis code works by iterating from n to 1, and for each move, it updates the value of x based on whether the move is odd or even. If the move is odd, it increments x by 1 and takes modulo 3 to wrap around the possible values of x. If the move is even, it increments x by 2 and takes modulo 3 to wrap around the possible values of x. Finally, it prints the value of x, which represents the initial position of the ball."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    }
+  },
+  "9249577c2c9a14505565fd1a6a034b28": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Here is the fixed C# code without any description or extra tokens:\n\n```csharp\nusing System;\npublic class Program\n{\n    public static void Main()\n    {\n        byte W;\n\n        W = byte.Parse(Console.ReadLine());\n\n        if (W % 2 == 0)\n        {\n            Console.WriteLine(\"YES\");\n        }\n        else\n        {\n            Console.WriteLine(\"NO\");\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "2\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  }
+}

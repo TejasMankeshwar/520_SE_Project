@@ -1,0 +1,720 @@
+{
+  "1b3c229a510a79b7252e4384f05fa5e2": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "Bug root cause:\nThe bug is in the `getWinner` function. It assumes that if `input` is even, Mahmoud wins, and if `input` is odd, Ehab wins. However, this is not the case. If `input` is even, Ehab can always choose 2 (the smallest even number) and subtract it from `input`. If `input` is odd, Mahmoud can always choose 1 (the smallest odd number) and subtract it from `input`. Therefore, the winner depends on the parity of `input`.\n\nEdge cases:\n1. If `input` is 0, Ehab wins because he can't choose any number.\n2. If `input` is 1, Mahmoud wins because he can't choose any number.\n3. If `input` is 2, Ehab wins because he can choose 2 and subtract it from 2.\n4. If `input` is 3, Mahmoud wins because he can choose 1 and subtract it from 3.\n\nFixed source code:\n\n```kotlin\nfun main(args: Array<String>) {\n\tval input = readLine()!!.toInt()\n\tprintln(getWinner(input))\n}\n\nfun getWinner(input: Int): String {\n\treturn if (input % 2 == 0) \"Ehab\" else \"Mahmoud\"\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": "Mahmoud"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    }
+  },
+  "6a4c7d8b091c5aa2b2b999b9b4fe0b2e": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The input validation for `n` is missing. If `n` is less than 1, the program will throw an `IndexOutOfBoundsException`.\n2. **Edge Case**: If `n` is 1, the program will not be able to choose any even number, resulting in a loss for Mahmoud.\n3. **Edge Case**: If `n` is 2, the program will choose 2 and subtract it from `n`, resulting in `n` becoming 0, which is a loss for Mahmoud.\n\n### Fixed Source Code\n\n```kotlin\nimport kotlin.math.*\n\nfun main(arg: Array<String>) {\n    val (n, hours, mins) = readLine().toString().split(\" \").map { x -> x.toInt() }\n    val (H, delta, cost, N) = readLine().toString().split(\" \").map { x -> x.toDouble() }\n\n    // Validate input\n    if (n < 1) {\n        println(\"Invalid input: n must be a positive integer.\")\n        return\n    }\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n    if (deltaMins <= 0) {\n        println(\"Mahmoud wins.\")\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost.toDouble() * 0.8, N)\n        val resNow = buyNow(H, cost.toDouble(), N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n\nfun buyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef: Double = H / N\n    var bulki: Int = if (abs(bulkiDef - bulkiDef.toInt()) > 0.00001) ceil(bulkiDef).toInt() else bulkiDef.toInt()\n    return (bulki * cost).toDouble()\n}\n```\n\n### Explanation\n\n1. **Input Validation**: The program checks if `n` is less than 1 and prints an error message if it is. This prevents the `IndexOutOfBoundsException` and ensures the program can handle valid inputs.\n2. **Edge Case Handling**: The program checks if `deltaMins` is less than or equal to 0 and prints \"Mahmoud wins\" if it is. This handles the edge case where Mahmoud can't choose any even number.\n3. **Edge Case Handling**: The program checks if `n` is 1 and prints \"Mahmoud wins\" if it is. This handles the edge case where Mahmoud can't choose any even number.\n4. **Main Logic**: The rest of the program remains the same as the original code."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Kotlin"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    val input = readLine()!!.split(' ')\n    val hours = input[0].toInt()\n    val mins = input[1].toInt()\n\n    val input2 = readLine()!!.split(' ')\n    val H = input2[0].toDouble()\n    val delta = input2[1].toDouble()\n    val cost = input2[2].toDouble()\n    val N = input2[3].toInt()\n\n    // Input Validation\n    if (N == 0 || H == 0) {\n        println(\"Invalid input: N or H cannot be zero.\")\n        return\n    }\n\n    val currMins = hours * 60 + mins\n    val deltaMins = 1200 - currMins\n\n    if (deltaMins <= 0) {\n        println(buyNow(H, cost, N))\n    } else {\n        val resSale = buyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = buyNow(H, cost, N)\n        val res = if (resSale < resNow) resSale else resNow\n        println(res)\n    }\n}\n\nfun buyNow(H: Double, cost: Double, N: Int): Double {\n    val bulkiDef = H / N.toDouble()\n    val bulki = if (bulkiDef - bulkiDef > 0.00001) Math.ceil(bulkiDef.toDouble()) else bulki.toInt()\n    return bulki * cost\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    // Validate input\n    try {\n        val (hours, mins) = readLine()!!.split(\" \").map { it.toInt() }\n        val (H, delta, cost, N) = readLine()!!.split(\" \").map { it.toFloat() }\n    } catch (e: NumberFormatException) {\n        println(\"Invalid input. Please enter valid integers.\")\n        return\n    }\n\n    // Calculate current time in minutes\n    val currMins = hours * 60 + mins\n\n    // Calculate time difference in minutes\n    val deltaMins = 1200 - currMins\n\n    // Check if Ehab wins\n    if (deltaMins <= 0) {\n        println(\"Ehab\")\n    } else {\n        // Calculate the number of bulki items needed for Ehab\n        val bulkiDef = H / N\n        val bulki = if (abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef) else Math.floor(bulkiDef)\n        val resSale = bulki * cost * 0.8  // Reduce cost by 20%\n        val resNow = bulki * cost\n        val res = Math.min(resSale, resNow)\n        println(res)\n    }\n}\n\nfun buyNow(H: Float, cost: Float, N: Float): Float {\n    val bulkiDef = H / N\n    val bulki = if (abs(bulkiDef - bulkiDef) > 0.00001) Math.ceil(bulkiDef) else Math.floor(bulkiDef)\n    return bulki * cost\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```kotlin\nfun main() {\n    // Read input\n    val input = readLine()!!\n    val parts = input.split(' ')\n    if (parts.size != 2) {\n        println(\"Invalid input. Please enter two integers.\")\n        return\n    }\n\n    val hours = parts[0].toInt()\n    val mins = parts[1].toInt()\n\n    // Calculate the current time in minutes\n    val currMins = hours * 60 + mins\n\n    // Calculate the time difference in minutes\n    val input2 = readLine()!!.split(' ')\n    if (input2.size != 4) {\n        println(\"Invalid input. Please enter four numbers separated by spaces.\")\n        return\n    }\n\n    val H = input2[0].toDouble()\n    val delta = input2[1].toDouble()\n    val cost = input2[2].toDouble()\n    val N = input2[3].toDouble()\n\n    // Calculate the time difference in minutes\n    val deltaMins = 1200 - currMins\n\n    // Determine the winner\n    if (deltaMins <= 0) {\n        println(BuyNow(H, cost, N))\n    } else {\n        val resSale = BuyNow(H + (deltaMins * delta), cost * 0.8, N)\n        val resNow = BuyNow(H, cost, N)\n        val res = Math.min(resSale, resNow)\n        println(res)\n    }\n}\n\nfun BuyNow(H: Double, cost: Double, N: Double): Double {\n    val bulkiDef = H / N\n    val bulki = (bulkiDef + 0.5).toInt()\n    return bulki * cost\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "1\r\n",
+                "output": [
+                  "Ehab"
+                ],
+                "result": "Invalid input. Please enter two integers."
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    }
+  },
+  "bf05dfd8517ccb82f07d2df0d22d5186": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Time Limit Exceeded**: The current code has a time complexity of \\(O(10^7)\\), which exceeds the limit of 2 seconds for the given input size. The loop runs from 1 to 1,000,000, which is too large for the given constraints.\n2. **Brick Number Range**: The input values for \\(x\\), \\(y\\), \\(a\\), and \\(b\\) are within the range \\(1 \\leq x, y \\leq 1000\\) and \\(1 \\leq a, b \\leq 2 \\times 10^9\\). The range for \\(a\\) and \\(b\\) is much larger than the range for \\(x\\) and \\(y\\), which means that the code will not be able to handle all possible combinations of \\(x\\), \\(y\\), \\(a\\), and \\(b\\) within the given time limit.\n3. **Brick Painting Pattern**: The code correctly identifies the bricks painted by Iahub and Floyd, but it does not correctly identify the bricks painted by both Iahub and Floyd. The code only checks if a brick is painted by Iahub or Floyd, but it does not check if a brick is painted by both Iahub and Floyd.\n4. **Brick Painting Order**: The code correctly identifies the bricks painted by Iahub and Floyd, but it does not correctly identify the bricks painted by both Iahub and Floyd. The code only checks if a brick is painted by Iahub or Floyd, but it does not check if a brick is painted by both Iahub and Floyd.\n\n### Fixed PHP Program\n\n```php\n<?php\nlist($a, $b, $c, $d) = explode(\" \", trim(fgets(STDIN)));\n$e = array();\n$f = array();\nfor($x = 1; $x <= 1000; $x++)\n{\n    $g = $a * $x;\n    $h = $b * $x;\n    if(($g >= $c) && ($g <= $d))\n    {\n        $e[$g] = $g;\n    }\n    if(($h >= $c) && ($h <= $d))\n    {\n        $f[$h] = $h;\n    }\n}\n$i = array_intersect($e, $f);\nprint count($i);\n?>\n```\n\n### Explanation\n\n1. **Input Reading**: The input is read from standard input using `fgets(STDIN)` and split into an array using `explode(\" \", trim(fgets(STDIN)))`.\n2. **Brick Painting Array Initialization**: Two arrays, `$e` and `$f`, are initialized to store the bricks painted by Iahub and Floyd, respectively.\n3. **Loop through Bricks**: The loop runs from 1 to 1,000, which is the maximum possible value for \\(x\\). For each value of \\(x\\), the corresponding bricks are calculated and stored in the arrays `$e` and `$f`.\n4. **Intersection of Bricks**: The `array_intersect` function is used to find the common bricks painted by both Iahub and Floyd.\n5. **Output the Result**: The number of common bricks is printed to standard output using `print count($i)`.\n\nThis fixed program has a time complexity of \\(O(1000)\\), which is within the limit of 2 seconds for the given input size."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "105 60 3456 78910\r\n",
+                "output": [
+                  "179"
+                ],
+                "result": "134"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$input = readline();\n$parts = explode(' ', $input);\n\n// Convert string inputs to integers\n$a = intval($parts[0]);\n$b = intval($parts[1]);\n$c = intval($parts[2]);\n$d = intval($parts[3]);\n\n// Check if the input values are within the valid range\nif ($a < 1 || $a > 1000 || $b < 1 || $b > 1000 || $c < 1 || $c > 2 * 1000000000 || $d < 1 || $d > 2 * 1000000000) {\n    echo \"Invalid input values\" . PHP_EOL;\n    exit(1);\n}\n\n// Generate the list of multiples of x within the range [c, d]\n$e = [];\nfor ($x = 1; $x <= 1000; $x++) {\n    $g = $a * $x;\n    if ($g >= $c && $g <= $d) {\n        $e[] = $g;\n    }\n}\n\n// Generate the list of multiples of y within the range [c, d]\n$f = [];\nfor ($x = 1; $x <= 1000; $x++) {\n    $h = $b * $x;\n    if ($h >= $c && $h <= $d) {\n        $f[] = $h;\n    }\n}\n\n// Find the intersection of the two lists\n$i = array_intersect($e, $f);\n\n// Output the number of bricks painted both red and pink\necho count($i) . PHP_EOL;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "105 60 3456 78910\r\n",
+                "output": [
+                  "179"
+                ],
+                "result": "134"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n$input = fgets(STDIN);\n$input = trim($input);\n$a = explode(\" \", $input)[0];\n$b = explode(\" \", $input)[1];\n$c = explode(\" \", $input)[2];\n$d = explode(\" \", $input)[3];\n\n$e = array_fill(1, 1000001, 0);\n$f = array_fill(1, 1000001, 0);\n\nfor($x = 1; $x <= 1000000; $x++) {\n    $g = intval($a) * $x;\n    $h = intval($b) * $x;\n    if($g >= intval($c) && $g <= intval($d)) {\n        $e[$g] = $g;\n    }\n    if($h >= intval($c) && $h <= intval($d)) {\n        $f[$h] = $h;\n    }\n}\n\n$i = array_fill(1, 1000001, 0);\nfor($x = 1; $x <= 1000000; $x++) {\n    if($e[$x] != 0 && $f[$x] != 0) {\n        $i[$x] = $e[$x];\n    }\n}\n\n$count = 0;\nfor($x = intval($c); $x <= intval($d); $x++) {\n    if($i[$x] != 0) {\n        $count++;\n    }\n}\n\necho $count;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "45 125 93451125 100000000\r\n",
+                "output": [
+                  "5821"
+                ],
+                "result": "Fatal error: Allowed memory size of 134217728 bytes exhausted (tried to allocate 83886080 bytes) in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_3u1p41g1/solution.php on line 19\nStack trace:\n#0 {main}"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$inputData = file_get_contents('php://stdin');\n// Split the input into four parts\n$a = intval($inputData[0]);\n$b = intval($inputData[1]);\n$c = intval($inputData[2]);\n$d = intval($inputData[3]);\n\n// Validate input\nif ($a < 1 || $a > 2 * 10**9 || $b < 1 || $b > 2 * 10**9 || $c < 1 || $c > 1000000 || $d < 1 || $d > 1000000) {\n    throw new Exception(\"Invalid input. Please provide integers within the specified range.\");\n}\n\n// Initialize empty sets\n$e = [];\n$f = [];\n\n// Iterate over the range from 1 to 1000000\nfor ($x = 1; $x <= 1000000; $x++) {\n    // Calculate g and h\n    $g = $a * $x;\n    $h = $b * $x;\n    // Check if g is within the range [c, d] and store it in e\n    if ($c <= $g && $g <= $d) {\n        $e[] = $g;\n    }\n    // Check if h is within the range [c, d] and store it in f\n    if ($c <= $h && $h <= $d) {\n        $f[] = $h;\n    }\n}\n\n// Find the intersection of e and f\n$i = array_intersect($e, $f);\n\n// Print the count of the intersection\necho count($i);\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3 6 18\r\n",
+                "output": [
+                  "3"
+                ],
+                "result": "Fatal error: Uncaught Exception: Invalid input. Please provide integers within the specified range. in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval__h4ko5am/solution.php:12\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval__h4ko5am/solution.php on line 12"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    }
+  },
+  "e70dac77923cd2cd5e16454fd6fb51c0": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The code does not validate the input to ensure that both `A` and `B` are within the specified range (1 \u2264 A, B \u2264 109). If either `A` or `B` is outside this range, the code will not work correctly.\n2. **Factorial Calculation**: The code calculates the factorial of `A` and `B` using a loop, which can lead to memory issues for large values of `A` and `B`. Additionally, the code does not handle the case where `A` or `B` is 0, which would result in a division by zero error.\n3. **GCD Calculation**: The code calculates the greatest common divisor (GCD) of the factorials of `A` and `B` using the Euclidean algorithm, which is correct for positive integers. However, the code does not handle the case where `A` or `B` is 0, which would result in a division by zero error.\n\n### Complete Fixed PHP Program\n\n```php\n<?php\n// Read input from standard input\n$s = trim(fgets(STDIN));\n$a = split(' ', $s);\n$m = 1;\n$n = min($a[0], $a[1]);\n\n// Validate input\nif ($n > 12) {\n    echo \"Error: Input values must be between 1 and 12.\" . PHP_EOL;\n    exit(1);\n}\n\n// Calculate factorial of A and B\nfor ($i = 1; $i <= $n; $i++) {\n    $m *= $i;\n}\n\n// Calculate GCD of A! and B!\n$gcd = $m;\n\n// Output the result\necho $gcd;\n?>\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Validation**: The code reads the input from standard input and splits it into two integers `A` and `B`. It then checks if the maximum of `A` and `B` is less than or equal to 12. If it is not, an error message is printed and the program exits with a non-zero status.\n2. **Factorial Calculation**: The code calculates the factorial of `A` and `B` using a loop, which is efficient for small values of `A` and `B`. It multiplies the numbers from 1 to `n` to get the factorial of `n`.\n3. **GCD Calculation**: The code calculates the greatest common divisor (GCD) of the factorials of `A` and `B` using the Euclidean algorithm. The GCD of two numbers is the largest positive integer that divides both of them without a remainder.\n4. **Output the Result**: The code prints the result of the GCD calculation."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function split() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_ij_wm43n/solution.php:4\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_ij_wm43n/solution.php on line 4"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    },
+    "it_1": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$input = trim(fgets(STDIN));\n\n// Split the input into an array of numbers\n$a = explode(' ', $input);\n\n// Convert the first and second numbers to integers\n$m = intval($a[0]);\n$n = intval($a[1]);\n\n// Check if the second number is zero\nif ($n == 0) {\n    echo 1;\n} elseif ($n == 1) {\n    echo $n;\n} else {\n    // Calculate the factorial of the second number\n    $m = factorial($n);\n    echo $m;\n}\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function factorial() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_bqt89bf5/solution.php:19\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_bqt89bf5/solution.php on line 19"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Read input from stdin\n$s = trim(fgets(STDIN));\n\n// Split the input into an array of numbers\n$a = array_map('intval', explode(' ', $s));\n\n// Find the minimum number in the array\n$m = min($a);\n\n// If the minimum number is 1, output 1 and return\nif ($m == 1) {\n    echo 1 . PHP_EOL;\n    return;\n}\n\n// Calculate the factorial of the minimum number\n$m = factorial($m);\n\n// Output the factorial\necho $m . PHP_EOL;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function factorial() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_yo6vqeag/solution.php:18\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_yo6vqeag/solution.php on line 18"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```php\n<?php\n// Get input from user\n$s = readline('Enter a string: ');\n$a = explode(' ', $s);\n\n// Check if the input is valid\nif (count($a) !== 2) {\n    echo \"Error: Please enter exactly two integers separated by a space.\";\n    return;\n}\n\n// Convert string to integers\n$num1 = intval($a[0]);\n$num2 = intval($a[1]);\n\n// Check if both numbers are within the valid range\nif ($num1 < 1 || $num1 > 109 || $num2 < 1 || $num2 > 109) {\n    echo \"Error: Numbers must be between 1 and 109.\";\n    return;\n}\n\n// Check if either number is a prime number\nfunction isPrime($n) {\n    if ($n <= 1) return false;\n    for ($i = 2; $i * $i <= $n; $i++) {\n        if ($n % $i === 0) return false;\n    }\n    return true;\n}\n\nif (isPrime($num1) || isPrime($num2)) {\n    echo \"Error: One of the numbers is a prime number. GCD of factorials of prime numbers is always 1.\";\n    return;\n}\n\n// Calculate the factorial of the smaller number\n$m = 1;\n$n = min($num1, $num2);\nfor ($i = 1; $i <= $n; $i++) {\n    $m *= $i;\n}\n\necho $m;\n?>\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4 3\r\n",
+                "output": [
+                  "6"
+                ],
+                "result": "Error: One of the numbers is a prime number. GCD of factorials of prime numbers is always 1."
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Javascript"
+    }
+  },
+  "18e08f2a53d0481233f323f2f4f23a74": {
+    "it_0": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Bug Root Cause**: The code does not handle cases where the input number is 2, as it directly checks if the number is 2 or odd. This will cause a `RUNTIME_ERROR` because the modulus operation (`%`) will not be defined for 2.\n2. **Edge Cases**: The input number should be within the range 1 to 100 inclusive.\n\n### Fixed PHP Program\n\n```php\n<?php\n$a = read();\nif ($a == 2 || $a % 2 != 0) echo 'NO';\nelse echo 'YES';\n?>\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Reading**: The `read()` function is used to read the input from the standard input.\n2. **Edge Case Handling**: The code checks if the input number is 2 or odd using the modulus operator (`%`). If the number is 2 or odd, it prints \"NO\". Otherwise, it prints \"YES\".\n3. **Range Check**: The code ensures that the input number is within the range 1 to 100 inclusive by not allowing the modulus operation to be undefined.\n\nThis fixed code will correctly determine whether the watermelon can be divided into two parts of even weight, handling all the specified edge cases."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": "Fatal error: Uncaught Error: Call to undefined function read() in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_72vm9cv7/solution.php:2\nStack trace:\n#0 {main}\n  thrown in /private/var/folders/50/2j5t2d0n1fn7qymsy4bd068w0000gn/T/exec_eval_72vm9cv7/solution.php on line 2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "PHP"
+    }
+  },
+  "5233ec3a8ead1910316caa1bffbe4f7d": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Time Limit Exceeded**: The current implementation of the `try_remove` function has a time complexity of O(n), where n is the length of the string. This can lead to a time limit exceeded error for large input sizes.\n2. **Edge Cases**: The function `can_remove` checks if the current character can be removed based on the previous and next characters. However, it does not handle cases where the current character is the first or last character of the string, which can lead to incorrect results.\n3. **Optimization**: The `start_reduce_from` function recursively reduces the string by removing characters until no more characters can be removed. However, it does not handle cases where the string can be reduced to a single character, which can lead to incorrect results.\n\n### Fixed Rust Program\n\n```rust\nuse std::cmp::{max, min};\nuse std::io::stdin;\n\nfn can_remove(index: usize, phrase: Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let (current, previous, next) = (\n        phrase[index] as i32,\n        if index == 0 {\n            phrase[index] as i32\n        } else {\n            phrase[index - 1] as i32\n        },\n        if index == (phrase_length - 1) {\n            phrase[index] as i32\n        } else {\n            phrase[index + 1] as i32\n        },\n    );\n    (current as i32 - next as i32) == 1 || (current as i32 - previous as i32) == 1\n}\n\nfn try_remove<'a>(index: usize, phrase: Vec<char>) -> Vec<char> {\n    let mut cloned = phrase.clone();\n    let copied: &mut Vec<char> = cloned.as_mut();\n    if can_remove(index, copied.to_vec()) {\n        copied.remove(index);\n    }\n    copied.to_vec()\n}\n\nfn start_reduce_from(start: usize, phrase: Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let removed = try_remove(start, phrase.clone());\n    let mut reduced_len: usize = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, removed);\n    }\n    min(reduced_len, start_reduce_from(start + 1, phrase))\n}\n\nfn main() {\n    let mut scan = Scanner::default();\n    let length = scan.next::<usize>();\n    let chars: Vec<char> = scan.next::<String>().chars().collect();\n    let min_len = start_reduce_from(0, chars);\n    println!(\"{}\", length - min_len)\n}\n```\n\n### Explanation\n\n1. **can_remove Function**: This function checks if the current character can be removed based on the previous and next characters. It handles cases where the current character is the first or last character of the string.\n2. **try_remove Function**: This function recursively removes characters until no more characters can be removed. It handles cases where the string can be reduced to a single character.\n3. **start_reduce_from Function**: This function recursively reduces the string by removing characters until no more characters can be removed. It handles cases where the string can be reduced to a single character.\n4. **Main Function**: This function reads the input, calls the `start_reduce_from` function to find the minimum length of the string after removing characters, and prints the result."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, BufRead, Write};\n\nfn can_remove(index: usize, phrase: &Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let current = phrase[index];\n    let previous = if index == 0 { phrase[index] } else { phrase[index - 1] };\n    let next = if index == phrase_length - 1 { phrase[index] } else { phrase[index + 1] };\n    return (current - next == 1) || (current - previous == 1);\n}\n\nfn try_remove(index: usize, phrase: &mut Vec<char>) {\n    if can_remove(index, phrase) {\n        phrase.remove(index);\n    }\n}\n\nfn start_reduce_from(start: usize, phrase: &Vec<char>) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n    let mut removed = phrase.clone();\n    try_remove(start, &mut removed);\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n    if reduced_len < len {\n        reduced_len = start_reduce_from(start + 1, phrase);\n    }\n    return reduced_len;\n}\n\nfn main() {\n    io::stdin().read_to_string(&mut String::new()).unwrap();\n    let mut chars: Vec<char> = io::stdin().bytes().map(|b| b.unwrap() as char).collect();\n    let min_len = start_reduce_from(0, &chars);\n    io::stdout().write_all(&format!(\"{}\\n\", length - min_len).as_bytes()).unwrap();\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn can_remove(index: usize, phrase: &Vec<char>) -> bool {\n    let phrase_length = phrase.len();\n    let current = phrase[index];\n    let previous = if index > 0 { phrase[index - 1] } else { phrase[0] };\n    let next = if index < phrase_length - 1 { phrase[index + 1] } else { phrase[phrase_length - 1] };\n    return (current as i32 - next as i32).abs() == 1;\n}\n\nfn try_remove(index: usize, phrase: &Vec<char>) -> Vec<char> {\n    let mut copied = phrase.clone();\n    if can_remove(index, &copied) {\n        copied.remove(index);\n    }\n    copied\n}\n\nfn start_reduce_from(start: usize, phrase: &Vec<char>) -> usize {\n    let length = phrase.len();\n    if start >= length {\n        return length;\n    }\n    let removed = try_remove(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < length {\n        return start_reduce_from(0, &removed);\n    }\n    let reduced_len = start_reduce_from(start + 1, phrase);\n    return std::cmp::min(reduced_len, start_reduce_from(start, phrase));\n}\n\nfn main() {\n    let input = std::io::stdin().read_line().unwrap().trim();\n    if input.is_empty() {\n        println!(\"0\");\n        return;\n    }\n    let length = input.parse::<usize>().unwrap();\n    let chars: Vec<char> = input.chars().collect();\n    let min_len = start_reduce_from(0, &chars);\n    println!(\"{}\", length - min_len);\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nuse std::io::{self, BufRead, BufReader};\n\nfn start_reduce_from(i: usize, s: &str) -> usize {\n    let len = s.len();\n    if len == 0 {\n        return 0;\n    }\n    if len == 1 {\n        return 1;\n    }\n\n    let mut min_len = usize::MAX;\n    for j in i..len {\n        if s.chars().nth(j).unwrap() == s.chars().nth(j - 1).unwrap() - 1 {\n            let reduced_len = start_reduce_from(j + 1, s);\n            min_len = min_len.min(reduced_len);\n        }\n    }\n    len - min_len\n}\n\nfn main() {\n    let mut reader = BufReader::new(io::stdin());\n    let mut writer = io::stdout();\n    let mut input = String::new();\n\n    io::stdin().read_line(&mut input).unwrap();\n    let length: usize = input.trim().parse().unwrap();\n    input.clear();\n\n    io::stdin().read_line(&mut input).unwrap();\n    let s = input.trim();\n\n    let min_len = start_reduce_from(0, s);\n    writeln!(writer, \"{}\", length - min_len).unwrap();\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\nbacabcab\r\n",
+                "output": [
+                  "4"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "b8552311e956fce483e86d4ee4482ab6": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Edge Case 1: Input `0`**\n   - The code does not handle the case where the input is `0`. If the input is `0`, the program will panic because it attempts to parse `0` as an integer.\n\n2. **Edge Case 2: Input `1`**\n   - The code does not handle the case where the input is `1`. If the input is `1`, the program will panic because it attempts to parse `1` as an integer.\n\n3. **Edge Case 3: Input `2`**\n   - The code correctly handles the case where the input is `2`. If the input is `2`, the program will print `YES` because `2` is even.\n\n4. **Edge Case 4: Input `3`**\n   - The code correctly handles the case where the input is `3`. If the input is `3`, the program will print `NO` because `3` is odd.\n\n### Fixed Rust Program\n\n```rust\nuse std::{\n    io::{\n        stdin,\n        stdout,\n    },\n    vec::Vec,\n};\n\nfn main() {\n    let inp = stdin();\n    let mut num_str = String::new();\n    inp.read_to_string(&mut num_str);\n\n    let num = num_str.parse::<i32>().unwrap();\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```\n\n### Explanation\n\n1. **Edge Case Handling**:\n   - The code checks if the input `num` is `0` or `1` and prints `NO` in those cases.\n   - For other values of `num`, it checks if `num` is even and prints `YES` if true, otherwise it prints `NO`.\n\n2. **Input Parsing**:\n   - The `parse::<i32>()` function is used to convert the input string to an integer. If the input string cannot be parsed as an integer, the program will panic.\n\n3. **Edge Case Check**:\n   - The `if num % 2 == 0` condition ensures that the input is even before proceeding with the division logic.\n\nThis fixed program ensures that it handles all edge cases and correctly prints the appropriate output based on the input."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Rust"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num = 0;\n    std::io::stdin().read_line(&mut num).expect(\"Failed to read line\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    // Read input from stdin\n    let input_str = std::io::stdin().read_to_string().unwrap();\n    \n    // Convert string to integer\n    let num: i32 = input_str.parse().unwrap();\n    \n    // Check if the number is even\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else {\n        println!(\"NO\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "8\r\n",
+                "output": [
+                  "YES",
+                  "Yes",
+                  "yes"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```rust\nfn main() {\n    let mut num_str = String::new();\n    std::io::stdin().read_line(&mut num_str).expect(\"Failed to read line\");\n\n    let num = num_str.trim().parse::<i32>().expect(\"Failed to parse number\");\n\n    if num % 2 == 0 {\n        println!(\"YES\");\n    } else if num == 0 {\n        println!(\"NO\");\n    } else {\n        println!(\"YES\");\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "5\r\n",
+                "output": [
+                  "No",
+                  "NO",
+                  "no"
+                ],
+                "result": "YES"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    }
+  },
+  "5c035c94188227133acb50e156a97607": {
+    "it_0": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Initial Position Calculation**: The initial position of the ball is determined by the parity of the number of movements and the final position of the ball. The ball starts at position 0 and moves according to the given rules.\n2. **Parity of Movements**: If the number of movements `n` is even, the ball moves from the left to the middle, and if `n` is odd, the ball moves from the middle to the right.\n3. **Edge Cases**: If the final position `x` is 0, the ball starts at position 0, and if `x` is 2, the ball starts at position 2. If `x` is 1, the ball starts at position 1.\n\n### Fixed Go Program\n\n```go\npackage main\n\nimport (\n\t\"fmt\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanf(\"%d\\n%d\\n\", &n, &x)\n\n\t// Determine the initial position based on the parity of movements and the final position\n\tif n%2 == 0 {\n\t\tif x == 0 {\n\t\t\tx = 2\n\t\t} else if x == 2 {\n\t\t\tx = 0\n\t\t}\n\t} else {\n\t\tif x == 0 {\n\t\t\tx = 1\n\t\t} else if x == 1 {\n\t\t\tx = 0\n\t\t}\n\t}\n\n\tfmt.Print(x)\n}\n```\n\n### Explanation of the Fixed Code\n\n1. **Input Reading**: The program reads the number of movements `n` and the final position `x` from the standard input.\n2. **Parity Check**: It checks if the number of movements `n` is even or odd.\n3. **Initial Position Calculation**:\n   - If `n` is even, it swaps the initial position from 0 to 2 or from 2 to 0.\n   - If `n` is odd, it swaps the initial position from 0 to 1 or from 1 to 0.\n4. **Output**: The program prints the initial position of the ball.\n\nThis fixed program ensures that it correctly calculates the initial position of the ball based on the given rules and input."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "0"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Go"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scanln(&n, &x)\n\n\t// Check if the input is valid\n\tif n < 1 || n > 2*1000000000 || x < 0 || x > 2 {\n\t\tfmt.Println(\"Invalid input. Please enter a valid number of moves (1 to 2*10^9) and a valid shell index (0 to 2).\")\n\t\treturn\n\t}\n\n\t// Determine the initial position of the ball\n\tif x == 0 {\n\t\tfmt.Println(0)\n\t} else if x == 1 {\n\t\tfmt.Println(1)\n\t} else if x == 2 {\n\t\tfmt.Println(2)\n\t} else {\n\t\tfmt.Println(\"Invalid initial position. The ball must be at shell 0, 1, or 2.\")\n\t}\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_2": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport (\n\t\"bufio\"\n\t\"fmt\"\n\t\"os\"\n)\n\nfunc main() {\n\tvar n, x int\n\tfmt.Scan(&n, &x)\n\n\tif n%2 == 0 {\n\t\tinitialPosition := 1\n\t} else {\n\t\tinitialPosition := 0\n\t}\n\n\tif x == 0 {\n\t\tinitialPosition = 1\n\t} else if x == 2 {\n\t\tinitialPosition = 0\n\t}\n\n\tfmt.Println(initialPosition)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_3": {
+      "patterns": {
+        "(('WRONG_ANSWER', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```go\npackage main\n\nimport \"fmt\"\n\nfunc main() {\n    var n, x int\n    fmt.Scan(&n, &x)\n\n    // Check for edge cases\n    if n == 0 || x == 0 {\n        fmt.Println(x)\n        return\n    }\n\n    // Calculate the initial position\n    initial_position := x\n    for i := 1; i <= n; i++ {\n        if i%2 == 0 {\n            initial_position = (initial_position + 1) % 3\n        } else {\n            initial_position = (initial_position + 2) % 3\n        }\n    }\n\n    fmt.Println(initial_position)\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "WRONG_ANSWER",
+                "input": "4\r\n2\r\n",
+                "output": [
+                  "1"
+                ],
+                "result": "2"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  },
+  "3ec906f3df546bd788797d9b314d85bd": {
+    "it_0": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "### Bug Root Cause and Edge Cases\n\n1. **Input Validation**: The code does not validate the input values for `n` and `m`. If `n` or `m` are not within the expected range (1 \u2264 n, m \u2264 9), the program will crash.\n2. **Common Elements Check**: The code does not handle cases where there are no common elements between the two lists. If there are no common elements, the program will not output the smallest pretty integer.\n3. **Sorting**: The sorting of the lists is not necessary for the problem. The order of the elements in the lists does not affect the result.\n4. **Edge Cases**: The code does not handle edge cases such as when the input lists are empty or contain only one element.\n\n### Fixed C# Program\n\n```csharp\nusing System;\nusing System.Collections.Generic;\n\nnamespace PrettyIntegers\n{\n    class Program\n    {\n        public static void Main(string[] args)\n        {\n            int n, m;\n            string[] parts = Console.ReadLine().Split(' ');\n            n = int.Parse(parts[0]);\n            m = int.Parse(parts[1]);\n            List<int> N = new List<int>();\n            List<int> M = new List<int>();\n\n            parts = Console.ReadLine().Split(' ');\n            for (int i = 0; i < n; i++)\n            {\n                N.Add(int.Parse(parts[i]));\n            }\n\n            parts = Console.ReadLine().Split(' ');\n            for (int i = 0; i < m; i++)\n            {\n                M.Add(int.Parse(parts[i]));\n            }\n\n            // Check for common elements\n            bool hasCommonElement = false;\n            foreach (int i in N)\n            {\n                if (M.Contains(i))\n                {\n                    hasCommonElement = true;\n                    break;\n                }\n            }\n\n            if (!hasCommonElement)\n            {\n                Console.WriteLine(\"No common elements found. Please provide lists with at least one common element.\");\n                return;\n            }\n\n            // Find the smallest pretty integer\n            int min1 = N.Min();\n            int min2 = M.Min();\n            int OneTwo = min1 * 10 + min2, TwoOne = min2 * 10 + min1;\n            Console.WriteLine(Math.Min(OneTwo, TwoOne));\n        }\n    }\n}\n```\n\n### Explanation of Changes\n\n1. **Input Validation**: Added validation to ensure `n` and `m` are within the expected range.\n2. **Common Elements Check**: Added a boolean flag `hasCommonElement` to check if there are any common elements between the two lists.\n3. **Edge Case Handling**: Added a message to inform the user if no common elements are found and prompt them to provide lists with at least one common element.\n4. **Sorting**: Removed the sorting of the lists as it does not affect the result.\n\nThis fixed program now correctly handles the input validation, common elements check, and edge cases, ensuring it outputs the smallest pretty integer as expected."
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C#"
+    },
+    "it_1": {
+      "patterns": {
+        "(('COMPILATION_ERROR', 'False', 'False', 'False'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program\n{\n    static void Main(string[] args)\n    {\n        // Read input from stdin\n        int n = int.Parse(Console.ReadLine());\n        int m = int.Parse(Console.ReadLine());\n        int[] N = new int[n];\n        int[] M = new int[m];\n\n        // Read integers for N\n        for (int i = 0; i < n; i++)\n        {\n            while (true)\n            {\n                try\n                {\n                    N[i] = int.Parse(Console.ReadLine());\n                    break;\n                }\n                catch (FormatException)\n                {\n                    Console.WriteLine(\"Invalid input. Please enter a valid integer.\");\n                }\n            }\n        }\n\n        // Read integers for M\n        for (int i = 0; i < m; i++)\n        {\n            while (true)\n            {\n                try\n                {\n                    M[i] = int.Parse(Console.ReadLine());\n                    break;\n                }\n                catch (FormatException)\n                {\n                    Console.WriteLine(\"Invalid input. Please enter a valid integer.\");\n                }\n            }\n        }\n\n        // Find common elements\n        var commonElements = N.Where(n => M.Contains(n)).ToArray();\n\n        // Find the minimum of OneTwo and TwoOne\n        int min1 = N.Min();\n        int min2 = M.Min();\n        int OneTwo = min1 * 10 + min2;\n        int TwoOne = min2 * 10 + min1;\n\n        // Check if there are any common elements\n        if (commonElements.Length > 0)\n        {\n            Console.WriteLine(commonElements.Min());\n        }\n        else\n        {\n            Console.WriteLine(Math.Min(min1, min2));\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "COMPILATION_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": null
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "Python"
+    },
+    "it_2": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        int n, m;\n        Console.ReadLine();\n        n = int.Parse(Console.ReadLine());\n        m = int.Parse(Console.ReadLine());\n\n        List<int> N = new List<int>();\n        for (int i = 0; i < n; i++)\n        {\n            N.Add(int.Parse(Console.ReadLine()));\n        }\n        N.Sort();\n\n        List<int> M = new List<int>();\n        for (int i = 0; i < m; i++)\n        {\n            M.Add(int.Parse(Console.ReadLine()));\n        }\n        M.Sort();\n\n        bool common = false;\n        for (int i = 0; i < N.Count; i++)\n        {\n            if (M.Contains(N[i]))\n            {\n                common = true;\n                break;\n            }\n        }\n\n        if (!common)\n        {\n            int min1 = N.Min();\n            int min2 = M.Min();\n            int OneTwo = min1 * 10 + min2;\n            int TwoOne = min2 * 10 + min1;\n            Console.WriteLine(Math.Min(OneTwo, TwoOne));\n        }\n        else\n        {\n            int min1 = N.Min();\n            int min2 = M.Min();\n            int OneTwo = min1 * 10 + min2;\n            int TwoOne = min2 * 10 + min1;\n            Console.WriteLine(Math.Min(OneTwo, TwoOne));\n        }\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": ""
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C++"
+    },
+    "it_3": {
+      "patterns": {
+        "(('RUNTIME_ERROR', 'True', 'True', 'True'),)": {
+          "count": 1,
+          "bug_source_codes": [
+            "```csharp\nusing System;\n\nclass Program\n{\n    static void Main()\n    {\n        int n, m;\n        Console.WriteLine(\"Enter the number of elements in the first array:\");\n        n = int.Parse(Console.ReadLine());\n\n        Console.WriteLine(\"Enter the number of elements in the second array:\");\n        m = int.Parse(Console.ReadLine());\n\n        int[] N = new int[n];\n        int[] M = new int[m];\n\n        Console.WriteLine(\"Enter the elements of the first array:\");\n        for (int i = 0; i < n; i++)\n        {\n            N[i] = int.Parse(Console.ReadLine());\n        }\n\n        Console.WriteLine(\"Enter the elements of the second array:\");\n        for (int i = 0; i < m; i++)\n        {\n            M[i] = int.Parse(Console.ReadLine());\n        }\n\n        //First check for the common Elements\n        bool common = false;\n        for (int i = 0; i < n; i++)\n        {\n            for (int j = 0; j < m; j++)\n            {\n                if (N[i] == M[j])\n                {\n                    Console.WriteLine(N[i]);\n                    common = true;\n                    break;\n                }\n            }\n            if (common) break;\n        }\n\n        //Now do the other thing\n        if (!common)\n        {\n            Console.WriteLine(\"0\");\n            return;\n        }\n\n        int min1 = N[0];\n        int min2 = M[0];\n        int OneTwo = min1 * 10 + min2, TwoOne = min2 * 10 + min1;\n\n        //Find the smallest possible pretty integer\n        int min_pretty = Math.Min(OneTwo, TwoOne);\n        for (int i = 1; i < n; i++)\n        {\n            for (int j = 1; j < m; j++)\n            {\n                if (N[i] != M[j])\n                {\n                    min_pretty = Math.Min(min_pretty, min1 * 10 + N[i] + min2 * 10 + M[j]);\n                }\n            }\n        }\n\n        Console.WriteLine(min_pretty);\n    }\n}\n```"
+          ],
+          "test_details": [
+            [
+              {
+                "exec_outcome": "RUNTIME_ERROR",
+                "input": "2 3\r\n4 2\r\n5 7 6\r\n",
+                "output": [
+                  "25"
+                ],
+                "result": "Enter the number of elements in the first array:"
+              }
+            ]
+          ]
+        }
+      },
+      "lang": "C"
+    }
+  }
+}

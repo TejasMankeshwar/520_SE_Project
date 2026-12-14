@@ -1,0 +1,877 @@
+{
+  "classifier_metrics": {
+    "dataset_size": 5068,
+    "observed_fixes_used": 3,
+    "classes": [
+      "C",
+      "C#",
+      "C++",
+      "Java",
+      "Javascript",
+      "PHP",
+      "Python"
+    ],
+    "random_forest": {
+      "accuracy": 0.997,
+      "f1_macro": 0.9307,
+      "top3_accuracy": 1.0
+    },
+    "xgboost": {
+      "accuracy": 0.999,
+      "f1_macro": 0.9983,
+      "top3_accuracy": 1.0
+    }
+  },
+  "strategy_metrics": {
+    "direct": {
+      "strategy": "direct",
+      "n": 17,
+      "fixed": 0,
+      "pass_at_1": 0.0,
+      "map_at_3_iter1_3": 0.0,
+      "ndcg_at_3_iter1_3": 0.0,
+      "f1_at_3_iter1_3": 0.0,
+      "map_at_3_iter0_2": 0.0,
+      "ndcg_at_3_iter0_2": 0.0,
+      "p_at_3_iter0_2": 0.0,
+      "r_at_3_iter0_2": 0.0,
+      "f1_at_3_iter0_2": 0.0,
+      "avg_fix_iter": null,
+      "trans_attempts": 0,
+      "api_calls": 68,
+      "prompt_tokens": 46645,
+      "completion_tokens": 14260,
+      "total_tokens": 60905,
+      "fixed_details": [],
+      "lang_counts": {
+        "C": 2,
+        "C#": 1,
+        "C++": 2,
+        "Go": 1,
+        "Java": 1,
+        "Javascript": 2,
+        "Kotlin": 2,
+        "PHP": 2,
+        "Python": 1,
+        "Ruby": 2,
+        "Rust": 1
+      },
+      "fixed_lang_counts": {}
+    },
+    "greedy": {
+      "strategy": "greedy",
+      "n": 17,
+      "fixed": 1,
+      "pass_at_1": 0.058823529411764705,
+      "map_at_3_iter1_3": 0.0196078431372549,
+      "ndcg_at_3_iter1_3": 0.029411764705882353,
+      "f1_at_3_iter1_3": 0.029411764705882353,
+      "map_at_3_iter0_2": 0.0,
+      "ndcg_at_3_iter0_2": 0.0,
+      "p_at_3_iter0_2": 0.0,
+      "r_at_3_iter0_2": 0.0,
+      "f1_at_3_iter0_2": 0.0,
+      "avg_fix_iter": 3.0,
+      "trans_attempts": 46,
+      "api_calls": 170,
+      "prompt_tokens": 69530,
+      "completion_tokens": 35670,
+      "total_tokens": 105200,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 3,
+          "route_chain": [
+            "C",
+            "C#",
+            "C++"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 2,
+        "C#": 1,
+        "C++": 2,
+        "Go": 1,
+        "Java": 1,
+        "Javascript": 2,
+        "Kotlin": 2,
+        "PHP": 2,
+        "Python": 1,
+        "Ruby": 2,
+        "Rust": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1
+      }
+    },
+    "nohist": {
+      "strategy": "nohist",
+      "n": 17,
+      "fixed": 1,
+      "pass_at_1": 0.058823529411764705,
+      "map_at_3_iter1_3": 0.058823529411764705,
+      "ndcg_at_3_iter1_3": 0.058823529411764705,
+      "f1_at_3_iter1_3": 0.029411764705882353,
+      "map_at_3_iter0_2": 0.029411764705882353,
+      "ndcg_at_3_iter0_2": 0.03711351491596809,
+      "p_at_3_iter0_2": 0.0196078431372549,
+      "r_at_3_iter0_2": 0.058823529411764705,
+      "f1_at_3_iter0_2": 0.029411764705882353,
+      "avg_fix_iter": 1.0,
+      "trans_attempts": 48,
+      "api_calls": 213,
+      "prompt_tokens": 75952,
+      "completion_tokens": 39550,
+      "total_tokens": 115502,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Go"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 2,
+        "C#": 1,
+        "C++": 2,
+        "Go": 1,
+        "Java": 1,
+        "Javascript": 2,
+        "Kotlin": 2,
+        "PHP": 2,
+        "Python": 1,
+        "Ruby": 2,
+        "Rust": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1
+      }
+    },
+    "random": {
+      "strategy": "random",
+      "n": 17,
+      "fixed": 2,
+      "pass_at_1": 0.11764705882352941,
+      "map_at_3_iter1_3": 0.08823529411764706,
+      "ndcg_at_3_iter1_3": 0.0959370443277328,
+      "f1_at_3_iter1_3": 0.058823529411764705,
+      "map_at_3_iter0_2": 0.04901960784313725,
+      "ndcg_at_3_iter0_2": 0.06652527962185044,
+      "p_at_3_iter0_2": 0.0392156862745098,
+      "r_at_3_iter0_2": 0.11764705882352941,
+      "f1_at_3_iter0_2": 0.058823529411764705,
+      "avg_fix_iter": 1.5,
+      "trans_attempts": 43,
+      "api_calls": 161,
+      "prompt_tokens": 65135,
+      "completion_tokens": 33996,
+      "total_tokens": 99131,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "PHP"
+          ]
+        },
+        {
+          "bug_uid": "427e7dcc2b6b403537322ff80b4982d0",
+          "lang": "Python",
+          "fixed_in_iter": 2,
+          "route_chain": [
+            "Python",
+            "C"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 2,
+        "C#": 1,
+        "C++": 2,
+        "Go": 1,
+        "Java": 1,
+        "Javascript": 2,
+        "Kotlin": 2,
+        "PHP": 2,
+        "Python": 1,
+        "Ruby": 2,
+        "Rust": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "Python": 1
+      }
+    },
+    "short_3": {
+      "strategy": "short_3",
+      "n": 3,
+      "fixed": 1,
+      "pass_at_1": 0.3333333333333333,
+      "map_at_3_iter1_3": 0.0,
+      "ndcg_at_3_iter1_3": 0.0,
+      "f1_at_3_iter1_3": 0.0,
+      "map_at_3_iter0_2": 0.3333333333333333,
+      "ndcg_at_3_iter0_2": 0.3333333333333333,
+      "p_at_3_iter0_2": 0.1111111111111111,
+      "r_at_3_iter0_2": 0.3333333333333333,
+      "f1_at_3_iter0_2": 0.16666666666666666,
+      "avg_fix_iter": 0.0,
+      "trans_attempts": 2,
+      "api_calls": 19,
+      "prompt_tokens": 9711,
+      "completion_tokens": 2832,
+      "total_tokens": 12543,
+      "fixed_details": [
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 1,
+        "C++": 1,
+        "Python": 1
+      },
+      "fixed_lang_counts": {
+        "Python": 1
+      }
+    },
+    "prompt_few_shot_direct": {
+      "strategy": "prompt_few_shot_direct",
+      "n": 3,
+      "fixed": 2,
+      "pass_at_1": 0.6666666666666666,
+      "map_at_3_iter1_3": 0.3333333333333333,
+      "ndcg_at_3_iter1_3": 0.3333333333333333,
+      "f1_at_3_iter1_3": 0.16666666666666666,
+      "map_at_3_iter0_2": 0.5,
+      "ndcg_at_3_iter0_2": 0.5436432511904858,
+      "p_at_3_iter0_2": 0.2222222222222222,
+      "r_at_3_iter0_2": 0.6666666666666666,
+      "f1_at_3_iter0_2": 0.3333333333333333,
+      "avg_fix_iter": 0.5,
+      "trans_attempts": 0,
+      "api_calls": 7,
+      "prompt_tokens": 7588,
+      "completion_tokens": 979,
+      "total_tokens": 8567,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 1,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 1,
+        "C++": 1,
+        "Python": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "Python": 1
+      }
+    },
+    "prompt_decomposition_greedy": {
+      "strategy": "prompt_decomposition_greedy",
+      "n": 3,
+      "fixed": 2,
+      "pass_at_1": 0.6666666666666666,
+      "map_at_3_iter1_3": 0.1111111111111111,
+      "ndcg_at_3_iter1_3": 0.16666666666666666,
+      "f1_at_3_iter1_3": 0.16666666666666666,
+      "map_at_3_iter0_2": 0.3333333333333333,
+      "ndcg_at_3_iter0_2": 0.3333333333333333,
+      "p_at_3_iter0_2": 0.1111111111111111,
+      "r_at_3_iter0_2": 0.3333333333333333,
+      "f1_at_3_iter0_2": 0.16666666666666666,
+      "avg_fix_iter": 1.5,
+      "trans_attempts": 4,
+      "api_calls": 21,
+      "prompt_tokens": 11063,
+      "completion_tokens": 5984,
+      "total_tokens": 17047,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 3,
+          "route_chain": [
+            "C",
+            "C#",
+            "C++"
+          ]
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 1,
+        "C++": 1,
+        "Python": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "Python": 1
+      }
+    },
+    "prompt_combined_reasoning": {
+      "strategy": "prompt_combined_reasoning",
+      "n": 3,
+      "fixed": 2,
+      "pass_at_1": 0.6666666666666666,
+      "map_at_3_iter1_3": 0.16666666666666666,
+      "ndcg_at_3_iter1_3": 0.2103099178571525,
+      "f1_at_3_iter1_3": 0.16666666666666666,
+      "map_at_3_iter0_2": 0.4444444444444444,
+      "ndcg_at_3_iter0_2": 0.5,
+      "p_at_3_iter0_2": 0.2222222222222222,
+      "r_at_3_iter0_2": 0.6666666666666666,
+      "f1_at_3_iter0_2": 0.3333333333333333,
+      "avg_fix_iter": 1.0,
+      "trans_attempts": 5,
+      "api_calls": 23,
+      "prompt_tokens": 14623,
+      "completion_tokens": 5650,
+      "total_tokens": 20273,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 2,
+          "route_chain": [
+            "Javascript",
+            "Java"
+          ]
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 1,
+        "C++": 1,
+        "Python": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "Python": 1
+      }
+    },
+    "clf_ensemble_prompt_combined_reasoning": {
+      "strategy": "clf_ensemble_prompt_combined_reasoning",
+      "n": 3,
+      "fixed": 2,
+      "pass_at_1": 0.6666666666666666,
+      "map_at_3_iter1_3": 0.0,
+      "ndcg_at_3_iter1_3": 0.0,
+      "f1_at_3_iter1_3": 0.0,
+      "map_at_3_iter0_2": 0.6666666666666666,
+      "ndcg_at_3_iter0_2": 0.6666666666666666,
+      "p_at_3_iter0_2": 0.2222222222222222,
+      "r_at_3_iter0_2": 0.6666666666666666,
+      "f1_at_3_iter0_2": 0.3333333333333333,
+      "avg_fix_iter": 0.0,
+      "trans_attempts": 2,
+      "api_calls": 15,
+      "prompt_tokens": 10473,
+      "completion_tokens": 4370,
+      "total_tokens": 14843,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 1,
+        "C++": 1,
+        "Python": 1
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "Python": 1
+      }
+    },
+    "reasoning": {
+      "strategy": "reasoning",
+      "n": 25,
+      "fixed": 8,
+      "pass_at_1": 0.32,
+      "map_at_3_iter1_3": 0.11666666666666665,
+      "ndcg_at_3_iter1_3": 0.12773705614469083,
+      "f1_at_3_iter1_3": 0.092,
+      "map_at_3_iter0_2": 0.21333333333333332,
+      "ndcg_at_3_iter0_2": 0.23047438028571662,
+      "p_at_3_iter0_2": 0.09333333333333332,
+      "r_at_3_iter0_2": 0.28,
+      "f1_at_3_iter0_2": 0.14,
+      "avg_fix_iter": 0.875,
+      "trans_attempts": 48,
+      "api_calls": 407,
+      "prompt_tokens": 184404,
+      "completion_tokens": 70351,
+      "total_tokens": 254755,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 2,
+          "route_chain": [
+            "Python",
+            "Python",
+            "Python"
+          ]
+        },
+        {
+          "bug_uid": "c0a9fe1de22090ef12b9f9478b5cce0e",
+          "lang": "Java",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "C#",
+            "C++",
+            "C++"
+          ]
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "3ec906f3df546bd788797d9b314d85bd",
+          "lang": "C#",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "c4d28b0edab0bf53cc748d59533381e5",
+          "lang": "Go",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "1b3c229a510a79b7252e4384f05fa5e2",
+          "lang": "Kotlin",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "6a4c7d8b091c5aa2b2b999b9b4fe0b2e",
+          "lang": "Kotlin",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Java"
+          ]
+        },
+        {
+          "bug_uid": "e70dac77923cd2cd5e16454fd6fb51c0",
+          "lang": "PHP",
+          "fixed_in_iter": 3,
+          "route_chain": [
+            "C",
+            "PHP",
+            "C++"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 3,
+        "C#": 2,
+        "C++": 2,
+        "Go": 2,
+        "Java": 1,
+        "Javascript": 3,
+        "Kotlin": 2,
+        "PHP": 3,
+        "Python": 2,
+        "Ruby": 3,
+        "Rust": 2
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "C#": 1,
+        "Go": 1,
+        "Java": 1,
+        "Kotlin": 2,
+        "PHP": 1,
+        "Python": 1
+      }
+    },
+    "prompt_cot_reasoning": {
+      "strategy": "prompt_cot_reasoning",
+      "n": 25,
+      "fixed": 6,
+      "pass_at_1": 0.24,
+      "map_at_3_iter1_3": 0.07333333333333333,
+      "ndcg_at_3_iter1_3": 0.08523719014285831,
+      "f1_at_3_iter1_3": 0.06,
+      "map_at_3_iter0_2": 0.15333333333333332,
+      "ndcg_at_3_iter0_2": 0.16523719014285831,
+      "p_at_3_iter0_2": 0.06666666666666667,
+      "r_at_3_iter0_2": 0.2,
+      "f1_at_3_iter0_2": 0.1,
+      "avg_fix_iter": 1.0,
+      "trans_attempts": 53,
+      "api_calls": 289,
+      "prompt_tokens": 148480,
+      "completion_tokens": 121642,
+      "total_tokens": 270122,
+      "fixed_details": [
+        {
+          "bug_uid": "c0a9fe1de22090ef12b9f9478b5cce0e",
+          "lang": "Java",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "9249577c2c9a14505565fd1a6a034b28",
+          "lang": "C#",
+          "fixed_in_iter": 3,
+          "route_chain": [
+            "Python",
+            "Ruby",
+            "Go"
+          ]
+        },
+        {
+          "bug_uid": "c4d28b0edab0bf53cc748d59533381e5",
+          "lang": "Go",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "1b3c229a510a79b7252e4384f05fa5e2",
+          "lang": "Kotlin",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Javascript"
+          ]
+        },
+        {
+          "bug_uid": "18e08f2a53d0481233f323f2f4f23a74",
+          "lang": "PHP",
+          "fixed_in_iter": 2,
+          "route_chain": [
+            "Go",
+            "Go"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 3,
+        "C#": 2,
+        "C++": 2,
+        "Go": 2,
+        "Java": 1,
+        "Javascript": 3,
+        "Kotlin": 2,
+        "PHP": 3,
+        "Python": 2,
+        "Ruby": 3,
+        "Rust": 2
+      },
+      "fixed_lang_counts": {
+        "C#": 1,
+        "Go": 1,
+        "Java": 1,
+        "Kotlin": 1,
+        "PHP": 1,
+        "Python": 1
+      }
+    },
+    "clf_rf_prompt_cot_reasoning": {
+      "strategy": "clf_rf_prompt_cot_reasoning",
+      "n": 25,
+      "fixed": 7,
+      "pass_at_1": 0.28,
+      "map_at_3_iter1_3": 0.16,
+      "ndcg_at_3_iter1_3": 0.16,
+      "f1_at_3_iter1_3": 0.08,
+      "map_at_3_iter0_2": 0.2,
+      "ndcg_at_3_iter0_2": 0.2209487605714332,
+      "p_at_3_iter0_2": 0.09333333333333332,
+      "r_at_3_iter0_2": 0.28,
+      "f1_at_3_iter0_2": 0.14,
+      "avg_fix_iter": 0.5714285714285714,
+      "trans_attempts": 54,
+      "api_calls": 257,
+      "prompt_tokens": 133284,
+      "completion_tokens": 95451,
+      "total_tokens": 228735,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "PHP"
+          ]
+        },
+        {
+          "bug_uid": "c0a9fe1de22090ef12b9f9478b5cce0e",
+          "lang": "Java",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Python"
+          ]
+        },
+        {
+          "bug_uid": "9249577c2c9a14505565fd1a6a034b28",
+          "lang": "C#",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "c4d28b0edab0bf53cc748d59533381e5",
+          "lang": "Go",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "1b3c229a510a79b7252e4384f05fa5e2",
+          "lang": "Kotlin",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Python"
+          ]
+        },
+        {
+          "bug_uid": "18e08f2a53d0481233f323f2f4f23a74",
+          "lang": "PHP",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Python"
+          ]
+        }
+      ],
+      "lang_counts": {
+        "C": 3,
+        "C#": 2,
+        "C++": 2,
+        "Go": 2,
+        "Java": 1,
+        "Javascript": 3,
+        "Kotlin": 2,
+        "PHP": 3,
+        "Python": 2,
+        "Ruby": 3,
+        "Rust": 2
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "C#": 1,
+        "Go": 1,
+        "Java": 1,
+        "Kotlin": 1,
+        "PHP": 1,
+        "Python": 1
+      }
+    },
+    "clf_xgb_prompt_cot_reasoning": {
+      "strategy": "clf_xgb_prompt_cot_reasoning",
+      "n": 25,
+      "fixed": 8,
+      "pass_at_1": 0.32,
+      "map_at_3_iter1_3": 0.08,
+      "ndcg_at_3_iter1_3": 0.08,
+      "f1_at_3_iter1_3": 0.04,
+      "map_at_3_iter0_2": 0.28,
+      "ndcg_at_3_iter0_2": 0.2904743802857166,
+      "p_at_3_iter0_2": 0.10666666666666666,
+      "r_at_3_iter0_2": 0.32,
+      "f1_at_3_iter0_2": 0.16,
+      "avg_fix_iter": 0.25,
+      "trans_attempts": 49,
+      "api_calls": 251,
+      "prompt_tokens": 135107,
+      "completion_tokens": 90489,
+      "total_tokens": 225596,
+      "fixed_details": [
+        {
+          "bug_uid": "2cf9b1015bf57e07ed2b9250633648df",
+          "lang": "C",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "c0a9fe1de22090ef12b9f9478b5cce0e",
+          "lang": "Java",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "73531297ddf6e553b3274185db42713e",
+          "lang": "Python",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "C++"
+          ]
+        },
+        {
+          "bug_uid": "9249577c2c9a14505565fd1a6a034b28",
+          "lang": "C#",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "c4d28b0edab0bf53cc748d59533381e5",
+          "lang": "Go",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "1b3c229a510a79b7252e4384f05fa5e2",
+          "lang": "Kotlin",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        },
+        {
+          "bug_uid": "18e08f2a53d0481233f323f2f4f23a74",
+          "lang": "PHP",
+          "fixed_in_iter": 1,
+          "route_chain": [
+            "Python"
+          ]
+        },
+        {
+          "bug_uid": "e70dac77923cd2cd5e16454fd6fb51c0",
+          "lang": "PHP",
+          "fixed_in_iter": 0,
+          "route_chain": []
+        }
+      ],
+      "lang_counts": {
+        "C": 3,
+        "C#": 2,
+        "C++": 2,
+        "Go": 2,
+        "Java": 1,
+        "Javascript": 3,
+        "Kotlin": 2,
+        "PHP": 3,
+        "Python": 2,
+        "Ruby": 3,
+        "Rust": 2
+      },
+      "fixed_lang_counts": {
+        "C": 1,
+        "C#": 1,
+        "Go": 1,
+        "Java": 1,
+        "Kotlin": 1,
+        "PHP": 2,
+        "Python": 1
+      }
+    }
+  },
+  "statistical_tests": {
+    "random_vs_direct": {
+      "pass_U": 161.5,
+      "pass_p_two_sided": 0.16334743269577268,
+      "pass_cliffs_delta": 0.11764705882352941,
+      "speed_U": 161.5,
+      "speed_p_one_sided": 0.08177042584549199,
+      "speed_cliffs_delta": 0.11764705882352941
+    },
+    "reasoning_vs_direct": {
+      "pass_U": 280.5,
+      "pass_p_two_sided": 0.011008875171862222,
+      "pass_cliffs_delta": 0.32,
+      "speed_U": 280.5,
+      "speed_p_one_sided": 0.0057631419884695235,
+      "speed_cliffs_delta": 0.32
+    },
+    "xgb_cot_vs_direct": {
+      "pass_U": 280.5,
+      "pass_p_two_sided": 0.011008875171862222,
+      "pass_cliffs_delta": 0.32,
+      "speed_U": 280.5,
+      "speed_p_one_sided": 0.005673912034232499,
+      "speed_cliffs_delta": 0.32
+    },
+    "xgb_cot_vs_cot": {
+      "pass_U": 337.5,
+      "pass_p_two_sided": 0.5411086396481395,
+      "pass_cliffs_delta": 0.08,
+      "speed_U": 345.5,
+      "speed_p_one_sided": 0.21178316778147738,
+      "speed_cliffs_delta": 0.1056
+    },
+    "rf_cot_vs_cot": {
+      "pass_U": 325.0,
+      "pass_p_two_sided": 0.759295825503848,
+      "pass_cliffs_delta": 0.04,
+      "speed_U": 327.5,
+      "speed_p_one_sided": 0.3573418787728406,
+      "speed_cliffs_delta": 0.048
+    },
+    "xgb_cot_vs_reasoning": {
+      "pass_U": 312.5,
+      "pass_p_two_sided": 1.0,
+      "pass_cliffs_delta": 0.0,
+      "speed_U": 322.5,
+      "speed_p_one_sided": 0.4113892717489762,
+      "speed_cliffs_delta": 0.032
+    },
+    "combined_vs_short3": {
+      "pass_U": 6.0,
+      "pass_p_two_sided": 0.6192567541768621,
+      "pass_cliffs_delta": 0.3333333333333333,
+      "speed_U": 5.5,
+      "speed_p_one_sided": 0.40683185788339593,
+      "speed_cliffs_delta": 0.2222222222222222
+    },
+    "ensemble_vs_short3": {
+      "pass_U": 6.0,
+      "pass_p_two_sided": 0.6192567541768621,
+      "pass_cliffs_delta": 0.3333333333333333,
+      "speed_U": 6.0,
+      "speed_p_one_sided": 0.30962837708843105,
+      "speed_cliffs_delta": 0.3333333333333333
+    }
+  }
+}

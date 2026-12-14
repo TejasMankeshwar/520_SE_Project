@@ -1,0 +1,78 @@
+{
+    "oai_response": {
+        "id": "chatcmpl-739",
+        "object": "chat.completion",
+        "created": 1797212202,
+        "model": "qwen2.5-coder:1.5b",
+        "system_fingerprint": "fp_ollama",
+        "choices": [
+            {
+                "index": 0,
+                "message": {
+                    "role": "assistant",
+                    "content": "```rust\nuse std::io::{self, BufRead};\n\nstruct Scanner {\n    buffer: Vec<String>,\n}\n\nimpl Scanner {\n    fn new() -> Self {\n        Self { buffer: Vec::new() }\n    }\n\n    fn next(&mut self) -> char {\n        while self.buffer.is_empty() {\n            let input = io::stdin().read_line().expect(\"Failed to read input\");\n            self.buffer = input.trim().split_whitespace().rev().collect();\n        }\n\n        self.buffer.pop()[0]\n    }\n}\n\nfn main() {\n    let mut scanner = Scanner::new();\n    let length = scanner.next().parse::<usize>().unwrap();\n    let input = scanner.next();\n    let chars: Vec<char> = input.chars().collect();\n\n    let min_len = start_reduce_from(0, &chars);\n    println!(\"{}\", length - min_len);\n}\n\nfn start_reduce_from(start: usize, phrase: &[char]) -> usize {\n    let len = phrase.len();\n    if start >= len {\n        return len;\n    }\n\n    let removed = remove_char(start, phrase);\n    let reduced_len = removed.len();\n    if reduced_len < len {\n        reduced_len = start_reduce_from(0, &removed);\n    }\n\n    let reduced_len = reduced_len.min(start_reduce_from(start + 1, phrase));\n    reduced_len\n}\n\nfn remove_char(index: usize, phrase: &[char]) -> Vec<char> {\n    let mut cloned = phrase.to_vec();\n    cloned.remove(index);\n    cloned\n}\n```"
+                },
+                "finish_reason": "stop"
+            }
+        ],
+        "usage": {
+            "prompt_tokens": 355,
+            "prompt_tokens_details": {
+                "cached_tokens": 29
+            },
+            "completion_tokens": 311,
+            "total_tokens": 666
+        },
+        "prompt": "Here is code in C# programming lanaguge. Translate the following code from C# to Rust programming lanaguge. Do not output any extra description or tokens other than the translated code. \n\nusing System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        Scanner scanner = new Scanner();\n        int length = int.Parse(scanner.Next());\n        string input = scanner.Next();\n        List<char> chars = input.ToCharArray();\n\n        int minLen = StartReduceFrom(0, chars);\n        Console.WriteLine(length - minLen);\n    }\n\n    static int StartReduceFrom(int start, List<char> phrase)\n    {\n        int len = phrase.Count;\n        if (start >= len)\n        {\n            return len;\n        }\n\n        List<char> removed = RemoveChar(start, phrase);\n        int reducedLen = removed.Count;\n        if (reducedLen < len)\n        {\n            reducedLen = StartReduceFrom(0, removed);\n        }\n\n        return Math.Min(reducedLen, StartReduceFrom(start + 1, phrase));\n    }\n\n    static List<char> RemoveChar(int index, List<char> phrase)\n    {\n        List<char> cloned = new List<char>(phrase);\n        cloned.RemoveAt(index);\n        return cloned;\n    }\n}\n\nclass Scanner\n{\n    private List<string> buffer = new List<string>();\n\n    public char Next()\n    {\n        while (buffer.Count == 0)\n        {\n            string input = Console.ReadLine();\n            buffer = input.Split(' ').Reverse().ToList();\n        }\n\n        return buffer.Pop()[0];\n    }\n}"
+    },
+    "source_data": {
+        "delete_cnt": 3,
+        "fix_code_uid": "",
+        "difficulty": 1600,
+        "replace_cnt": 7,
+        "fix_ops_cnt": 17,
+        "prob_desc_output_spec": "Print one integer \u2014 the maximum possible number of characters you can remove if you choose the sequence of moves optimally.",
+        "apr_id": "f5e6c3db46c15b3afe646bb33cb41467",
+        "bug_source_code": "using System;\nusing System.Collections.Generic;\nusing System.Linq;\n\nclass Program\n{\n    static void Main()\n    {\n        Scanner scanner = new Scanner();\n        int length = int.Parse(scanner.Next());\n        string input = scanner.Next();\n        List<char> chars = input.ToCharArray();\n\n        int minLen = StartReduceFrom(0, chars);\n        Console.WriteLine(length - minLen);\n    }\n\n    static int StartReduceFrom(int start, List<char> phrase)\n    {\n        int len = phrase.Count;\n        if (start >= len)\n        {\n            return len;\n        }\n\n        List<char> removed = RemoveChar(start, phrase);\n        int reducedLen = removed.Count;\n        if (reducedLen < len)\n        {\n            reducedLen = StartReduceFrom(0, removed);\n        }\n\n        return Math.Min(reducedLen, StartReduceFrom(start + 1, phrase));\n    }\n\n    static List<char> RemoveChar(int index, List<char> phrase)\n    {\n        List<char> cloned = new List<char>(phrase);\n        cloned.RemoveAt(index);\n        return cloned;\n    }\n}\n\nclass Scanner\n{\n    private List<string> buffer = new List<string>();\n\n    public char Next()\n    {\n        while (buffer.Count == 0)\n        {\n            string input = Console.ReadLine();\n            buffer = input.Split(' ').Reverse().ToList();\n        }\n\n        return buffer.Pop()[0];\n    }\n}",
+        "prob_desc_input_spec": "The only line of the input contains one integer $$$|s|$$$ ($$$1 \\le |s| \\le 100$$$) \u2014 the length of $$$s$$$. The second line of the input contains one string $$$s$$$ consisting of $$$|s|$$$ lowercase Latin letters.",
+        "src_uid": "9ce37bc2d361f5bb8a0568fb479b8a38",
+        "bug_code_uid": "5233ec3a8ead1910316caa1bffbe4f7d",
+        "equal_cnt": 17,
+        "prob_desc_time_limit": "2 seconds",
+        "similarity_score": 0.5991820096969604,
+        "bug_exec_outcome": "TIME_LIMIT_EXCEEDED",
+        "lang_cluster": "Rust",
+        "potential_dominant_fix_op": "replace",
+        "prob_desc_sample_inputs": [
+            "8\nbacabcab",
+            "4\nbcda",
+            "6\nabbbbb"
+        ],
+        "prob_desc_input_from": "standard input",
+        "prob_desc_description": "You are given a string $$$s$$$ consisting of lowercase Latin letters. Let the length of $$$s$$$ be $$$|s|$$$. You may perform several operations on this string.In one operation, you can choose some index $$$i$$$ and remove the $$$i$$$-th character of $$$s$$$ ($$$s_i$$$) if at least one of its adjacent characters is the previous letter in the Latin alphabet for $$$s_i$$$. For example, the previous letter for b is a, the previous letter for s is r, the letter a has no previous letters. Note that after each removal the length of the string decreases by one. So, the index $$$i$$$ should satisfy the condition $$$1 \\le i \\le |s|$$$ during each operation.For the character $$$s_i$$$ adjacent characters are $$$s_{i-1}$$$ and $$$s_{i+1}$$$. The first and the last characters of $$$s$$$ both have only one adjacent character (unless $$$|s| = 1$$$).Consider the following example. Let $$$s=$$$ bacabcab.  During the first move, you can remove the first character $$$s_1=$$$ b because $$$s_2=$$$ a. Then the string becomes $$$s=$$$ acabcab.  During the second move, you can remove the fifth character $$$s_5=$$$ c because $$$s_4=$$$ b. Then the string becomes $$$s=$$$ acabab.  During the third move, you can remove the sixth character $$$s_6=$$$'b' because $$$s_5=$$$ a. Then the string becomes $$$s=$$$ acaba.  During the fourth move, the only character you can remove is $$$s_4=$$$ b, because $$$s_3=$$$ a (or $$$s_5=$$$ a). The string becomes $$$s=$$$ acaa and you cannot do anything with it. Your task is to find the maximum possible number of characters you can remove if you choose the sequence of operations optimally.",
+        "lang": "Rust",
+        "fix_exec_outcome": "",
+        "insert_cnt": 7,
+        "fix_source_code": "",
+        "prob_desc_notes": "NoteThe first example is described in the problem statement. Note that the sequence of moves provided in the statement is not the only, but it can be shown that the maximum possible answer to this test is $$$4$$$.In the second example, you can remove all but one character of $$$s$$$. The only possible answer follows.  During the first move, remove the third character $$$s_3=$$$ d, $$$s$$$ becomes bca.  During the second move, remove the second character $$$s_2=$$$ c, $$$s$$$ becomes ba.  And during the third move, remove the first character $$$s_1=$$$ b, $$$s$$$ becomes a. ",
+        "file_name": "Rust.jsonl",
+        "tags": [
+            "strings",
+            "brute force",
+            "greedy",
+            "constructive algorithms"
+        ],
+        "prob_desc_output_to": "standard output",
+        "prob_desc_created_at": "1583057400",
+        "prob_desc_memory_limit": "256 megabytes",
+        "prob_desc_sample_outputs": [
+            "4",
+            "3",
+            "5"
+        ],
+        "hidden_unit_tests": "[{\"input\": \"8\\r\\nbacabcab\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"4\\r\\nbcda\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"6\\r\\nabbbbb\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"1\\r\\na\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"1\\r\\nt\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"100\\r\\nciftajmzqbfkvbhnyugneialytrkwjlhzwltylptheadmypbjxdzkxnqovimgmzkwpuelzbbhciinfiyspfatgoexeezolulnliu\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"100\\r\\nyzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\r\\n\", \"output\": [\"99\"]}, {\"input\": \"100\\r\\naaaaaabbcccccccddffffhhhhhhhhiiiiiikkkkkkkkmmmmmmooooooopppprrrrrrrrrttttttvvvvvvvvvvvvxxxxxxxzzzzzz\\r\\n\", \"output\": [\"21\"]}, {\"input\": \"100\\r\\nbabaababbaabbabababbabbbababababbaabababaaababaababbbaaababbaabbababababbababbabaabbaabaaaaabbababba\\r\\n\", \"output\": [\"50\"]}, {\"input\": \"100\\r\\nbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbabbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb\\r\\n\", \"output\": [\"99\"]}, {\"input\": \"100\\r\\nacdfijmnorszzyyzzzzzzyzzyzzzzxwzzzzzyzzzzzzyzzzzzzzyzzzzzyzzzzzzyxzzzyzzzzzyzzzzzyzzyzzzzvutqplkhgeb\\r\\n\", \"output\": [\"99\"]}, {\"input\": \"100\\r\\nabcdeghfgefedeefcabaaabcedfefedacbbcaaabehhjlkjikjloqrtuyzxwvspnmnlkjgfdcbacdcghfedfebaacbcbcdbccaaa\\r\\n\", \"output\": [\"85\"]}, {\"input\": \"100\\r\\nababaaaabaabaaaaaaabaaaaaaaaaaaaacbaaaabaaaaaabaabaaaababaaaabaehijkmnpqvxzywutsrolgfdcbaaaabaabaaaa\\r\\n\", \"output\": [\"40\"]}, {\"input\": \"100\\r\\naaaaaaabaaaaaabcaaaaaaaaaaaaaaaaaaaabbbaaaaaaabefhklmnopsuxzywvtrqjigdcaaaaaaaaaaaaaaaaaaaaaaaabaaaa\\r\\n\", \"output\": [\"32\"]}, {\"input\": \"100\\r\\naaaaabcjkprsvxyzwutqonmlihgfedaaaaaaaaaaaaaaabaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\r\\n\", \"output\": [\"26\"]}, {\"input\": \"100\\r\\nyltrygcqmgjzsxoahbvovspancmoaltdrxgjnxwxbrehubvradguoqgiodzanljxtszdutuzgcnihmwevoloceyidyvoopnqbtlb\\r\\n\", \"output\": [\"9\"]}, {\"input\": \"100\\r\\naaaabbbcccccccdddddeeeeeffgggghhhiijjjjkkkllmmnnnoooppqqqrrrrssssssttttuuuuuuuuvvvvvwwwwxxxxyyyyzzzz\\r\\n\", \"output\": [\"96\"]}, {\"input\": \"100\\r\\nrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrrxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"100\\r\\nnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnnn\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"100\\r\\njupemetthxolktvhbmzdwlrekwmcugngajdgifwseksjlibsdgmegmqtmeeeqszqjxjhjenjxofvkesfjugbzephryjqqkxatrvl\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"100\\r\\nmxjrojjwtrauhhccftvjsyfyfsnbdnwjfltyjetsylbddrkoqjxbmientcowknrecfqcvxfgsbymwyvakmbulhvrxzvzbygajtgc\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"100\\r\\nbldubjepvkwhjbxrueydtpparjszjgwpxjlqlpsmdrjoaagfnrohfcabchmdwaoctmilfbpztwjrfdgdioqggokdftcniqywmvjd\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"100\\r\\nzbzevxgewibujtbyvhzohoobudkghaivlbpaywiesizahkdxmcpdoqzsxqglezenmsgvsmxcrzcntauvarpakddglhrjmzylfuyq\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"100\\r\\nwhkbjjjrpcgsfaxgcmktmwypyfhbzvvowkvxltbmnyndqkswixxqxriopddrygymbcvadjjheugxgikrlirnhhsmnjmzpizyltau\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"1\\r\\nz\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"5\\r\\nbabaa\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"5\\r\\nabbdd\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"6\\r\\naaaaaa\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"6\\r\\nbbbbab\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"6\\r\\nbaabbb\\r\\n\", \"output\": [\"4\"]}, {\"input\": \"6\\r\\ndacbab\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"7\\r\\naaaaaaa\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"7\\r\\nbaaabab\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"7\\r\\nccababa\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"7\\r\\ncddcbcb\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"8\\r\\naaaaaaaa\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"8\\r\\naaabbaab\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"8\\r\\nabababbc\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"8\\r\\nbdaacddc\\r\\n\", \"output\": [\"2\"]}, {\"input\": \"9\\r\\naaaaaaaaa\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"9\\r\\naabaaabab\\r\\n\", \"output\": [\"3\"]}, {\"input\": \"9\\r\\nbaccbbaca\\r\\n\", \"output\": [\"5\"]}, {\"input\": \"9\\r\\nacacaabaa\\r\\n\", \"output\": [\"1\"]}, {\"input\": \"10\\r\\naaaaaaaaaa\\r\\n\", \"output\": [\"0\"]}, {\"input\": \"10\\r\\nbbaabaabbb\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"10\\r\\ncbbbbcaaca\\r\\n\", \"output\": [\"6\"]}, {\"input\": \"10\\r\\ncadbcdddda\\r\\n\", \"output\": [\"6\"]}]",
+        "source_lang": "Rust",
+        "target_lang": "C#",
+        "transed_file": "7_0_0"
+    }
+}
