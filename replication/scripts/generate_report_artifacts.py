@@ -1,8 +1,9 @@
 """
 generate_report_artifacts.py
-Reproducibly computes all quantitative metrics, statistical significance tests
-(Mann-Whitney U, Cliff's delta), and publication-quality figures for the
-CS 520 Final Report from the raw execution traces in replication/results/.
+Reproducibly computes all quantitative metrics, paired statistical significance
+tests (exact McNemar's test, paired Wilcoxon signed-rank test, and matched-pairs
+rank-biserial correlation), and publication-quality figures for the CS 520
+Final Report from the raw execution traces in replication/results/.
 """
 
 import json
@@ -183,6 +184,13 @@ def _aggregate_bug_pairs(name, bug_pairs, token_pairs):
         "completion_tokens": c_tok,
         "total_tokens": t_tok,
         "fixed_details": fixed_details,
+        "uid_outcomes": {
+            b["bug_code_uid"]: (
+                1 if b["fixed"] else 0,
+                (4 - b["fixed_in_iter"]) if b["fixed"] and b["fixed_in_iter"] is not None else 0,
+            )
+            for _, b in bug_pairs
+        },
         "pass_vec": pass_vec,
         "speed_vec": speed_vec,
         "lang_counts": dict(sorted(Counter(b["lang"] for _, b in bug_pairs).items())),
@@ -342,10 +350,10 @@ def generate_figures(metrics_map, clf_metrics):
     fig.savefig(os.path.join(FIGURES_DIR, "fig2_ranking_and_tokens.png"), dpi=300, bbox_inches="tight")
     plt.close(fig)
 
-    # Figure 3: Classifier Validation (N=5,068) & Controlled apr_subset_3 Ablation
+    # Figure 3: Classifier Surrogate Policy Validation (N_test=1,014 of 5,068) & apr_subset_3 Ablation
     fig, (ax1, ax2) = plt.subplots(1, 2, figsize=(11.5, 4.3))
 
-    c_names = ["Accuracy", "Macro-F1", "Top-3 Accuracy"]
+    c_names = ["Policy Acc.", "Macro-F1", "Top-3 Agr."]
     rf_vals = [clf_metrics["random_forest"]["accuracy"] * 100.0,
                clf_metrics["random_forest"]["f1_macro"] * 100.0,
                clf_metrics["random_forest"]["top3_accuracy"] * 100.0]
@@ -354,8 +362,8 @@ def generate_figures(metrics_map, clf_metrics):
                 clf_metrics["xgboost"]["top3_accuracy"] * 100.0]
     cx = np.arange(len(c_names))
     cw = 0.34
-    r1 = ax1.bar(cx - cw / 2, rf_vals, cw, label="Random Forest (300 trees)", color="#2ecc71", edgecolor="black", linewidth=0.5)
-    r2 = ax1.bar(cx + cw / 2, xgb_vals, cw, label="XGBoost (300 trees)", color="#1b4f72", edgecolor="black", linewidth=0.5)
+    r1 = ax1.bar(cx - cw / 2, rf_vals, cw, label="Random Forest (200 trees)", color="#2ecc71", edgecolor="black", linewidth=0.5)
+    r2 = ax1.bar(cx + cw / 2, xgb_vals, cw, label="XGBoost (200 trees)", color="#1b4f72", edgecolor="black", linewidth=0.5)
     for rect in r1:
         h = rect.get_height()
         ax1.annotate(f"{h:.2f}%", xy=(rect.get_x() + rect.get_width() / 2, h),
@@ -367,8 +375,8 @@ def generate_figures(metrics_map, clf_metrics):
     ax1.set_xticks(cx)
     ax1.set_xticklabels(c_names)
     ax1.set_ylim(85, 103.5)
-    ax1.set_ylabel("Held-out 20% Test Score (%)")
-    ax1.set_title("(a) Bug-to-Language Classifier Validation (N=5,068)")
+    ax1.set_ylabel("Held-out 20% Test Agreement (%)")
+    ax1.set_title("(a) Surrogate Policy Fidelity (N_test=1,014 of 5,068)")
     ax1.legend(loc="lower right", frameon=True)
 
     s3_list = [
@@ -474,33 +482,61 @@ def main():
     stat_tests = {}
     pairs = [
         ("random_vs_direct", "random", "direct"),
-        ("reasoning_vs_direct", "reasoning", "direct"),
-        ("xgb_cot_vs_direct", "clf_xgb_prompt_cot_reasoning", "direct"),
-        ("xgb_cot_vs_cot", "clf_xgb_prompt_cot_reasoning", "prompt_cot_reasoning"),
         ("rf_cot_vs_cot", "clf_rf_prompt_cot_reasoning", "prompt_cot_reasoning"),
+        ("xgb_cot_vs_cot", "clf_xgb_prompt_cot_reasoning", "prompt_cot_reasoning"),
         ("xgb_cot_vs_reasoning", "clf_xgb_prompt_cot_reasoning", "reasoning"),
-        ("combined_vs_short3", "prompt_combined_reasoning", "short_3"),
         ("ensemble_vs_short3", "clf_ensemble_prompt_combined_reasoning", "short_3"),
     ]
     print("\n" + "=" * 110)
-    print("STATISTICAL TESTS (MANN-WHITNEY U & CLIFF'S DELTA)")
+    print("PAIRED STATISTICAL TESTS ON MATCHED BUG UIDS (MCNEMAR & WILCOXON SIGNED-RANK)")
     print("=" * 110)
     for label, s_b, s_a in pairs:
-        xb = metrics_map[s_b]["pass_vec"]
-        xa = metrics_map[s_a]["pass_vec"]
-        u_pass, p_pass = stats.mannwhitneyu(xb, xa, alternative="two-sided")
-        d_pass = cliffs_delta(xb, xa)
-        sb = metrics_map[s_b]["speed_vec"]
-        sa = metrics_map[s_a]["speed_vec"]
-        u_spd, p_spd = stats.mannwhitneyu(sb, sa, alternative="greater")
-        d_spd = cliffs_delta(sb, sa)
+        ub = metrics_map[s_b]["uid_outcomes"]
+        ua = metrics_map[s_a]["uid_outcomes"]
+        common_uids = sorted(set(ub) & set(ua))
+        assert len(common_uids) == len(ub) == len(ua), f"UID mismatch for {label}"
+
+        b_only = sum(1 for u in common_uids if ub[u][0] == 1 and ua[u][0] == 0)
+        a_only = sum(1 for u in common_uids if ub[u][0] == 0 and ua[u][0] == 1)
+        both_fix = sum(1 for u in common_uids if ub[u][0] == 1 and ua[u][0] == 1)
+        both_fail = sum(1 for u in common_uids if ub[u][0] == 0 and ua[u][0] == 0)
+        if (b_only + a_only) > 0:
+            p_mcnemar = float(stats.binomtest(min(b_only, a_only), b_only + a_only, 0.5, alternative="two-sided").pvalue)
+        else:
+            p_mcnemar = 1.0
+
+        spd_diffs = np.array([ub[u][1] - ua[u][1] for u in common_uids], dtype=float)
+        nz_diffs = spd_diffs[spd_diffs != 0]
+        if len(nz_diffs) > 0:
+            w_res_2s = stats.wilcoxon(spd_diffs, alternative="two-sided")
+            w_res_1s = stats.wilcoxon(spd_diffs, alternative="greater")
+            ranks = stats.rankdata(np.abs(nz_diffs))
+            w_plus = float(np.sum(ranks[nz_diffs > 0]))
+            w_minus = float(np.sum(ranks[nz_diffs < 0]))
+            r_rb = (w_plus - w_minus) / (w_plus + w_minus)
+            w_stat = float(w_res_2s.statistic)
+            p_wilcoxon_2s = float(w_res_2s.pvalue)
+            p_wilcoxon_1s = float(w_res_1s.pvalue)
+        else:
+            w_stat, p_wilcoxon_2s, p_wilcoxon_1s, r_rb = 0.0, 1.0, 1.0, 0.0
+
         stat_tests[label] = {
-            "pass_U": float(u_pass), "pass_p_two_sided": float(p_pass), "pass_cliffs_delta": float(d_pass),
-            "speed_U": float(u_spd), "speed_p_one_sided": float(p_spd), "speed_cliffs_delta": float(d_spd),
+            "n_paired": len(common_uids),
+            "both_fixed": both_fix,
+            "both_failed": both_fail,
+            "b_only_fixed": b_only,
+            "a_only_fixed": a_only,
+            "mcnemar_p_two_sided": p_mcnemar,
+            "wilcoxon_speed_W": w_stat,
+            "wilcoxon_speed_nz": int(len(nz_diffs)),
+            "wilcoxon_speed_p_two_sided": p_wilcoxon_2s,
+            "wilcoxon_speed_p_one_sided": p_wilcoxon_1s,
+            "matched_rank_biserial_r": float(r_rb),
         }
         print(
-            f"{label:24s} | Pass: U={u_pass:5.1f}, p={p_pass:.4f}, delta={d_pass:+.4f} | "
-            f"Speed(B>A): U={u_spd:5.1f}, p={p_spd:.4f}, delta={d_spd:+.4f}"
+            f"{label:24s} (n={len(common_uids):2d}) | McNemar (b={b_only}, c={a_only}): p={p_mcnemar:.4f} | "
+            f"Wilcoxon Speed (nz={len(nz_diffs)}): W={w_stat:4.1f}, p(2s)={p_wilcoxon_2s:.4f}, "
+            f"p(1s)={p_wilcoxon_1s:.4f}, r_rb={r_rb:+.4f}"
         )
 
     generate_figures(metrics_map, clf_metrics)
@@ -508,7 +544,7 @@ def main():
     out_json = os.path.join(REPORT_DIR, "metrics_summary.json")
     os.makedirs(REPORT_DIR, exist_ok=True)
     clean_metrics = {
-        k: {kk: vv for kk, vv in v.items() if kk not in ("pass_vec", "speed_vec")}
+        k: {kk: vv for kk, vv in v.items() if kk not in ("pass_vec", "speed_vec", "uid_outcomes")}
         for k, v in metrics_map.items()
     }
     with open(out_json, "w", encoding="utf-8") as f:
